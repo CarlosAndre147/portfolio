@@ -7,9 +7,57 @@ import Skills from "@/components/sections/Skills";
 import Footer from "@/components/ui/Footer";
 import { getDictionary } from "@/lib/dictionaries";
 
-const Projects = dynamic(() => import("@/components/sections/Projects"));
-const Experience = dynamic(() => import("@/components/sections/Experience"));
-const Contact = dynamic(() => import("@/components/sections/Contact"));
+function SectionSkeleton({
+  className,
+  lines = 3,
+}: {
+  className?: string;
+  lines?: number;
+}) {
+  return (
+    <section className={className}>
+      <div className="max-w-6xl mx-auto px-6 md:px-12 animate-pulse">
+        <div className="h-8 w-48 rounded bg-[var(--surface)] mb-8" />
+        <div className="space-y-3">
+          {Array.from({ length: lines }).map((_, idx) => (
+            <div
+              key={idx}
+              className="h-4 rounded bg-[var(--surface)]"
+              style={{ width: `${100 - idx * 8}%` }}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const Projects = dynamic(() => import("@/components/sections/Projects"), {
+  loading: () => (
+    <SectionSkeleton
+      className="py-20 md:py-32 border-t border-[var(--border-color)] bg-[var(--surface)]/30"
+      lines={4}
+    />
+  ),
+});
+
+const Experience = dynamic(() => import("@/components/sections/Experience"), {
+  loading: () => (
+    <SectionSkeleton
+      className="py-20 md:py-32 border-t border-[var(--border-color)] bg-[var(--background)]"
+      lines={5}
+    />
+  ),
+});
+
+const Contact = dynamic(() => import("@/components/sections/Contact"), {
+  loading: () => (
+    <SectionSkeleton
+      className="py-20 md:py-32 border-t border-[var(--border-color)] bg-[var(--background)]"
+      lines={4}
+    />
+  ),
+});
 
 export default async function Home(props: { params: Promise<{ lang: string }> }) {
   const params = await props.params;

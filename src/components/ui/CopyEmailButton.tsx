@@ -7,9 +7,17 @@ interface CopyEmailButtonProps {
   email: string;
   copyText: string;
   defaultText: string;
+  className?: string;
+  iconSize?: number;
 }
 
-export default function CopyEmailButton({ email, copyText, defaultText }: CopyEmailButtonProps) {
+export default function CopyEmailButton({
+  email,
+  copyText,
+  defaultText,
+  className = "",
+  iconSize = 18,
+}: CopyEmailButtonProps) {
   const [copied, setCopied] = useState(false);
 
   const copyToClipboard = () => {
@@ -20,12 +28,13 @@ export default function CopyEmailButton({ email, copyText, defaultText }: CopyEm
 
   return (
     <button
+      type="button"
       onClick={copyToClipboard}
-      className="p-2.5 rounded-lg bg-[var(--surface)] border border-[var(--border-color)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--text-primary)] transition-all shrink-0"
+      className={`p-2.5 rounded-lg bg-[var(--surface)] border border-[var(--border-color)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--text-primary)] transition-all shrink-0 ${className}`}
       aria-label={copied ? copyText : defaultText}
       title={copied ? copyText : defaultText}
     >
-      {copied ? <FiCheck className="text-green-500" size={18} /> : <FiCopy size={18} />}
+      {copied ? <FiCheck className="text-green-500" size={iconSize} /> : <FiCopy size={iconSize} />}
     </button>
   );
 }

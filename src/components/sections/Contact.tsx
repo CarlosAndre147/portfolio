@@ -78,13 +78,19 @@ export default function Contact({ dict }: ContactProps) {
                   <span className="text-sm font-bold uppercase tracking-wider text-[var(--text-secondary)]">
                     {common.emailTitle}
                   </span>
-                  <div className="flex items-center gap-3">
-                    <div className="flex-1 bg-[var(--surface)] border border-[var(--border-color)] px-4 py-2.5 rounded-lg overflow-hidden">
-                      <span className="text-base md:text-xl text-[var(--text-primary)] break-all font-medium">
+                  <div className="flex items-center gap-2 bg-[var(--surface)] border border-[var(--border-color)] px-3 py-2 rounded-lg">
+                    <div className="min-w-0 flex-1 overflow-hidden">
+                      <span className="block text-sm md:text-xl text-[var(--text-primary)] truncate font-medium">
                         {personalInfo.email}
                       </span>
                     </div>
-                    <CopyEmailButton email={personalInfo.email} copyText={common.emailCopied} defaultText={common.emailNotCopied} />
+                    <CopyEmailButton
+                      email={personalInfo.email}
+                      copyText={common.emailCopied}
+                      defaultText={common.emailNotCopied}
+                      iconSize={16}
+                      className="p-2 border-0 bg-transparent hover:bg-[var(--background)] hover:border-0"
+                    />
                   </div>
                 </div>
               </FadeIn>
@@ -101,10 +107,10 @@ export default function Contact({ dict }: ContactProps) {
                         href={link.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group flex items-center gap-1.5 text-lg font-medium text-[var(--text-primary)] hover:text-[var(--text-secondary)] transition-colors"
+                        className="group flex items-center gap-1.5 text-base md:text-lg font-medium text-[var(--text-primary)] hover:text-[var(--text-secondary)] transition-colors"
                       >
                         {link.name}
-                        <FiArrowUpRight className="text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" size={18} />
+                        <FiArrowUpRight className="text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" size={16} />
                       </a>
                     ))}
                   </div>

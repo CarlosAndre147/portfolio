@@ -40,7 +40,7 @@ export const pt: Dictionary = {
   projects: [
     {
       id: "crm-imobiliaria",
-      title: "CRM Imobiliária",
+      title: "Sistema para Incorporadora Imobiliária",
       description:
         "ERP/CRM concebido e desenvolvido do zero. Visualização de unidades, acompanhamento de propostas, contratos com assinatura eletrônica, emissão de boletos e app mobile para clientes.",
       stack: ["NestJS", "Next.js", "TypeScript", "MySQL"],

@@ -18,7 +18,7 @@ export default function Footer({ dict }: FooterProps) {
   return (
     <footer className="py-12 border-t border-[var(--border-color)] bg-[var(--background)]">
       <div className="max-w-6xl mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-8">
-        <div className="text-[var(--text-secondary)] text-sm">
+        <div className="text-[var(--text-secondary)] text-xs md:text-sm text-center md:text-left leading-relaxed">
           © {new Date().getFullYear()} {personalInfo.name}. {common.allRightsReserved}
         </div>
 
