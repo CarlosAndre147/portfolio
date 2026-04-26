@@ -13,9 +13,9 @@ export const en: Dictionary = {
     firstName: "Carlos André",
     lastName: "de Almeida",
     title: "Fullstack Developer",
-    bio: "Fullstack Developer focused on NestJS, Next.js, and scalable architectures. I work from requirements gathering to production deployment, always emphasizing code quality, maintainability, and user experience.",
+    bio: "I build complete systems, from architecture to production deployment. Solid backend, frontend that works, infrastructure that holds.",
     aboutText:
-      "I am a fullstack developer with experience in building digital products from scratch to deployment. My focus is on creating scalable, well-architected systems, paying close attention to both developer and end-user experiences. I work with the JavaScript/TypeScript ecosystem daily — NestJS on the backend, Next.js on the frontend — and have experience with Java and PHP in legacy projects. I believe good code is code that another dev can understand without explanation.",
+      "I'm a fullstack developer, and I build systems from scratch: requirements, architecture, code, deployment, and maintenance. I work with NestJS and Next.js daily, but I've shipped Java, PHP, and Vue when the project called for it. Currently finishing a postgrad in Cybersecurity at UFSJ. Good code is code another dev can read without asking questions.",
     email: "carlosandrealmeida139@gmail.com",
     location: "Minas Gerais, Brazil",
     availableForFreelance: true,
@@ -118,11 +118,11 @@ export const en: Dictionary = {
       period: "Dec 2023 — Present",
       location: "São João del-Rei, MG, Brazil",
       responsibilities: [
-        "Involved in the entire Software Development Life Cycle (SDLC): from requirements gathering and solution architecture to deployment and production maintenance.",
-        "Developed a complete Real Estate CRM/ERP featuring unit management, proposals, and electronic signatures.",
-        "Refactored legacy PHP systems into modern, scalable architectures using NestJS and Next.js.",
-        "Maintained and evolved a SaaS platform for psychology clinics using Java and Vue.js.",
-        "Worked in an agile environment following Scrum and Kanban methodologies."
+        "Build systems from scratch: requirements, architecture, implementation, deployment, and maintenance.",
+        "Developed a complete real estate CRM/ERP — units, proposals, e-signatures, and a client mobile app.",
+        "Refactored legacy PHP systems into NestJS and Next.js.",
+        "Maintained and evolved a SaaS psychology platform built in Java and Vue.js.",
+        "Work in agile cycles with Scrum and Kanban.",
       ],
     },
     {
@@ -169,7 +169,7 @@ export const en: Dictionary = {
     expEducation: "Education & Certifications",
     mainProjects: "Main Projects",
     contactTitle: "Let's talk.",
-    contactDescription: "Have a project in mind or just want to say hi? Feel free to send me a message.",
+    contactDescription: "Have a project in mind or just want to say chat? Feel free to send me a message.",
     emailTitle: "E-mail",
     socialsTitle: "Socials",
     formName: "Name",

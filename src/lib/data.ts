@@ -49,7 +49,7 @@ export const personalInfo: PersonalInfo = {
   ],
   typewriterWords: ["NestJS", "Next.js", "Node.js", "Java"],
   cvPath: "/cv-carlos-andre.pdf",
-  avatarPath: "/avatar.jpg",
+  avatarPath: "/avatar.webp",
 };
 
 // ========================================

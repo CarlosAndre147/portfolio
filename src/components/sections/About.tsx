@@ -12,11 +12,11 @@ export default function About({ dict }: AboutProps) {
   const { personalInfo, common } = dict;
 
   return (
-    <section id="about" className="py-20 md:py-32 bg-[var(--background)] scroll-mt-24">
+    <section id="about" className="py-14 md:py-22 bg-[var(--background)] scroll-mt-24">
       <div className="max-w-6xl mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
           <FadeIn>
-            <div className="relative aspect-square rounded-2xl overflow-hidden border border-[var(--border-color)] bg-[var(--surface)] group">
+            <div className="relative aspect-square w-full max-w-[280px] md:max-w-[340px] mx-auto rounded-2xl overflow-hidden border border-[var(--border-color)] bg-[var(--surface)] group">
               <Image
                 src={personalInfo.avatarPath}
                 alt={personalInfo.name}
@@ -29,7 +29,7 @@ export default function About({ dict }: AboutProps) {
             </div>
           </FadeIn>
 
-          <div className="flex flex-col gap-8">
+          <div className="flex flex-col gap-6">
             <FadeIn delay={0.2}>
               <h2 className="text-3xl font-bold tracking-tight text-[var(--text-primary)]">
                 {common.about}

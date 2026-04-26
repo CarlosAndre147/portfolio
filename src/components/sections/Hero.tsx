@@ -51,10 +51,10 @@ export default function Hero({ dict }: HeroProps) {
           </FadeIn>
 
           <FadeIn delay={0.5} initiallyVisible>
-            <div className="flex flex-wrap items-center gap-6">
+            <div className="flex flex-wrap items-center gap-4 md:gap-6">
               <a
                 href="#projects"
-                className="px-6 py-3 bg-[var(--text-primary)] text-[var(--background)] font-semibold rounded-lg hover:opacity-90 transition-opacity flex-1 md:flex-none text-center"
+                className="px-4 md:px-6 py-2.5 md:py-3 text-base md:text-lg bg-[var(--text-primary)] text-[var(--background)] font-semibold rounded-lg hover:opacity-90 transition-opacity flex-none text-center"
               >
                 {common.viewProjects}
               </a>
@@ -62,7 +62,7 @@ export default function Hero({ dict }: HeroProps) {
                 href={personalInfo.cvPath}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3 bg-[var(--surface)] border border-[var(--border-color)] text-[var(--text-primary)] font-semibold rounded-lg hover:border-[var(--border-hover)] transition-all flex-1 md:flex-none text-center"
+                className="px-4 md:px-6 py-2.5 md:py-3 text-base md:text-lg bg-[var(--surface)] border border-[var(--border-color)] text-[var(--text-primary)] font-semibold rounded-lg hover:border-[var(--border-hover)] transition-all flex-none text-center"
               >
                 {common.downloadCV}
               </a>
@@ -114,6 +114,7 @@ export default function Hero({ dict }: HeroProps) {
           </motion.div>
         </FadeIn>
       </div>
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-[var(--border-color)]" />
     </section>
   );
 }

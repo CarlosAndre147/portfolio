@@ -12,14 +12,16 @@ export default function ProjectCard({ project }: ProjectCardProps) {
     >
       <div className="flex items-start justify-between mb-4">
         <div>
-          {project.badge && (
-            <span className="inline-block px-2 py-1 mb-3 text-xs font-mono font-medium bg-[var(--background)] border border-[var(--border-color)] rounded text-[var(--text-secondary)]">
-              {project.badge}
-            </span>
-          )}
-          <h3 className="text-xl font-bold text-[var(--text-primary)]">
-            {project.title}
-          </h3>
+          <div className="flex items-center gap-2 flex-wrap">
+            <h3 className="text-xl font-bold text-[var(--text-primary)]">
+              {project.title}
+            </h3>
+            {project.badge && (
+              <span className="inline-block px-2 py-1 text-xs font-mono font-medium bg-[var(--background)] border border-[var(--border-color)] rounded text-[var(--text-secondary)]">
+                {project.badge}
+              </span>
+            )}
+          </div>
         </div>
         
         <div className="flex items-center gap-3 text-[var(--text-secondary)]">
