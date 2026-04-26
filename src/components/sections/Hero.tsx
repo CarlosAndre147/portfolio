@@ -1,0 +1,109 @@
+"use client";
+
+import { motion, useScroll, useTransform } from "framer-motion";
+import FadeIn from "../motion/FadeIn";
+import TypewriterText from "../ui/TypewriterText";
+import * as Icons from "react-icons/fi";
+import { useLanguage } from "@/components/providers/LanguageProvider";
+
+export default function Hero() {
+  const { dict } = useLanguage();
+  const { personalInfo, common } = dict;
+
+  const { scrollY } = useScroll();
+  const opacity = useTransform(scrollY, [0, 200], [1, 0]);
+
+  return (
+    <section id="hero" className="relative min-h-[85vh] md:min-h-screen flex items-start md:items-center pt-32 md:pt-24 pb-12">
+      <div className="max-w-6xl mx-auto px-6 md:px-12 w-full">
+        <div className="max-w-3xl">
+          <FadeIn delay={0.2}>
+            <h1 className="text-4xl md:text-7xl font-extrabold tracking-tight text-[var(--text-primary)] leading-[1.1] mb-6">
+              {personalInfo.firstName} <br />
+              {personalInfo.lastName}.
+            </h1>
+          </FadeIn>
+
+          <FadeIn delay={0.3}>
+            <div className="text-xl md:text-2xl text-[var(--text-secondary)] mb-8 max-w-2xl leading-relaxed">
+              <div className="flex flex-col md:flex-row md:items-center">
+                <span>{personalInfo.title} {common.heroFocus}</span>
+                <span className="md:ml-2 h-[1.5em] flex items-center">
+                  <TypewriterText words={personalInfo.typewriterWords} />
+                </span>
+              </div>
+            </div>
+          </FadeIn>
+
+          <FadeIn delay={0.4}>
+            <p className="text-base md:text-lg text-[var(--text-secondary)] mb-12 max-w-xl leading-relaxed">
+              {personalInfo.bio}
+            </p>
+          </FadeIn>
+
+          <FadeIn delay={0.5}>
+            <div className="flex flex-wrap items-center gap-6">
+              <a
+                href="#projects"
+                className="px-6 py-3 bg-[var(--text-primary)] text-[var(--background)] font-semibold rounded-lg hover:opacity-90 transition-opacity flex-1 md:flex-none text-center"
+              >
+                {common.viewProjects}
+              </a>
+              <a
+                href={personalInfo.cvPath}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-6 py-3 bg-[var(--surface)] border border-[var(--border-color)] text-[var(--text-primary)] font-semibold rounded-lg hover:border-[var(--border-hover)] transition-all flex-1 md:flex-none text-center"
+              >
+                {common.downloadCV}
+              </a>
+              <div className="flex items-center gap-4 ml-2">
+                {personalInfo.socialLinks.map((link) => {
+                  const IconComponent = Icons[link.icon as keyof typeof Icons];
+                  return (
+                    <a
+                      key={link.name}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+                      aria-label={link.ariaLabel}
+                    >
+                      {IconComponent && <IconComponent size={24} />}
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+          </FadeIn>
+        </div>
+
+        {/* Scroll Indicator */}
+        <FadeIn delay={1} className="absolute bottom-10 left-1/2 -translate-x-1/2">
+          <motion.div 
+            style={{ opacity }}
+            className="flex flex-col items-center gap-4"
+          >
+            <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-[var(--text-secondary)]">
+              {common.scrollDown}
+            </span>
+            <div className="w-[24px] h-[40px] border-2 border-[var(--border-color)] rounded-full flex justify-center p-1.5">
+              <motion.div
+                animate={{
+                  y: [0, 12, 0],
+                  opacity: [1, 0.5, 1]
+                }}
+                transition={{
+                  duration: 2,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+                className="w-1.5 h-1.5 bg-[var(--text-primary)] rounded-full"
+              />
+            </div>
+          </motion.div>
+        </FadeIn>
+      </div>
+    </section>
+  );
+}

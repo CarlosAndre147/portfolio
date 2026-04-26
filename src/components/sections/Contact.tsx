@@ -1,0 +1,186 @@
+"use client";
+
+import { useState, useRef } from "react";
+import { FiArrowUpRight } from "react-icons/fi";
+import emailjs from "@emailjs/browser";
+import FadeIn from "../motion/FadeIn";
+import CopyEmailButton from "../ui/CopyEmailButton";
+import Toast from "../ui/Toast";
+import { useLanguage } from "@/components/providers/LanguageProvider";
+
+export default function Contact() {
+  const { dict } = useLanguage();
+  const { personalInfo, common } = dict;
+
+  const formRef = useRef<HTMLFormElement>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null);
+
+  const sendEmail = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      setToast({
+        message: common.toastMissingConfig,
+        type: "error"
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    emailjs.sendForm(serviceId, templateId, formRef.current!, publicKey)
+      .then(() => {
+        setToast({
+          message: common.toastSuccess,
+          type: "success"
+        });
+        formRef.current?.reset();
+      })
+      .catch((error) => {
+        console.error("EmailJS Error:", error);
+        setToast({
+          message: common.toastError,
+          type: "error"
+        });
+      })
+      .finally(() => {
+        setIsSubmitting(false);
+      });
+  };
+
+  return (
+    <section id="contact" className="py-20 md:py-32 border-t border-[var(--border-color)] bg-[var(--background)] scroll-mt-24">
+      <div className="max-w-6xl mx-auto px-6 md:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+          <div className="flex flex-col justify-center">
+            <FadeIn>
+              <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[var(--text-primary)] mb-6">
+                {common.contactTitle}
+              </h2>
+            </FadeIn>
+
+            <FadeIn delay={0.2}>
+              <p className="text-lg text-[var(--text-secondary)] mb-8 md:mb-12 max-w-md leading-relaxed">
+                {common.contactDescription}
+              </p>
+            </FadeIn>
+
+            <div className="space-y-8">
+              <FadeIn delay={0.3}>
+                <div className="flex flex-col gap-2">
+                  <span className="text-sm font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+                    {common.emailTitle}
+                  </span>
+                  <div className="flex items-center gap-3">
+                    <div className="flex-1 bg-[var(--surface)] border border-[var(--border-color)] px-4 py-2.5 rounded-lg overflow-hidden">
+                      <span className="text-base md:text-xl text-[var(--text-primary)] break-all font-medium">
+                        {personalInfo.email}
+                      </span>
+                    </div>
+                    <CopyEmailButton email={personalInfo.email} copyText={common.emailCopied} defaultText={common.emailNotCopied} />
+                  </div>
+                </div>
+              </FadeIn>
+
+              <FadeIn delay={0.4}>
+                <div className="flex flex-col gap-2">
+                  <span className="text-sm font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+                    {common.socialsTitle}
+                  </span>
+                  <div className="flex flex-wrap gap-x-8 gap-y-4">
+                    {personalInfo.socialLinks.map((link) => (
+                      <a
+                        key={link.name}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group flex items-center gap-1.5 text-lg font-medium text-[var(--text-primary)] hover:text-[var(--text-secondary)] transition-colors"
+                      >
+                        {link.name}
+                        <FiArrowUpRight className="text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" size={18} />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </FadeIn>
+            </div>
+          </div>
+
+          <FadeIn delay={0.3}>
+            <form
+              ref={formRef}
+              onSubmit={sendEmail}
+              className="bg-[var(--surface)] border border-[var(--border-color)] p-6 md:p-10 rounded-2xl shadow-xl"
+            >
+              <div className="space-y-6">
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="user_name" className="text-sm font-semibold text-[var(--text-primary)]">
+                    {common.formName}
+                  </label>
+                  <input
+                    type="text"
+                    id="user_name"
+                    name="name"
+                    required
+                    placeholder={common.formNamePlaceholder}
+                    className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border-color)] rounded-lg focus:outline-none focus:border-[var(--text-primary)] transition-colors"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="user_email" className="text-sm font-semibold text-[var(--text-primary)]">
+                    {common.formEmail}
+                  </label>
+                  <input
+                    type="email"
+                    id="user_email"
+                    name="email"
+                    required
+                    placeholder={common.formEmailPlaceholder}
+                    className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border-color)] rounded-lg focus:outline-none focus:border-[var(--text-primary)] transition-colors"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="message" className="text-sm font-semibold text-[var(--text-primary)]">
+                    {common.formMessage}
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    required
+                    rows={4}
+                    placeholder={common.formMessagePlaceholder}
+                    className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border-color)] rounded-lg focus:outline-none focus:border-[var(--text-primary)] transition-colors resize-none"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full py-4 bg-[var(--text-primary)] text-[var(--background)] font-bold rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50"
+                >
+                  {isSubmitting ? common.formSubmitting : common.formSubmit}
+                </button>
+              </div>
+            </form>
+          </FadeIn>
+        </div>
+      </div>
+
+      {toast && (
+        <Toast
+          message={toast.message}
+          type={toast.type}
+          isVisible={true}
+          onClose={() => setToast(null)}
+        />
+      )}
+    </section>
+  );
+}
