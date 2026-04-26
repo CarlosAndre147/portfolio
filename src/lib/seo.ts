@@ -1,4 +1,4 @@
-const DEFAULT_SITE_URL = "https://carlosandre.dev";
+const DEFAULT_SITE_URL = "https://www.carlosandrealmeida.dev";
 
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") || DEFAULT_SITE_URL;
