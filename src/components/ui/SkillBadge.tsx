@@ -1,17 +1,48 @@
 import type { Skill } from "@/lib/types";
-import * as SiIcons from "react-icons/si";
-import * as FaIcons from "react-icons/fa";
+import {
+  SiTypescript,
+  SiJavascript,
+  SiOpenjdk,
+  SiPhp,
+  SiPostgresql,
+  SiNextdotjs,
+  SiReact,
+  SiNestjs,
+  SiNodedotjs,
+  SiVuedotjs,
+  SiMysql,
+  SiMongodb,
+  SiGit,
+  SiGithub,
+  SiDocker,
+} from "react-icons/si";
+import { FaAws } from "react-icons/fa";
 
 interface SkillBadgeProps {
   skill: Skill;
 }
 
+const skillIcons = {
+  SiTypescript,
+  SiJavascript,
+  SiOpenjdk,
+  SiPhp,
+  SiPostgresql,
+  SiNextdotjs,
+  SiReact,
+  SiNestjs,
+  SiNodedotjs,
+  SiVuedotjs,
+  SiMysql,
+  SiMongodb,
+  SiGit,
+  SiGithub,
+  SiDocker,
+  FaAws,
+} as const;
+
 export default function SkillBadge({ skill }: SkillBadgeProps) {
-  // Try to find icon in Si, then Fa
-  const siIcons = SiIcons as unknown as Record<string, React.ElementType>;
-  const faIcons = FaIcons as unknown as Record<string, React.ElementType>;
-  
-  const IconComponent = siIcons[skill.icon] || faIcons[skill.icon];
+  const IconComponent = skillIcons[skill.icon as keyof typeof skillIcons];
 
   return (
     <div className="flex items-center gap-3 p-3 bg-[var(--surface)] border border-[var(--border-color)] rounded-lg hover:border-[var(--border-hover)] transition-colors group">

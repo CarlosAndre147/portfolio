@@ -60,7 +60,6 @@ export interface PersonalInfo {
   aboutText: string;
   email: string;
   location: string;
-  projectsDelivered: number;
   availableForFreelance: boolean;
   socialLinks: SocialLink[];
   typewriterWords: string[];

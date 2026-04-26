@@ -1,11 +1,14 @@
 "use client";
 
 import FadeIn from "../motion/FadeIn";
-import { useLanguage } from "@/components/providers/LanguageProvider";
 import TimelineItem from "../ui/TimelineItem";
+import type { Dictionary } from "@/lib/dictionaries/types";
 
-export default function Experience() {
-  const { dict } = useLanguage();
+interface ExperienceProps {
+  dict: Dictionary;
+}
+
+export default function Experience({ dict }: ExperienceProps) {
   const { experiences, common } = dict;
 
   const workExperience = experiences.filter(exp => exp.type === "work");

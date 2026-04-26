@@ -20,24 +20,32 @@ export default function TypewriterText({
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    const word = words[currentWordIndex];
-    let timer: NodeJS.Timeout;
+    if (words.length === 0) return;
 
-    if (isDeleting) {
+    const word = words[currentWordIndex];
+    let timer: ReturnType<typeof setTimeout>;
+
+    if (!isDeleting && currentText === word) {
       timer = setTimeout(() => {
-        setCurrentText((prev) => prev.substring(0, prev.length - 1));
-        if (currentText.length === 0) {
+        setIsDeleting(true);
+      }, pauseDuration);
+    } else if (isDeleting && currentText.length === 0) {
+      timer = setTimeout(() => {
+        setCurrentWordIndex((prev) => (prev + 1) % words.length);
+        setIsDeleting(false);
+      }, typingSpeed);
+    } else {
+      timer = setTimeout(() => {
+        setCurrentText((prev) => {
+          if (isDeleting) return prev.slice(0, -1);
+          return word.substring(0, prev.length + 1);
+        });
+
+        if (isDeleting && currentText.length <= 1) {
           setIsDeleting(false);
           setCurrentWordIndex((prev) => (prev + 1) % words.length);
         }
-      }, deletingSpeed);
-    } else {
-      timer = setTimeout(() => {
-        setCurrentText((prev) => word.substring(0, prev.length + 1));
-        if (currentText.length === word.length) {
-          setTimeout(() => setIsDeleting(true), pauseDuration);
-        }
-      }, typingSpeed);
+      }, isDeleting ? deletingSpeed : typingSpeed);
     }
 
     return () => clearTimeout(timer);

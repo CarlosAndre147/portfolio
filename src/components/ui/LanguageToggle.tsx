@@ -1,12 +1,14 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { useLanguage } from "@/components/providers/LanguageProvider";
 
-export default function LanguageToggle() {
+interface LanguageToggleProps {
+  lang: string;
+}
+
+export default function LanguageToggle({ lang }: LanguageToggleProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const { lang } = useLanguage();
 
   const toggleLanguage = () => {
     const newLang = lang === "pt" ? "en" : "pt";

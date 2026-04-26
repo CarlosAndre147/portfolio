@@ -2,11 +2,13 @@
 
 import Image from "next/image";
 import FadeIn from "../motion/FadeIn";
-import AnimatedCounter from "../ui/AnimatedCounter";
-import { useLanguage } from "@/components/providers/LanguageProvider";
+import type { Dictionary } from "@/lib/dictionaries/types";
 
-export default function About() {
-  const { dict } = useLanguage();
+interface AboutProps {
+  dict: Dictionary;
+}
+
+export default function About({ dict }: AboutProps) {
   const { personalInfo, common } = dict;
 
   return (
@@ -39,30 +41,6 @@ export default function About() {
                 {personalInfo.aboutText}
               </p>
             </FadeIn>
-
-            <div className="grid grid-cols-2 gap-6 md:gap-8 pt-4">
-              <FadeIn delay={0.4}>
-                <div>
-                  <div className="text-4xl font-bold text-[var(--text-primary)] mb-1">
-                    <AnimatedCounter value={personalInfo.projectsDelivered} />+
-                  </div>
-                  <p className="text-sm text-[var(--text-secondary)] uppercase tracking-wider">
-                    {common.projectsDelivered}
-                  </p>
-                </div>
-              </FadeIn>
-
-              <FadeIn delay={0.5}>
-                <div>
-                  <div className="text-4xl font-bold text-[var(--text-primary)] mb-1">
-                    100%
-                  </div>
-                  <p className="text-sm text-[var(--text-secondary)] uppercase tracking-wider">
-                    {common.clientSatisfaction}
-                  </p>
-                </div>
-              </FadeIn>
-            </div>
           </div>
         </div>
       </div>

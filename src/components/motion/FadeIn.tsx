@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
+import { motion, type Variants, useReducedMotion } from "framer-motion";
 import { type ReactNode } from "react";
 
 interface FadeInProps {
@@ -10,6 +10,7 @@ interface FadeInProps {
   duration?: number;
   className?: string;
   once?: boolean;
+  initiallyVisible?: boolean;
 }
 
 const directionOffsets = {
@@ -26,7 +27,9 @@ export default function FadeIn({
   duration = 0.4,
   className,
   once = true,
+  initiallyVisible = false,
 }: FadeInProps) {
+  const reduceMotion = useReducedMotion();
   const offset = directionOffsets[direction];
 
   const variants: Variants = {
@@ -49,9 +52,9 @@ export default function FadeIn({
   return (
     <motion.div
       variants={variants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once, amount: 0.2 }}
+      initial={reduceMotion || initiallyVisible ? false : "hidden"}
+      whileInView={reduceMotion ? undefined : "visible"}
+      viewport={reduceMotion ? undefined : { once, amount: 0.2 }}
       className={className}
     >
       {children}

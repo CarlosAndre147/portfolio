@@ -2,21 +2,23 @@
 
 import { useState, useRef } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
-import emailjs from "@emailjs/browser";
 import FadeIn from "../motion/FadeIn";
 import CopyEmailButton from "../ui/CopyEmailButton";
 import Toast from "../ui/Toast";
-import { useLanguage } from "@/components/providers/LanguageProvider";
+import type { Dictionary } from "@/lib/dictionaries/types";
 
-export default function Contact() {
-  const { dict } = useLanguage();
+interface ContactProps {
+  dict: Dictionary;
+}
+
+export default function Contact({ dict }: ContactProps) {
   const { personalInfo, common } = dict;
 
   const formRef = useRef<HTMLFormElement>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null);
 
-  const sendEmail = (e: React.FormEvent) => {
+  const sendEmail = async (e: React.FormEvent) => {
     e.preventDefault();
 
     const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
@@ -33,24 +35,24 @@ export default function Contact() {
 
     setIsSubmitting(true);
 
-    emailjs.sendForm(serviceId, templateId, formRef.current!, publicKey)
-      .then(() => {
-        setToast({
-          message: common.toastSuccess,
-          type: "success"
-        });
-        formRef.current?.reset();
-      })
-      .catch((error) => {
-        console.error("EmailJS Error:", error);
-        setToast({
-          message: common.toastError,
-          type: "error"
-        });
-      })
-      .finally(() => {
-        setIsSubmitting(false);
+    try {
+      const { default: emailjs } = await import("@emailjs/browser");
+      await emailjs.sendForm(serviceId, templateId, formRef.current!, publicKey);
+
+      setToast({
+        message: common.toastSuccess,
+        type: "success",
       });
+      formRef.current?.reset();
+    } catch (error) {
+      console.error("EmailJS Error:", error);
+      setToast({
+        message: common.toastError,
+        type: "error",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (

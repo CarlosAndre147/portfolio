@@ -18,7 +18,6 @@ export const pt: Dictionary = {
       "Sou desenvolvedor fullstack com experiência em construir produtos digitais do zero ao deploy. Meu foco é criar sistemas escaláveis e bem arquitetados, com atenção tanto à experiência do desenvolvedor quanto à do usuário final. Trabalho com o ecossistema JavaScript/TypeScript no dia a dia — NestJS no backend, Next.js no frontend — e tenho experiência com Java e PHP em projetos legados. Acredito que código bom é código que outro dev entende sem precisar de explicação.",
     email: "carlosandrealmeida139@gmail.com",
     location: "Minas Gerais, Brasil",
-    projectsDelivered: 4,
     availableForFreelance: true,
     socialLinks: [
       {
@@ -162,8 +161,6 @@ export const pt: Dictionary = {
     scrollDown: "Role para baixo",
     heroFocus: "focado em",
     about: "Sobre mim.",
-    projectsDelivered: "Projetos Entregues",
-    clientSatisfaction: "Satisfação dos Clientes",
     technicalSkills: "Habilidades Técnicas.",
     selectedProjects: "Projetos Selecionados.",
     trajectory: "Trajetória.",

@@ -2,10 +2,13 @@
 
 import FadeIn from "../motion/FadeIn";
 import SkillBadge from "../ui/SkillBadge";
-import { useLanguage } from "@/components/providers/LanguageProvider";
+import type { Dictionary } from "@/lib/dictionaries/types";
 
-export default function Skills() {
-  const { dict } = useLanguage();
+interface SkillsProps {
+  dict: Dictionary;
+}
+
+export default function Skills({ dict }: SkillsProps) {
   const { skillCategories, common } = dict;
 
   return (

@@ -1,10 +1,18 @@
 "use client";
 
-import { useLanguage } from "@/components/providers/LanguageProvider";
-import * as Icons from "react-icons/fi";
+import { FiGithub, FiLinkedin } from "react-icons/fi";
+import type { Dictionary } from "@/lib/dictionaries/types";
 
-export default function Footer() {
-  const { dict } = useLanguage();
+const socialIcons = {
+  FiGithub,
+  FiLinkedin,
+} as const;
+
+interface FooterProps {
+  dict: Dictionary;
+}
+
+export default function Footer({ dict }: FooterProps) {
   const { personalInfo, common } = dict;
 
   return (
@@ -16,7 +24,8 @@ export default function Footer() {
 
         <div className="flex items-center gap-6">
           {personalInfo.socialLinks.map((link) => {
-            const IconComponent = Icons[link.icon as keyof typeof Icons];
+            const IconComponent =
+              socialIcons[link.icon as keyof typeof socialIcons];
             return (
               <a
                 key={link.name}

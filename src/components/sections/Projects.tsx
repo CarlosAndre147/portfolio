@@ -2,10 +2,13 @@
 
 import FadeIn from "../motion/FadeIn";
 import ProjectCard from "../ui/ProjectCard";
-import { useLanguage } from "@/components/providers/LanguageProvider";
+import type { Dictionary } from "@/lib/dictionaries/types";
 
-export default function Projects() {
-  const { dict } = useLanguage();
+interface ProjectsProps {
+  dict: Dictionary;
+}
+
+export default function Projects({ dict }: ProjectsProps) {
   const { projects, common } = dict;
 
   return (

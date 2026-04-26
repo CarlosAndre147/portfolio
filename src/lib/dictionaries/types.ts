@@ -13,8 +13,6 @@ export interface Dictionary {
     scrollDown: string;
     heroFocus: string;
     about: string;
-    projectsDelivered: string;
-    clientSatisfaction: string;
     technicalSkills: string;
     selectedProjects: string;
     trajectory: string;

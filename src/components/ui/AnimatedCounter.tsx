@@ -16,6 +16,8 @@ export default function AnimatedCounter({
 }: AnimatedCounterProps) {
   const [count, setCount] = useState(0);
   const ref = useRef<HTMLSpanElement>(null);
+  const frameRef = useRef<number | null>(null);
+  const lastValueRef = useRef(-1);
   const isInView = useInView(ref, { once: true, amount: 0.5 });
 
   useEffect(() => {
@@ -28,15 +30,24 @@ export default function AnimatedCounter({
       
       // Easing function for smooth deceleration
       const easeOutQuart = 1 - Math.pow(1 - progress, 4);
-      
-      setCount(Math.floor(easeOutQuart * value));
+      const nextCount = Math.floor(easeOutQuart * value);
+      if (nextCount !== lastValueRef.current) {
+        lastValueRef.current = nextCount;
+        setCount(nextCount);
+      }
 
       if (progress < 1) {
-        window.requestAnimationFrame(step);
+        frameRef.current = window.requestAnimationFrame(step);
       }
     };
 
-    window.requestAnimationFrame(step);
+    frameRef.current = window.requestAnimationFrame(step);
+
+    return () => {
+      if (frameRef.current) {
+        window.cancelAnimationFrame(frameRef.current);
+      }
+    };
   }, [value, duration, isInView]);
 
   return (

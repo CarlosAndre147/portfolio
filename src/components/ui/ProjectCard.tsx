@@ -7,12 +7,8 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <div 
-      className={`group flex flex-col h-full bg-[var(--surface)] border ${
-        project.isPersonal 
-          ? "border-[var(--text-secondary)] hover:border-[var(--text-primary)]" 
-          : "border-[var(--border-color)] hover:border-[var(--border-hover)]"
-      } rounded-xl p-6 transition-colors`}
+    <div
+      className="group flex flex-col h-full bg-[var(--surface)] border border-[var(--border-color)] hover:border-[var(--border-hover)] rounded-xl p-6 transition-colors"
     >
       <div className="flex items-start justify-between mb-4">
         <div>

@@ -5,12 +5,15 @@ import { motion, AnimatePresence } from "framer-motion";
 import { FiMenu, FiX } from "react-icons/fi";
 import ThemeToggle from "./ThemeToggle";
 import LanguageToggle from "./LanguageToggle";
-import { useLanguage } from "@/components/providers/LanguageProvider";
+import type { NavItem, PersonalInfo } from "@/lib/types";
 
-export default function Navbar() {
-  const { dict } = useLanguage();
-  const { navItems, personalInfo } = dict;
+interface NavbarProps {
+  navItems: NavItem[];
+  personalInfo: Pick<PersonalInfo, "firstName">;
+  lang: string;
+}
 
+export default function Navbar({ navItems, personalInfo, lang }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -28,8 +31,22 @@ export default function Navbar() {
   const toggleMenu = () => setIsOpen(!isOpen);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
+    let ticking = false;
+
+    const updateScrollState = () => {
+      const nextScrolled = window.scrollY > 20;
+      setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
+      ticking = false;
+    };
+
+    const handleScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(updateScrollState);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -63,7 +80,7 @@ export default function Navbar() {
             <div className="h-4 w-px bg-[var(--border-color)]" />
             
             <div className="flex items-center gap-4">
-              <LanguageToggle />
+              <LanguageToggle lang={lang} />
               <ThemeToggle />
             </div>
           </div>
@@ -123,7 +140,7 @@ export default function Navbar() {
               <div className="mt-auto pt-8 border-t border-[var(--border-color)] flex flex-col gap-6">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold uppercase tracking-widest text-[var(--text-secondary)]">Idioma</span>
-                  <LanguageToggle />
+                  <LanguageToggle lang={lang} />
                 </div>
               </div>
             </motion.div>
