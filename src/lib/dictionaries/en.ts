@@ -34,7 +34,7 @@ export const en: Dictionary = {
       },
     ],
     typewriterWords: ["NestJS", "Next.js", "Node.js", "Java"],
-    cvPath: "/carlos_andre_cv.pdf",
+    cvPath: "/cv_carlos_andre.pdf",
     avatarPath: "/avatar.webp",
   },
   projects: [
@@ -159,7 +159,7 @@ export const en: Dictionary = {
     viewProjects: "View Projects",
     downloadCV: "Download CV",
     scrollDown: "Scroll Down",
-    heroFocus: "focused on",
+    heroFocus: "//",
     about: "About me.",
     technicalSkills: "Technical Skills.",
     selectedProjects: "Selected Projects.",

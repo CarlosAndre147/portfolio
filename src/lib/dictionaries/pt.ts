@@ -34,7 +34,7 @@ export const pt: Dictionary = {
       },
     ],
     typewriterWords: ["NestJS", "Next.js", "Node.js", "Java"],
-    cvPath: "/cv_carlos_andre.pdf",
+    cvPath: "/carlos_andre_cv.pdf",
     avatarPath: "/avatar.webp",
   },
   projects: [
