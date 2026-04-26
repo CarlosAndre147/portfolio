@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { getDictionary } from "@/lib/dictionaries";
 import { absoluteUrl, siteUrl, supportedLanguages } from "@/lib/seo";
 import "../globals.css";
@@ -138,6 +139,7 @@ export default async function RootLayout(props: {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
         {props.children}
+        <Analytics />
       </body>
     </html>
   );
