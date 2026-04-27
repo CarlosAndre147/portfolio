@@ -13,9 +13,63 @@ interface NavbarProps {
   lang: string;
 }
 
+const MOBILE_ANCHOR_OFFSET_RATIO = 0.05;
+
 export default function Navbar({ navItems, personalInfo, lang }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  const handleAnchorClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+    shouldCloseMenu = false
+  ) => {
+    if (!href.startsWith("#")) {
+      if (shouldCloseMenu) setIsOpen(false);
+      return;
+    }
+
+    const targetId = href.slice(1);
+    const targetElement = document.getElementById(targetId);
+    if (!targetElement) {
+      if (shouldCloseMenu) setIsOpen(false);
+      return;
+    }
+
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+    if (isMobile) {
+      event.preventDefault();
+
+      const elementRect = targetElement.getBoundingClientRect();
+      const elementTop = window.scrollY + elementRect.top;
+      const mobileOffset = window.innerHeight * MOBILE_ANCHOR_OFFSET_RATIO;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollTarget = Math.max(0, Math.min(elementTop - mobileOffset, maxScroll));
+
+      window.scrollTo({
+        top: scrollTarget,
+        behavior: "smooth",
+      });
+
+      if (shouldCloseMenu) setIsOpen(false);
+      return;
+    }
+
+    event.preventDefault();
+
+    const elementRect = targetElement.getBoundingClientRect();
+    const elementTop = window.scrollY + elementRect.top;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const centeredTarget = elementTop - (window.innerHeight - elementRect.height) / 2;
+    const scrollTarget = Math.max(0, Math.min(centeredTarget, maxScroll));
+
+    window.scrollTo({
+      top: scrollTarget,
+      behavior: "smooth",
+    });
+
+    if (shouldCloseMenu) setIsOpen(false);
+  };
 
   useEffect(() => {
     if (isOpen) {
@@ -58,7 +112,11 @@ export default function Navbar({ navItems, personalInfo, lang }: NavbarProps) {
         }`}
       >
         <div className="max-w-6xl mx-auto px-6 md:px-12 flex items-center justify-between">
-          <a href="#hero" className="text-lg md:text-xl font-bold tracking-tighter text-[var(--text-primary)]">
+          <a
+            href="#hero"
+            onClick={(event) => handleAnchorClick(event, "#hero")}
+            className="text-lg md:text-xl font-bold tracking-tighter text-[var(--text-primary)]"
+          >
             {personalInfo.firstName}
             <span className="text-[var(--text-secondary)]">.</span>
           </a>
@@ -70,6 +128,7 @@ export default function Navbar({ navItems, personalInfo, lang }: NavbarProps) {
                 <a
                   key={item.label}
                   href={item.href}
+                  onClick={(event) => handleAnchorClick(event, item.href)}
                   className="text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
                 >
                   {item.label}
@@ -130,7 +189,7 @@ export default function Navbar({ navItems, personalInfo, lang }: NavbarProps) {
                 <a
                   key={item.label}
                   href={item.href}
-                  onClick={() => setIsOpen(false)}
+                  onClick={(event) => handleAnchorClick(event, item.href, true)}
                   className="text-2xl font-bold text-[var(--text-primary)] tracking-tight hover:text-[var(--text-secondary)] transition-colors"
                 >
                   {item.label}

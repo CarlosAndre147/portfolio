@@ -15,12 +15,47 @@ interface HeroProps {
   dict: Dictionary;
 }
 
+const MOBILE_ANCHOR_OFFSET_RATIO = 0.05;
+
 export default function Hero({ dict }: HeroProps) {
   const { personalInfo, common } = dict;
   const reduceMotion = useReducedMotion();
 
   const { scrollY } = useScroll();
   const opacity = useTransform(scrollY, [0, 200], [1, 0]);
+
+  const handleProjectsClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    const targetElement = document.getElementById("projects");
+    if (!targetElement) return;
+
+    event.preventDefault();
+
+    const elementRect = targetElement.getBoundingClientRect();
+    const elementTop = window.scrollY + elementRect.top;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+
+    const scrollTarget = isMobile
+      ? Math.max(
+          0,
+          Math.min(
+            elementTop - window.innerHeight * MOBILE_ANCHOR_OFFSET_RATIO,
+            maxScroll
+          )
+        )
+      : Math.max(
+          0,
+          Math.min(
+            elementTop - (window.innerHeight - elementRect.height) / 2,
+            maxScroll
+          )
+        );
+
+    window.scrollTo({
+      top: scrollTarget,
+      behavior: "smooth",
+    });
+  };
 
   return (
     <section id="hero" className="relative min-h-[85vh] md:min-h-screen flex items-start md:items-center pt-32 md:pt-24 pb-12">
@@ -54,6 +89,7 @@ export default function Hero({ dict }: HeroProps) {
             <div className="flex flex-wrap items-center gap-4 md:gap-6">
               <a
                 href="#projects"
+                onClick={handleProjectsClick}
                 className="px-4 md:px-6 py-2.5 md:py-3 text-base md:text-lg bg-[var(--text-primary)] text-[var(--background)] font-semibold rounded-lg hover:opacity-90 transition-opacity flex-none text-center"
               >
                 {common.viewProjects}
