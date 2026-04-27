@@ -1,3 +1,6 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
 import { FiExternalLink, FiGithub } from "react-icons/fi";
 import type { Project } from "@/lib/types";
 
@@ -6,16 +9,22 @@ interface ProjectCardProps {
 }
 
 export default function ProjectCard({ project }: ProjectCardProps) {
+  const reduceMotion = useReducedMotion();
+
   return (
-    <div
+    <motion.div
+      whileHover={
+        reduceMotion
+          ? undefined
+          : { y: -6, boxShadow: "0 20px 40px rgba(0,0,0,0.15)" }
+      }
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
       className="group flex flex-col h-full bg-[var(--surface)] border border-[var(--border-color)] hover:border-[var(--border-hover)] rounded-xl p-6 transition-colors"
     >
       <div className="flex items-start justify-between mb-4">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
-            <h3 className="text-xl font-bold text-[var(--text-primary)]">
-              {project.title}
-            </h3>
+            <h3 className="text-xl font-bold text-[var(--text-primary)]">{project.title}</h3>
             {project.badge && (
               <span className="inline-block px-2 py-1 text-xs font-mono font-medium bg-[var(--background)] border border-[var(--border-color)] rounded text-[var(--text-secondary)]">
                 {project.badge}
@@ -23,10 +32,10 @@ export default function ProjectCard({ project }: ProjectCardProps) {
             )}
           </div>
         </div>
-        
+
         <div className="flex items-center gap-3 text-[var(--text-secondary)]">
           {project.githubUrl && (
-            <a 
+            <a
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -37,7 +46,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
             </a>
           )}
           {project.liveUrl && (
-            <a 
+            <a
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -56,7 +65,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
 
       <div className="flex flex-wrap gap-2 mt-auto">
         {project.stack.map((tech) => (
-          <span 
+          <span
             key={tech}
             className="text-xs font-mono px-2 py-1 bg-[var(--background)] border border-[var(--border-color)] text-[var(--text-secondary)] rounded"
           >
@@ -64,6 +73,6 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           </span>
         ))}
       </div>
-    </div>
+    </motion.div>
   );
 }

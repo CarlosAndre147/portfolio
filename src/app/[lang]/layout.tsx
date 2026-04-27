@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { getDictionary } from "@/lib/dictionaries";
 import { absoluteUrl, siteUrl, supportedLanguages } from "@/lib/seo";
+import Providers from "@/components/Providers";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -128,6 +129,7 @@ export default async function RootLayout(props: {
   return (
     <html lang={params.lang} suppressHydrationWarning data-scroll-behavior="smooth">
       <body
+        suppressHydrationWarning
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <script
@@ -138,7 +140,7 @@ export default async function RootLayout(props: {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
-        {props.children}
+        <Providers>{props.children}</Providers>
         <Analytics />
       </body>
     </html>

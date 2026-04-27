@@ -2,7 +2,7 @@
 
 import { useState, useRef } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
-import FadeIn from "../motion/FadeIn";
+import AnimatedSection, { StaggerGroup, StaggerItem } from "@/components/AnimatedSection";
 import CopyEmailButton from "../ui/CopyEmailButton";
 import Toast from "../ui/Toast";
 import type { Dictionary } from "@/lib/dictionaries/types";
@@ -28,7 +28,7 @@ export default function Contact({ dict }: ContactProps) {
     if (!serviceId || !templateId || !publicKey) {
       setToast({
         message: common.toastMissingConfig,
-        type: "error"
+        type: "error",
       });
       return;
     }
@@ -60,20 +60,23 @@ export default function Contact({ dict }: ContactProps) {
       <div className="max-w-6xl mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
           <div className="flex flex-col justify-center">
-            <FadeIn>
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[var(--text-primary)] mb-6">
-                {common.contactTitle}
-              </h2>
-            </FadeIn>
+            <AnimatedSection
+              as="h2"
+              className="text-3xl md:text-5xl font-bold tracking-tight text-[var(--text-primary)] mb-6"
+            >
+              {common.contactTitle}
+            </AnimatedSection>
 
-            <FadeIn delay={0.2}>
-              <p className="text-lg text-[var(--text-secondary)] mb-8 md:mb-12 max-w-md leading-relaxed">
-                {common.contactDescription}
-              </p>
-            </FadeIn>
+            <AnimatedSection
+              as="p"
+              delay={0.08}
+              className="text-lg text-[var(--text-secondary)] mb-8 md:mb-12 max-w-md leading-relaxed"
+            >
+              {common.contactDescription}
+            </AnimatedSection>
 
             <div className="space-y-8">
-              <FadeIn delay={0.3}>
+              <AnimatedSection delay={0.12}>
                 <div className="flex flex-col gap-2">
                   <span className="text-sm font-bold uppercase tracking-wider text-[var(--text-secondary)]">
                     {common.emailTitle}
@@ -93,9 +96,9 @@ export default function Contact({ dict }: ContactProps) {
                     />
                   </div>
                 </div>
-              </FadeIn>
+              </AnimatedSection>
 
-              <FadeIn delay={0.4}>
+              <AnimatedSection delay={0.16}>
                 <div className="flex flex-col gap-2">
                   <span className="text-sm font-bold uppercase tracking-wider text-[var(--text-secondary)]">
                     {common.socialsTitle}
@@ -110,74 +113,85 @@ export default function Contact({ dict }: ContactProps) {
                         className="group flex items-center gap-1.5 text-base md:text-lg font-medium text-[var(--text-primary)] hover:text-[var(--text-secondary)] transition-colors"
                       >
                         {link.name}
-                        <FiArrowUpRight className="text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" size={16} />
+                        <FiArrowUpRight
+                          className="text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          size={16}
+                        />
                       </a>
                     ))}
                   </div>
                 </div>
-              </FadeIn>
+              </AnimatedSection>
             </div>
           </div>
 
-          <FadeIn delay={0.3}>
+          <AnimatedSection delay={0.1}>
             <form
               ref={formRef}
               onSubmit={sendEmail}
               className="bg-[var(--surface)] border border-[var(--border-color)] p-6 md:p-10 rounded-2xl shadow-xl"
             >
-              <div className="space-y-6">
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="user_name" className="text-sm font-semibold text-[var(--text-primary)]">
-                    {common.formName}
-                  </label>
-                  <input
-                    type="text"
-                    id="user_name"
-                    name="name"
-                    required
-                    placeholder={common.formNamePlaceholder}
-                    className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border-color)] rounded-lg focus:outline-none focus:border-[var(--text-primary)] transition-colors"
-                  />
-                </div>
+              <StaggerGroup className="space-y-6">
+                <StaggerItem>
+                  <div className="flex flex-col gap-2">
+                    <label htmlFor="user_name" className="text-sm font-semibold text-[var(--text-primary)]">
+                      {common.formName}
+                    </label>
+                    <input
+                      type="text"
+                      id="user_name"
+                      name="name"
+                      required
+                      placeholder={common.formNamePlaceholder}
+                      className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border-color)] rounded-lg focus:outline-none focus:border-[var(--text-primary)] transition-colors"
+                    />
+                  </div>
+                </StaggerItem>
 
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="user_email" className="text-sm font-semibold text-[var(--text-primary)]">
-                    {common.formEmail}
-                  </label>
-                  <input
-                    type="email"
-                    id="user_email"
-                    name="email"
-                    required
-                    placeholder={common.formEmailPlaceholder}
-                    className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border-color)] rounded-lg focus:outline-none focus:border-[var(--text-primary)] transition-colors"
-                  />
-                </div>
+                <StaggerItem>
+                  <div className="flex flex-col gap-2">
+                    <label htmlFor="user_email" className="text-sm font-semibold text-[var(--text-primary)]">
+                      {common.formEmail}
+                    </label>
+                    <input
+                      type="email"
+                      id="user_email"
+                      name="email"
+                      required
+                      placeholder={common.formEmailPlaceholder}
+                      className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border-color)] rounded-lg focus:outline-none focus:border-[var(--text-primary)] transition-colors"
+                    />
+                  </div>
+                </StaggerItem>
 
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="message" className="text-sm font-semibold text-[var(--text-primary)]">
-                    {common.formMessage}
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    required
-                    rows={4}
-                    placeholder={common.formMessagePlaceholder}
-                    className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border-color)] rounded-lg focus:outline-none focus:border-[var(--text-primary)] transition-colors resize-none"
-                  />
-                </div>
+                <StaggerItem>
+                  <div className="flex flex-col gap-2">
+                    <label htmlFor="message" className="text-sm font-semibold text-[var(--text-primary)]">
+                      {common.formMessage}
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      required
+                      rows={4}
+                      placeholder={common.formMessagePlaceholder}
+                      className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border-color)] rounded-lg focus:outline-none focus:border-[var(--text-primary)] transition-colors resize-none"
+                    />
+                  </div>
+                </StaggerItem>
 
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full py-4 bg-[var(--text-primary)] text-[var(--background)] font-bold rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50"
-                >
-                  {isSubmitting ? common.formSubmitting : common.formSubmit}
-                </button>
-              </div>
+                <StaggerItem>
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full py-4 bg-[var(--text-primary)] text-[var(--background)] font-bold rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50"
+                  >
+                    {isSubmitting ? common.formSubmitting : common.formSubmit}
+                  </button>
+                </StaggerItem>
+              </StaggerGroup>
             </form>
-          </FadeIn>
+          </AnimatedSection>
         </div>
       </div>
 
