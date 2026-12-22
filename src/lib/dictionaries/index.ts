@@ -1,12 +1,10 @@
 import { pt } from "./pt";
 import { en } from "./en";
-import type { Dictionary } from "./types";
+import type { Dictionary, Lang } from "./types";
 
-const dictionaries: Record<string, Dictionary> = {
-  pt,
-  en,
-};
+const dictionaries: Record<Lang, Dictionary> = { pt, en };
 
-export const getDictionary = (lang: string): Dictionary => {
-  return dictionaries[lang] || dictionaries["pt"];
-};
+export const isLang = (value: string): value is Lang => value in dictionaries;
+
+export const getDictionary = (lang: string): Dictionary =>
+  dictionaries[isLang(lang) ? lang : "pt"];

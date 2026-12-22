@@ -1,24 +1,15 @@
 import type { MetadataRoute } from "next";
-import { absoluteUrl, supportedLanguages } from "@/lib/seo";
+import { getDictionary } from "@/lib/dictionaries";
+import { lastModified } from "@/lib/modified";
+import { absoluteUrl, alternateLanguages, pagePath, supportedLanguages } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  const entries: MetadataRoute.Sitemap = [];
-
-  for (const lang of supportedLanguages) {
-    entries.push({
-      url: absoluteUrl(`/${lang}`),
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 1,
-      alternates: {
-        languages: {
-          "pt-BR": absoluteUrl("/pt"),
-          en: absoluteUrl("/en"),
-        },
-      },
-    });
-  }
-
-  return entries;
+  return supportedLanguages.flatMap((lang) => {
+    const dict = getDictionary(lang);
+    return [undefined, ...dict.projects].map((project) => ({
+      url: absoluteUrl(pagePath(lang, project)),
+      lastModified: lastModified(dict, project),
+      alternates: { languages: alternateLanguages(project) },
+    }));
+  });
 }
