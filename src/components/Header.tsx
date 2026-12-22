@@ -31,6 +31,8 @@ export default function Header({ lang, nav, email, cv, ui, backHref }: HeaderPro
       }
       previous = y;
     };
+    // Quem chega no meio da página precisa do fundo atrás do menu.
+    if (previous >= 40 && header.current) header.current.dataset.place = "over";
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
@@ -71,6 +73,7 @@ export default function Header({ lang, nav, email, cv, ui, backHref }: HeaderPro
         />
         <StripeLink
           href={pathname.replace(/^\/[^/]+/, `/${otherLang}`)}
+          keepPlace
           hrefLang={otherLang}
           lang={otherLang}
           aria-label={`${ui.switchLang}, ${ui.switchLangLabel}`}

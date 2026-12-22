@@ -13,14 +13,16 @@ import {
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { EASE_IN_OUT, prefersReducedMotion } from "@/lib/motion";
+import { readPlace, restorePlace } from "@/lib/place";
 
 const BANDS = [0, 1, 2, 3, 4];
 
 // Fora do componente porque trocar de idioma remonta o layout inteiro, e a
 // tela nova precisa saber que chegou coberta pelas faixas.
 let covered = false;
+let place: ReturnType<typeof readPlace> = null;
 
-const TransitionContext = createContext<(href: string) => void>(() => {});
+const TransitionContext = createContext<(href: string, keepPlace?: boolean) => void>(() => {});
 
 export default function StripeTransition({ children }: { children: ReactNode }) {
   const curtain = useRef<HTMLDivElement>(null);
@@ -46,16 +48,24 @@ export default function StripeTransition({ children }: { children: ReactNode }) 
     move("scaleX(1)", "scaleX(0)", "100% 50%");
   }, [move]);
 
-  useLayoutEffect(uncover, [pathname, uncover]);
+  useLayoutEffect(() => {
+    if (place) restorePlace(place);
+    place = null;
+    uncover();
+  }, [pathname, uncover]);
 
   const go = useCallback(
-    (href: string) => {
-      if (prefersReducedMotion()) return router.push(href);
+    (href: string, keepPlace = false) => {
+      const push = () => {
+        place = keepPlace ? readPlace() : null;
+        router.push(href, { scroll: !place });
+      };
+      if (prefersReducedMotion()) return push();
       if (covered) return;
       covered = true;
       const last = move("scaleX(0)", "scaleX(1)", "0% 50%").at(-1);
       const navigate = () => {
-        router.push(href);
+        push();
         // Se a página não chegar, a tela não pode ficar presa atrás das faixas.
         window.setTimeout(uncover, 5000);
       };
@@ -80,16 +90,21 @@ export default function StripeTransition({ children }: { children: ReactNode }) 
 /** Link comum, com as faixas cobrindo a tela entre uma página e outra. */
 export function StripeLink({
   href,
+  keepPlace,
   onClick,
   ...props
-}: Omit<ComponentProps<typeof Link>, "href"> & { href: string }) {
+}: Omit<ComponentProps<typeof Link>, "href"> & {
+  href: string;
+  /** Abre a outra página no mesmo ponto da leitura, e não no topo. */
+  keepPlace?: boolean;
+}) {
   const go = useContext(TransitionContext);
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(event);
     const newTab = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
     if (event.defaultPrevented || event.button !== 0 || newTab) return;
     event.preventDefault();
-    go(href);
+    go(href, keepPlace);
   };
   return <Link href={href} onClick={handleClick} {...props} />;
 }
