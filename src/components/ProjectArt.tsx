@@ -31,7 +31,7 @@ function Ribbon({
       d={ribbonPath(points, radius, laneOffset(i, layers.length, width))}
       stroke={color(layer)}
       strokeWidth={width + 0.4}
-      style={{ transitionDelay: `${i * 70}ms` }}
+      style={{ transitionDelay: `${i * 55}ms` }}
     />
   ));
 }
@@ -145,7 +145,7 @@ function Migration({ layers }: { layers: number[] }) {
           )}
           stroke={color(layer)}
           strokeWidth={band + 0.4}
-          style={{ transitionDelay: `${200 + i * 70}ms` }}
+          style={{ transitionDelay: `${160 + i * 55}ms` }}
         />
       ))}
       {MOVED.map(({ x, y, w }, i) => (
@@ -212,7 +212,7 @@ function Mind({ layers }: { layers: number[] }) {
             d={HEAD}
             stroke={color(layer)}
             strokeWidth={band * 2 * (layers.length - i)}
-            style={{ transitionDelay: `${i * 90}ms` }}
+            style={{ transitionDelay: `${i * 70}ms` }}
           />
         ))}
         <path
@@ -383,7 +383,7 @@ export default function ProjectArt({ id, layers }: ProjectArtProps) {
         if (!entry.isIntersecting) return;
         observer.disconnect();
         el.dataset.seen = "true";
-        if (!still) stop.current = play(id, el, 950);
+        if (!still) stop.current = play(id, el, 760);
       },
       { threshold: 0.35 },
     );

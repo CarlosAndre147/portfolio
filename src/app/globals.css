@@ -668,13 +668,13 @@ h3 {
   fill: none;
   stroke-dasharray: 1;
   stroke-dashoffset: var(--off);
-  transition: stroke-dashoffset 1.5s var(--ease-in-out);
+  transition: stroke-dashoffset 1.2s cubic-bezier(0.6, 0, 0.2, 1);
 }
 
 .art [data-part],
 .art [data-arrow] > path:not([data-draw]) {
   opacity: var(--late);
-  transition: opacity 0.3s 0.7s;
+  transition: opacity 0.3s 0.55s;
 }
 
 .art [data-part],

@@ -54,7 +54,7 @@ export default function ClosingRibbon() {
               )}
               stroke={`var(--c${i})`}
               strokeWidth={band + 0.5}
-              style={{ transitionDelay: `${i * 70}ms` }}
+              style={{ transitionDelay: `${i * 55}ms` }}
             />
           ))}
         </svg>

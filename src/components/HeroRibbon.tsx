@@ -157,8 +157,8 @@ export default function HeroRibbon() {
         mask?.setAttribute("width", String(w));
         mask?.setAttribute("height", String(names[4].y + band - joint));
 
-        // O fio chega logo depois de o item aparecer embaixo na tela.
-        const end = Math.max(1, y - window.innerHeight * 0.78);
+        // O fio chega quando o item está perto do meio da tela.
+        const end = Math.max(1, y - window.innerHeight * 0.58);
         return { ribbon, ribbonLength, reveal, revealLength, end };
       });
 
@@ -201,7 +201,7 @@ export default function HeroRibbon() {
       if (still) return;
       const start = performance.now();
       const step = (now: number) => {
-        const t = Math.min(1, (now - start) / 1700);
+        const t = Math.min(1, (now - start) / 1450);
         intro = 1 - (1 - t) ** 4;
         paint();
         if (t < 1) frame = requestAnimationFrame(step);
