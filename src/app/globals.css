@@ -1201,7 +1201,7 @@ h3 {
   }
 
   .abilities {
-    padding-top: 32vh;
+    padding-top: max(26vh, 210px);
     padding-left: 27vw;
   }
 
@@ -1221,7 +1221,22 @@ h3 {
     grid-template-columns: 1fr;
     gap: 26px;
     min-height: 0;
-    padding-bottom: 12vh;
+    padding-bottom: 88px;
+  }
+
+  /* As seções ficam só um pouco mais separadas do que um projeto do outro. */
+  .project:last-child {
+    padding-bottom: 0;
+  }
+
+  .projects {
+    padding-top: 88px;
+  }
+
+  .systems,
+  .about,
+  .contact {
+    padding-top: 120px;
   }
 
   .project:nth-child(even) .art {
@@ -1334,6 +1349,7 @@ h3 {
 
   .case-notes {
     grid-template-columns: 1fr;
+    padding-block: 88px;
   }
 }
 
