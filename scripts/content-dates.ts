@@ -1,6 +1,6 @@
 /**
  * Anota o dia em que o texto de cada página mudou, em src/lib/content-dates.json.
- * Roda antes do build local. Na Vercel não grava nada, porque o arquivo não
+ * Roda antes do build local. Na publicação (CI) não grava nada, porque o arquivo não
  * voltaria para o repositório e a data mudaria sozinha a cada publicação.
  */
 import { createHash } from "node:crypto";
@@ -12,7 +12,7 @@ import { pt } from "../src/lib/dictionaries/pt.ts";
 const file = new URL("../src/lib/content-dates.json", import.meta.url);
 type Dates = Record<string, { hash: string; date: string }>;
 
-if (!process.env.CI && !process.env.VERCEL) {
+if (!process.env.CI) {
   const before = JSON.parse(readFileSync(file, "utf8")) as Dates;
   const today = new Date().toLocaleDateString("sv-SE");
   const after: Dates = {};

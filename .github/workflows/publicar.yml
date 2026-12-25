@@ -1,0 +1,72 @@
+name: Publicar
+
+# Monta a imagem, confere se ela responde e a guarda no GHCR. A VPS procura uma
+# imagem nova a cada 2 minutos e troca sozinha (infra/atualizar.sh).
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "infra/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  imagem:
+    name: Montar a imagem
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Montar
+        env:
+          NEXT_PUBLIC_SITE_URL: https://www.carlosandrealmeida.dev
+          NEXT_PUBLIC_EMAILJS_SERVICE_ID: ${{ vars.NEXT_PUBLIC_EMAILJS_SERVICE_ID }}
+          NEXT_PUBLIC_EMAILJS_TEMPLATE_ID: ${{ vars.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID }}
+          NEXT_PUBLIC_EMAILJS_PUBLIC_KEY: ${{ vars.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY }}
+          NEXT_PUBLIC_CF_ANALYTICS_TOKEN: ${{ vars.NEXT_PUBLIC_CF_ANALYTICS_TOKEN }}
+        run: |
+          for nome in SERVICE_ID TEMPLATE_ID PUBLIC_KEY; do
+            nome=NEXT_PUBLIC_EMAILJS_$nome
+            if [ -z "${!nome}" ]; then echo "::error::Falta a variável $nome no repositório."; exit 1; fi
+          done
+          docker build --tag site \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --build-arg NEXT_PUBLIC_SITE_URL \
+            --build-arg NEXT_PUBLIC_EMAILJS_SERVICE_ID \
+            --build-arg NEXT_PUBLIC_EMAILJS_TEMPLATE_ID \
+            --build-arg NEXT_PUBLIC_EMAILJS_PUBLIC_KEY \
+            --build-arg NEXT_PUBLIC_CF_ANALYTICS_TOKEN \
+            .
+
+      - name: Conferir se ela responde
+        run: |
+          docker run --detach --name prova --publish 127.0.0.1:3000:3000 --cap-drop ALL site
+          trap 'docker logs prova' ERR
+          curl --silent --fail --retry 20 --retry-delay 1 --retry-all-errors --output /dev/null http://127.0.0.1:3000/en
+          for caminho in /pt /en.md /sitemap.xml /robots.txt /carlos_andre_cv.pdf; do
+            curl --silent --show-error --fail --output /dev/null "http://127.0.0.1:3000$caminho"
+          done
+          # a raiz manda para o idioma do visitante, sem trocar o domínio
+          destino=$(curl --silent --head --header 'Host: www.carlosandrealmeida.dev' --header 'Accept-Language: pt-BR' http://127.0.0.1:3000/ | tr -d '\r' | sed -n 's/^location: //Ip')
+          case "$destino" in /pt | http*://www.carlosandrealmeida.dev/pt) ;; *) echo "::error::A raiz mandou para '$destino'"; exit 1 ;; esac
+
+      - name: Guardar no GHCR
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          printf '%s' "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          imagem="ghcr.io/${GITHUB_REPOSITORY,,}"
+          docker tag site "$imagem:$GITHUB_SHA"
+          docker tag site "$imagem:latest"
+          docker push "$imagem:$GITHUB_SHA"
+          docker push "$imagem:latest"

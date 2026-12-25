@@ -1,0 +1,9 @@
+.git
+.github
+.next
+.env*
+.impeccable
+infra
+docs
+node_modules
+*.md

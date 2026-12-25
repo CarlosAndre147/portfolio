@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { siteUrl } from "./src/lib/seo";
 
 const headers = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -11,18 +12,17 @@ const headers = [
   },
 ];
 
-// O desenvolvimento usa eval, e a barra de comentários da Vercel, que só existe
-// nas prévias, vem de outro domínio. Por isso a política vale só em produção.
-if (process.env.NODE_ENV === "production" && process.env.VERCEL_ENV !== "preview") {
+// O desenvolvimento usa eval, por isso a política vale só em produção.
+if (process.env.NODE_ENV === "production") {
   headers.push({
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
       // As páginas são estáticas, então não há como gerar um nonce por visita.
-      "script-src 'self' 'unsafe-inline'",
+      "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob:",
-      "connect-src 'self' https://api.emailjs.com",
+      "connect-src 'self' https://api.emailjs.com https://cloudflareinsights.com",
       "object-src 'none'",
       "base-uri 'none'",
       "form-action 'self'",
@@ -32,8 +32,19 @@ if (process.env.NODE_ENV === "production" && process.env.VERCEL_ENV !== "preview
 }
 
 const nextConfig: NextConfig = {
+  // A imagem da VPS leva só o que o servidor usa (Dockerfile).
+  output: "standalone",
   poweredByHeader: false,
   headers: async () => [{ source: "/:path*", headers }],
+  // O site mora no www, e o endereço sem ele só encaminha.
+  redirects: async () => [
+    {
+      source: "/:path*",
+      has: [{ type: "host", value: new URL(siteUrl).hostname.replace(/^www\./, "") }],
+      destination: `${siteUrl}/:path*`,
+      permanent: true,
+    },
+  ],
   // Cada página também existe em Markdown, no mesmo endereço com .md no fim.
   rewrites: async () => [
     { source: "/:lang(pt|en).md", destination: "/md/:lang" },

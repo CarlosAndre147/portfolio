@@ -36,11 +36,14 @@ O projeto usa o Node 26, a versão que está no `.nvmrc` e no `engines` do `pack
    npm run dev
    ```
 
+### 🚢 Publicação
+Cada push na `main` monta a imagem no GitHub Actions (`.github/workflows/publicar.yml`). A VPS procura uma imagem nova a cada 2 minutos e troca sozinha (`infra/atualizar.sh`); se a nova não subir, ela fica com a anterior. O que muda em `infra/` precisa ser copiado para `/opt/portifolio` na VPS.
+
 ### 📁 Destaques do Projeto
 - **i18n Nativo:** Suporte completo para PT/EN. Quem entra em `/` vai para o idioma que o navegador prefere, ou para o inglês quando ele não pede nenhum dos dois.
 - **Faixas:** `src/lib/ribbon.ts` calcula os caminhos paralelos, e `src/components/ProjectArt.tsx` desenha a arte de cada projeto.
 - **Textos:** ficam em `src/lib/dictionaries`, um arquivo por idioma. As páginas, os dados estruturados, o sitemap e os arquivos para robôs saem todos daí.
-- **Datas do sitemap:** `npm run build` compara os textos com `src/lib/content-dates.json` e só muda a data da página que mudou. Rode o build no seu computador, com o Node 22 ou mais novo, e inclua esse arquivo no commit quando mexer nos textos, porque na Vercel ele não é alterado.
+- **Datas do sitemap:** `npm run build` compara os textos com `src/lib/content-dates.json` e só muda a data da página que mudou. Rode o build no seu computador, com o Node 22 ou mais novo, e inclua esse arquivo no commit quando mexer nos textos, porque na publicação ele não é alterado.
 - **Leitura por IA:** `/llms.txt`, `/llms-full.txt` e uma versão em Markdown de cada página, no mesmo endereço com `.md` no fim. Tudo é gerado por `src/lib/markdown.ts`.
 - **Fonte:** `src/app/fonts/google-sans-flex.woff2` é um recorte da Google Sans Flex com os caracteres latinos, os pesos de 400 a 740 e as larguras de 100 a 108. Um valor fora disso no CSS precisa de um recorte novo.
 - **Imagens de compartilhamento:** ficam em `public/og-*.png` e `public/og`, e precisam ser refeitas quando o título de um projeto mudar.
@@ -80,11 +83,14 @@ The project runs on Node 26, the version set in `.nvmrc` and in `engines` in `pa
    npm run dev
    ```
 
+### 🚢 Publishing
+Every push to `main` builds the image on GitHub Actions (`.github/workflows/publicar.yml`). The VPS looks for a new image every 2 minutes and swaps it in (`infra/atualizar.sh`); if the new one fails to start, the previous one stays. Changes in `infra/` have to be copied to `/opt/portifolio` on the VPS.
+
 ### 📁 Project Highlights
 - **Native i18n:** Full support for PT/EN. Visitors who land on `/` go to the language their browser prefers, or to English when it asks for neither.
 - **Stripes:** `src/lib/ribbon.ts` computes the parallel paths and `src/components/ProjectArt.tsx` draws the artwork of each project.
 - **Copy:** lives in `src/lib/dictionaries`, one file per language. The pages, structured data, sitemap and files for AI readers all come from there.
-- **Sitemap dates:** `npm run build` compares the copy with `src/lib/content-dates.json` and only moves the date of a page that changed. Run the build on your machine, on Node 22 or later, and commit that file when you edit the copy, because Vercel leaves it untouched.
+- **Sitemap dates:** `npm run build` compares the copy with `src/lib/content-dates.json` and only moves the date of a page that changed. Run the build on your machine, on Node 22 or later, and commit that file when you edit the copy, because publishing leaves it untouched.
 - **AI readers:** `/llms.txt`, `/llms-full.txt` and a Markdown version of every page, at the same address with `.md` at the end. `src/lib/markdown.ts` generates all of it.
 - **Font:** `src/app/fonts/google-sans-flex.woff2` is a subset of Google Sans Flex with the Latin characters, weights 400 to 740 and widths 100 to 108. A value outside that range in the CSS needs a new subset.
 - **Share images:** they live in `public/og-*.png` and `public/og`, and need to be redone when a project title changes.

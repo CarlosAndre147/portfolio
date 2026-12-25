@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { Analytics } from "@vercel/analytics/next";
 import StripeTransition from "@/components/StripeTransition";
 import { getDictionary } from "@/lib/dictionaries";
 import { siteUrl, supportedLanguages } from "@/lib/seo";
@@ -18,6 +17,8 @@ const sans = localFont({
 
 // Roda antes da primeira pintura para a página não piscar no tema errado.
 const themeScript = `(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()`;
+
+const analyticsToken = process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN;
 
 type Params = { params: Promise<{ lang: string }> };
 
@@ -58,7 +59,14 @@ export default async function RootLayout(props: Params & { children: React.React
           {ui.skip}
         </a>
         <StripeTransition>{props.children}</StripeTransition>
-        <Analytics />
+        {/* As visitas são contadas pelo Cloudflare, sem cookie. */}
+        {analyticsToken && (
+          <script
+            defer
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: analyticsToken })}
+          />
+        )}
       </body>
     </html>
   );

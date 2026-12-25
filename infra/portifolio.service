@@ -1,0 +1,10 @@
+[Unit]
+Description=Põe no ar a versão nova do portfólio, se houver
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=skulled
+ExecStart=/bin/bash /opt/portifolio/atualizar.sh
+TimeoutStartSec=10min

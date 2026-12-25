@@ -48,7 +48,7 @@ export function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     // As páginas saem direto do cache e só passam por aqui se alguém pedir Markdown.
-    "/((?!_next|_vercel|md/|(?:pt|en)(?:/[^/]*)?/?$|.*\\..*).*)",
+    "/((?!_next|md/|(?:pt|en)(?:/[^/]*)?/?$|.*\\..*).*)",
     {
       source: "/:lang(pt|en)/:project?",
       has: [{ type: "header", key: "accept", value: ".*text/markdown.*" }],
