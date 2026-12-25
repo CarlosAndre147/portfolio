@@ -19,6 +19,7 @@ if (process.env.NODE_ENV === "production") {
     value: [
       "default-src 'self'",
       // As páginas são estáticas, então não há como gerar um nonce por visita.
+      // O endereço do Cloudflare é do contador de visitas, que ele mesmo acrescenta na página.
       "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob:",
