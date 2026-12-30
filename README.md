@@ -65,6 +65,7 @@ src/
 public/           arquivos servidos como estão
 scripts/          tarefa que roda antes do build
 infra/            o que fica instalado no servidor
+curriculo/        fonte em LaTeX dos currículos
 Caddyfile         regras do servidor
 ```
 

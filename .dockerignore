@@ -4,6 +4,7 @@
 dist
 .env*
 infra
+curriculo
 docs
 node_modules
 *.md

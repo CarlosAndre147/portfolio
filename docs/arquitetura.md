@@ -46,6 +46,15 @@ O arquivo em `src/fonts` é um recorte da Google Sans Flex com os caracteres lat
 
 Enquanto ela carrega, o texto usa a Arial ajustada para as mesmas medidas, e nada sai do lugar na troca.
 
+## Currículo
+
+Os dois PDFs que o site oferece saem dos arquivos em [`curriculo`](../curriculo), feitos em LaTeX. O build do site não os gera. Depois de mudar o texto, é preciso montar os PDFs com o [Tectonic](https://tectonic-typesetting.github.io) e incluir os dois no commit.
+
+```bash
+tectonic -X compile curriculo/pt.tex -o public && mv public/pt.pdf public/carlos_andre_cv.pdf
+tectonic -X compile curriculo/en.tex -o public && mv public/en.pdf public/cv_carlos_andre.pdf
+```
+
 ## Segurança
 
 O Caddy envia uma política de conteúdo que só aceita scripts do próprio site e do contador do Cloudflare. Os scripts escritos no HTML são permitidos, porque as páginas são estáticas e não há como gerar um código por visita.

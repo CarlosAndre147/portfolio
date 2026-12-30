@@ -65,6 +65,7 @@ src/
 public/           files served as they are
 scripts/          task that runs before the build
 infra/            what is installed on the server
+curriculo/        LaTeX source of the résumés
 Caddyfile         server rules
 ```
 
