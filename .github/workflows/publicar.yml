@@ -30,13 +30,13 @@ jobs:
       - name: Montar
         env:
           PUBLIC_SITE_URL: https://www.carlosandrealmeida.dev
-          PUBLIC_EMAILJS_SERVICE_ID: ${{ vars.NEXT_PUBLIC_EMAILJS_SERVICE_ID }}
-          PUBLIC_EMAILJS_TEMPLATE_ID: ${{ vars.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID }}
-          PUBLIC_EMAILJS_PUBLIC_KEY: ${{ vars.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY }}
+          PUBLIC_EMAILJS_SERVICE_ID: ${{ vars.PUBLIC_EMAILJS_SERVICE_ID }}
+          PUBLIC_EMAILJS_TEMPLATE_ID: ${{ vars.PUBLIC_EMAILJS_TEMPLATE_ID }}
+          PUBLIC_EMAILJS_PUBLIC_KEY: ${{ vars.PUBLIC_EMAILJS_PUBLIC_KEY }}
         run: |
           for nome in SERVICE_ID TEMPLATE_ID PUBLIC_KEY; do
             nome=PUBLIC_EMAILJS_$nome
-            if [ -z "${!nome}" ]; then echo "::error::Falta a variável NEXT_$nome no repositório."; exit 1; fi
+            if [ -z "${!nome}" ]; then echo "::error::Falta a variável $nome no repositório."; exit 1; fi
           done
           docker build --tag site \
             --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \

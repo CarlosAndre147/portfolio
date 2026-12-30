@@ -3,7 +3,6 @@
 .astro
 dist
 .env*
-.impeccable
 infra
 docs
 node_modules

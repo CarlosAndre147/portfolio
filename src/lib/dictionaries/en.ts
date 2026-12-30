@@ -279,7 +279,6 @@ export const en: Dictionary = {
     switchLang: "PT",
     switchLangLabel: "Ler em português",
     toggleTheme: "Switch between light and dark theme",
-    home: "Home page",
     back: "Back",
     openCase: "See how I built it",
     play: "Play",

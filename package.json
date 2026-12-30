@@ -2,6 +2,11 @@
   "name": "portifolio",
   "version": "0.1.0",
   "private": true,
+  "description": "Portfólio de Carlos André de Almeida",
+  "homepage": "https://www.carlosandrealmeida.dev",
+  "repository": "github:CarlosAndre147/portifolio",
+  "author": "Carlos André de Almeida",
+  "license": "UNLICENSED",
   "type": "module",
   "engines": {
     "node": "26.x"

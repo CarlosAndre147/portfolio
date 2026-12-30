@@ -60,7 +60,6 @@ export interface Dictionary {
     switchLang: string;
     switchLangLabel: string;
     toggleTheme: string;
-    home: string;
     back: string;
     openCase: string;
     play: string;
