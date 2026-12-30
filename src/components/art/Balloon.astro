@@ -1,0 +1,22 @@
+---
+/** WhatsApp com IA: um balão digitando. */
+import Ribbon from "./Ribbon.astro";
+
+interface Props {
+  layers: number[];
+}
+
+const { layers } = Astro.props;
+---
+
+<Ribbon
+  points={[[130, 412], [130, 312], [52, 312], [52, 60], [360, 60], [360, 312], [205, 312]]}
+  radius={[0, 38, 38, 74, 74, 74, 0]}
+  layers={layers}
+  width={23}
+/>
+{
+  [130, 206, 282].map((x, i) => (
+    <circle data-part cx={x} cy="186" r="20" fill={`var(--c${i})`} />
+  ))
+}

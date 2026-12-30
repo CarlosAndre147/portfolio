@@ -1,0 +1,37 @@
+---
+/** Psicologia: o fio embolado que se desenrola. */
+import { threadPath } from "@/lib/art";
+
+interface Props {
+  layers: number[];
+}
+
+const { layers } = Astro.props;
+const band = 22;
+const HEAD =
+  "M112 424C112 380 108 350 84 314C54 270 40 232 40 186C40 92 114 26 206 26C298 26 354 82 358 158C359 174 357 186 362 198L388 248C393 259 388 267 376 269L364 271C364 281 369 287 367 297C366 304 359 306 359 311C364 318 365 325 361 333C358 342 361 352 356 364C349 380 330 384 306 380C286 377 274 386 274 404V424";
+---
+
+<clipPath id="mind"><path d={`${HEAD}Z`}></path></clipPath>
+{/* Traços cada vez mais finos sobre o mesmo contorno viram faixas que seguem o perfil. */}
+<g clip-path="url(#mind)" fill="none" stroke-linejoin="round">
+  {
+    layers.toReversed().map((layer, i) => (
+      <path
+        data-draw
+        pathLength="1"
+        d={HEAD}
+        stroke={`var(--c${layer})`}
+        stroke-width={band * 2 * (layers.length - i)}
+        style={`transition-delay:${i * 70}ms`}
+      />
+    ))
+  }
+  <path
+    data-part
+    data-thread
+    d={threadPath(1)}
+    stroke="var(--c2)"
+    stroke-width="14"
+    stroke-linecap="round"></path>
+</g>

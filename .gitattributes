@@ -2,3 +2,4 @@
 * text=auto
 infra/** text eol=lf
 Dockerfile text eol=lf
+Caddyfile text eol=lf

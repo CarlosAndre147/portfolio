@@ -2,30 +2,32 @@
   "name": "portifolio",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "engines": {
     "node": "26.x"
   },
   "scripts": {
-    "dev": "next dev",
-    "prebuild": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/prebuild.mjs",
-    "build": "next build",
-    "start": "next start",
+    "dev": "astro dev",
+    "prebuild": "node scripts/content-dates.ts",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
     "lint": "eslint"
   },
   "dependencies": {
     "@emailjs/browser": "^5.0.3",
-    "next": "16.5.3",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "astro": "^7.5.5"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.5",
+    "@astrojs/check": "^0.9.12",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
-    "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
+    "@typescript-eslint/parser": "^8.79.0",
     "eslint": "^10.17.0",
-    "eslint-config-next": "16.5.3",
+    "eslint-plugin-astro": "^3.2.3",
+    "eslint-plugin-jsx-a11y-x": "^0.2.1",
     "tailwindcss": "^4.3.5",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.79.0"
   }
 }

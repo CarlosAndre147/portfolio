@@ -1,0 +1,74 @@
+---
+import CopyEmail from "./CopyEmail.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+import type { Dictionary, Project } from "@/lib/dictionaries/types";
+import { pagePath } from "@/lib/seo";
+
+interface Props {
+  dict: Dictionary;
+  /** Nas páginas de projeto o menu dá lugar ao Voltar. */
+  project?: Project;
+}
+
+const { dict, project } = Astro.props;
+const { lang, nav, person, ui } = dict;
+const otherLang = lang === "pt" ? "en" : "pt";
+---
+
+<div class="progress" aria-hidden="true">
+  {[0, 1, 2, 3, 4].map((i) => <i style={`background:var(--c${i})`} />)}
+</div>
+<header class="header" data-place="top">
+  <nav aria-label={ui.mainNav}>
+    {
+      project ? (
+        <a data-stripe href={`/${lang}#${project.slug}`}>{ui.back}</a>
+      ) : (
+        <>
+          <a href="#what">{nav.what}</a>
+          <a href="#projects">{nav.projects}</a>
+          <a href="#about">{nav.about}</a>
+          <a href="#contact">{nav.contact}</a>
+        </>
+      )
+    }
+  </nav>
+  <a href={person.cv} target="_blank" rel="noopener noreferrer">{ui.resume}</a>
+  <CopyEmail email={person.email} label={ui.copyEmail} copiedLabel={ui.emailCopied} class="btn-small" />
+  {/* data-keep-place abre a outra página no mesmo ponto da leitura, e não no topo. */}
+  <a
+    data-stripe
+    data-keep-place
+    href={pagePath(otherLang, project)}
+    hreflang={otherLang}
+    lang={otherLang}
+    aria-label={`${ui.switchLang}, ${ui.switchLangLabel}`}>{ui.switchLang}</a
+  >
+  <ThemeToggle label={ui.toggleTheme} />
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>(".header")!;
+  const progress = document.querySelector<HTMLElement>(".progress")!;
+  let previous = 0;
+
+  const onScroll = () => {
+    const y = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.setProperty("--p", String(max > 0 ? Math.min(1, y / max) : 0));
+    if (Math.abs(y - previous) < 6 && y > 40) return;
+    header.dataset.place = y < 40 ? "top" : y > previous ? "away" : "over";
+    previous = y;
+  };
+
+  // Espera os outros scripts, porque um deles devolve a página ao ponto da leitura e
+  // essa descida esconderia o menu.
+  document.addEventListener("DOMContentLoaded", () => {
+    previous = window.scrollY;
+    // Quem chega no meio da página precisa do fundo atrás do menu.
+    if (previous >= 40) header.dataset.place = "over";
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+  });
+</script>

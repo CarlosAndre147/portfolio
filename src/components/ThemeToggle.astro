@@ -1,0 +1,53 @@
+---
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<button type="button" class="theme" aria-label={label} title={label}>
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+    <circle cx="12" cy="12" r="9"></circle>
+    <path d="M12 3a9 9 0 0 1 0 18Z"></path>
+  </svg>
+</button>
+
+<script>
+  import { prefersReducedMotion } from "@/lib/motion";
+
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>(".theme")!;
+
+  button.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    const apply = () => {
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem("theme", next);
+      } catch {
+        // Sem armazenamento, o tema vale só para esta página.
+      }
+    };
+    if (!document.startViewTransition || prefersReducedMotion()) return apply();
+
+    const box = button.getBoundingClientRect();
+    root.style.setProperty("--x", `${box.left + box.width / 2}px`);
+    root.style.setProperty("--y", `${box.top + box.height / 2}px`);
+    const transition = document.startViewTransition(apply);
+    // Dois cliques seguidos cancelam a primeira transição, e isso não é erro.
+    transition.ready.catch(() => {});
+    transition.finished.catch(() => {});
+  });
+
+  // O Voltar do navegador devolve a página com o tema que ela tinha antes.
+  window.addEventListener("pageshow", (event) => {
+    if (!event.persisted) return;
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark") root.dataset.theme = saved;
+    } catch {
+      // Navegação privada pode bloquear o armazenamento.
+    }
+  });
+</script>

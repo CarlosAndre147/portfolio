@@ -1,0 +1,107 @@
+# Serve as páginas prontas que o build deixa em dist. A porta 3000 é a que o túnel do
+# Cloudflare já conhece, e o HTTPS fica por conta dele.
+{
+	admin off
+	persist_config off
+	auto_https off
+}
+
+:3000 {
+	root * {$SITE_ROOT:/srv}
+	encode zstd gzip
+
+	# O idioma que o navegador mais quer entre os dois do site. Os navegadores mandam
+	# a lista em ordem de preferência. Sem pista, inglês.
+	map {header.Accept-Language} {wanted} {
+		"~(?i)(?:^|,)\s*(pt|en)(?:[-;,\s]|$)" "${1}"
+		default en
+	}
+	map {wanted} {lang} {
+		"~(?i)^pt$" pt
+		default en
+	}
+
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		Cross-Origin-Opener-Policy same-origin-allow-popups
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+		# As páginas são estáticas, então não há como gerar um nonce por visita.
+		# O endereço do Cloudflare é do contador de visitas, que ele mesmo acrescenta na página.
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.emailjs.com https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+		Cache-Control "public, max-age=0, must-revalidate"
+	}
+	# Separado porque apagar um cabeçalho adia o bloco inteiro, e ele passaria por cima dos de baixo.
+	header -Server
+
+	route {
+		# O site mora no www, e o endereço sem ele só encaminha.
+		@bare host carlosandrealmeida.dev
+		redir @bare https://www.carlosandrealmeida.dev{uri} 308
+
+		# Quem chega sem idioma na raiz ou num projeto vai para o seu. O destino depende
+		# de quem pergunta, então nenhum cache pode guardar a resposta.
+		@root path /
+		@project {
+			path_regexp ^/[a-z0-9-]+$
+			not path /404
+			file /en{path}.html
+		}
+		header @root Cache-Control "private, no-cache"
+		header @root Vary Accept-Language
+		redir @root /{lang}{?query} 307
+		header @project Cache-Control "private, no-cache"
+		header @project Vary Accept-Language
+		redir @project /{lang}{path}{?query} 307
+
+		@slash path_regexp slash ^(/[^/\\].*?)/+$
+		redir @slash {re.slash.1}{?query} 308
+
+		# Os endereços das páginas não têm extensão, e a de erro só aparece como erro.
+		@hidden path *.html /pt/404 /en/404
+		error @hidden 404
+
+		# Agentes que pedem Markdown recebem a mesma página nesse formato.
+		@page file {path}.html
+		header @page Vary Accept
+		@markdown {
+			header Accept *text/markdown*
+			file {path}.md
+		}
+		rewrite @markdown {path}.md
+
+		# O buscador entende que a página de verdade é a do site.
+		@md {
+			path_regexp md ^(/.+)\.md$
+			file {path}
+		}
+		header @md Content-Type "text/markdown; charset=utf-8"
+		header @md Link "<https://www.carlosandrealmeida.dev{re.md.1}>; rel=\"canonical\""
+
+		@assets path /_astro/*
+		header @assets Cache-Control "public, max-age=31536000, immutable"
+		header /manifest.webmanifest Content-Type application/manifest+json
+
+		try_files {path}.html {path}
+		file_server {
+			disable_canonical_uris
+		}
+	}
+
+	# O que não existe responde no idioma do endereço ou, sem ele, no do visitante.
+	handle_errors 404 {
+		header -Server
+		header Vary Accept-Language
+		header Cache-Control "public, max-age=0, must-revalidate"
+		@pt path /pt/*
+		@en path /en/*
+		route {
+			rewrite @pt /pt/404.html
+			rewrite @en /en/404.html
+			@other not path /pt/404.html /en/404.html
+			rewrite @other /{lang}/404.html
+			file_server
+		}
+	}
+}

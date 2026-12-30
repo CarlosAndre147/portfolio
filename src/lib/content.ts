@@ -1,11 +1,5 @@
 import type { Dictionary, Project } from "./dictionaries/types";
 
-/** Endereços de um idioma, sem o domínio. O primeiro é o da página inicial. */
-export const pagePaths = (dict: Dictionary): string[] => [
-  `/${dict.lang}`,
-  ...dict.projects.map(({ slug }) => `/${dict.lang}/${slug}`),
-];
-
 /** Tudo o que aparece escrito numa página, para saber quando ela mudou de verdade. */
 export function pageContent(dict: Dictionary, project?: Project): string {
   const { meta, person, abilities, layerNames, projects, about, contact, ui } = dict;

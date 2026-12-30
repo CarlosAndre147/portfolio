@@ -1,0 +1,37 @@
+---
+import ProjectArt from "./ProjectArt.astro";
+import type { Dictionary, Project } from "@/lib/dictionaries/types";
+import { pagePath } from "@/lib/seo";
+
+interface Props {
+  project: Project;
+  dict: Dictionary;
+}
+
+const { project, dict } = Astro.props;
+const { ui, lang } = dict;
+---
+
+<article id={project.slug} class="project">
+  <ProjectArt project={project} />
+  <div>
+    <h2>{project.titleLines.map((line) => <span>{`${line} `}</span>)}</h2>
+    <p>{project.summary}</p>
+    <p class="soft">{project.stack}</p>
+    <div class="project-actions">
+      <a
+        data-stripe
+        class="pill"
+        href={pagePath(lang, project)}
+        aria-label={`${ui.openCase}, ${project.title}`}>{ui.openCase}</a
+      >
+      {
+        project.liveUrl && (
+          <a class="plain" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+            {ui.play}
+          </a>
+        )
+      }
+    </div>
+  </div>
+</article>

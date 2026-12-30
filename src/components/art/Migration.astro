@@ -1,0 +1,61 @@
+---
+/** Migração: do monitor velho para a janela nova. */
+import Ribbon from "./Ribbon.astro";
+import { MOVED } from "@/lib/art";
+
+interface Props {
+  layers: number[];
+}
+
+const { layers } = Astro.props;
+const band = 22;
+
+/**
+ * Contorno arredondado como linha aberta. O fim passa um pouco do começo para
+ * não sobrar um risco na emenda depois que o traço termina de se desenhar.
+ */
+function outline(x: number, y: number, w: number, h: number, r: number) {
+  const arc = `a${r} ${r} 0 0 1 `;
+  return (
+    `M${x + w / 2} ${y}H${x + w - r}${arc}${r} ${r}v${h - 2 * r}${arc}${-r} ${r}` +
+    `H${x + r}${arc}${-r} ${-r}v${2 * r - h}${arc}${r} ${-r}H${x + w / 2 + 2}`
+  );
+}
+---
+
+<g fill="none" stroke="var(--faded)" stroke-width={band}>
+  <path data-draw pathLength="1" d={outline(29, 29, 172, 132, 20)}></path>
+</g>
+<g fill="var(--faded)">
+  <path d="M92 171h46v21h30a4 4 0 0 1 4 4v14H58v-14a4 4 0 0 1 4-4h30Z"></path>
+  <rect x="56" y="58" width="44" height="22" rx="3" transform="rotate(-9 78 69)"></rect>
+  <rect x="112" y="66" width="58" height="22" rx="3" transform="rotate(7 141 77)"></rect>
+  <rect x="66" y="100" width="66" height="22" rx="3" transform="rotate(5 99 111)"></rect>
+</g>
+<g data-arrow>
+  <Ribbon points={[[226, 95], [318, 95], [318, 178]]} radius={44} layers={layers} width={band} />
+  <path d="M270 174H366L318 220Z" fill="var(--c0)"></path>
+</g>
+{
+  layers.map((layer, i) => (
+    <path
+      data-draw
+      pathLength="1"
+      d={outline(
+        132 + band * (i + 0.5),
+        236 + band * (i + 0.5),
+        262 - band * (2 * i + 1),
+        180 - band * (2 * i + 1),
+        42 - band * (i + 0.5),
+      )}
+      stroke={`var(--c${layer})`}
+      stroke-width={band + 0.4}
+      style={`transition-delay:${160 + i * 55}ms`}
+    />
+  ))
+}
+{
+  MOVED.map(({ x, y, w }, i) => (
+    <rect data-part x={x} y={y} width={w} height="24" rx="3" fill={`var(--c${i + 2})`} />
+  ))
+}

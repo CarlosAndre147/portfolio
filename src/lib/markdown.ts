@@ -162,5 +162,5 @@ export function rootLlmsIndex(): string {
 export const llmsFull = (dict: Dictionary) =>
   [undefined, ...dict.projects].map((project) => pageMarkdown(dict, project)).join("\n---\n\n");
 
-export const textResponse = (body: string, type: "plain" | "markdown", headers?: HeadersInit) =>
-  new Response(body, { headers: { "Content-Type": `text/${type}; charset=utf-8`, ...headers } });
+export const textResponse = (body: string, type: "plain" | "markdown") =>
+  new Response(body, { headers: { "Content-Type": `text/${type}; charset=utf-8` } });

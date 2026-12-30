@@ -1,0 +1,169 @@
+---
+import Balloon from "./art/Balloon.astro";
+import Building from "./art/Building.astro";
+import Migration from "./art/Migration.astro";
+import Mind from "./art/Mind.astro";
+import Skull from "./art/Skull.astro";
+import type { Project } from "@/lib/dictionaries/types";
+
+interface Props {
+  project: Project;
+}
+
+const { id, layers } = Astro.props.project;
+const Art = { vendas: Building, whats: Balloon, legado: Migration, psico: Mind, skulled: Skull }[id];
+---
+
+<svg class="art" viewBox="0 0 410 430" data-art={id} data-seen="false" aria-hidden="true">
+  <Art layers={layers.map((layer) => layer.index)} />
+</svg>
+
+<script>
+  import { MOVED, threadPath } from "@/lib/art";
+  import { EASE_IN_OUT, EASE_OUT, prefersReducedMotion } from "@/lib/motion";
+
+  /** Movimento próprio de cada arte. Roda quando ela aparece e a cada clique. */
+  function play(svg: SVGSVGElement, delay: number): () => void {
+    const id = svg.dataset.art;
+    const parts = Array.from(svg.querySelectorAll<SVGElement>("[data-part]"));
+    const running: Animation[] = [];
+    const run = (el: Element, frames: Keyframe[], options: KeyframeAnimationOptions) =>
+      running.push(el.animate(frames, { fill: "backwards", ...options }));
+    let frame = 0;
+
+    if (id === "vendas") {
+      parts.forEach((part, i) =>
+        run(part, [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], {
+          duration: 420,
+          delay: delay + (parts.length - 1 - i) * 170,
+          easing: EASE_OUT,
+        }),
+      );
+    }
+
+    if (id === "whats") {
+      parts.forEach((part, i) => {
+        run(
+          part,
+          [
+            { transform: "translateY(0)" },
+            { transform: "translateY(-30px)", offset: 0.3 },
+            { transform: "translateY(0)", offset: 0.6 },
+            { transform: "translateY(0)" },
+          ],
+          { duration: 720, delay: delay + i * 130, iterations: 2, easing: "ease-in-out" },
+        );
+      });
+    }
+
+    if (id === "legado") {
+      parts.forEach((part, i) => {
+        const { from, via } = MOVED[i];
+        run(
+          part,
+          [
+            { transform: from, easing: EASE_IN_OUT },
+            { transform: via, offset: 0.5, easing: EASE_OUT },
+            { transform: "none" },
+          ],
+          { duration: 1250, delay: delay + i * 190 },
+        );
+      });
+      const arrow = svg.querySelector("[data-arrow]");
+      if (arrow) {
+        run(
+          arrow,
+          [
+            { transform: "none" },
+            { transform: "translate(9px, 9px)", offset: 0.4 },
+            { transform: "none" },
+          ],
+          { duration: 620, delay: delay + 380, iterations: 2, easing: "ease-in-out" },
+        );
+      }
+    }
+
+    if (id === "psico") {
+      const thread = svg.querySelector("[data-thread]");
+      if (thread) {
+        const start = performance.now() + delay;
+        const step = (now: number) => {
+          const t = Math.min(1, Math.max(0, (now - start) / 2000));
+          thread.setAttribute("d", threadPath(t * t * (3 - 2 * t)));
+          if (t < 1) frame = requestAnimationFrame(step);
+        };
+        thread.setAttribute("d", threadPath(0));
+        frame = requestAnimationFrame(step);
+      }
+    }
+
+    if (id === "skulled") {
+      parts.forEach((part) =>
+        run(
+          part,
+          [
+            { transform: "scaleY(1)" },
+            { transform: "scaleY(.08)", offset: 0.25 },
+            { transform: "scaleY(1)", offset: 0.5 },
+            { transform: "scaleY(.08)", offset: 0.75 },
+            { transform: "scaleY(1)" },
+          ],
+          { duration: 620, delay, easing: "ease-in-out" },
+        ),
+      );
+      const skull = svg.querySelector("[data-skull]");
+      if (skull) {
+        run(
+          skull,
+          [0, -4, 4, -3, 2, 0].map((deg) => ({ transform: `rotate(${deg}deg)` })),
+          { duration: 620, delay, easing: "ease-in-out" },
+        );
+      }
+    }
+
+    return () => {
+      cancelAnimationFrame(frame);
+      running.forEach((animation) => animation.cancel());
+      svg.querySelector("[data-thread]")?.setAttribute("d", threadPath(1));
+    };
+  }
+
+  const still = prefersReducedMotion();
+
+  for (const svg of document.querySelectorAll<SVGSVGElement>("[data-art]")) {
+    let stop = () => {};
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        svg.dataset.seen = "true";
+        if (!still) stop = play(svg, 760);
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(svg);
+    if (still) continue;
+
+    svg.addEventListener("click", () => {
+      stop();
+      stop = play(svg, 0);
+    });
+
+    // O crânio olha para o mouse.
+    const eyes = svg.querySelector<SVGGElement>("[data-eyes]");
+    if (!eyes) continue;
+    window.addEventListener(
+      "pointermove",
+      (event) => {
+        const box = svg.getBoundingClientRect();
+        const dx = event.clientX - (box.left + box.width / 2);
+        const dy = event.clientY - (box.top + box.height * 0.44);
+        const reach = 13 * Math.min(1, Math.hypot(dx, dy) / 300);
+        const angle = Math.atan2(dy, dx);
+        eyes.style.transform = `translate(${Math.cos(angle) * reach}px, ${Math.sin(angle) * reach}px)`;
+      },
+      { passive: true },
+    );
+  }
+</script>

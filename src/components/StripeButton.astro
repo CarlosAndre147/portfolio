@@ -1,0 +1,31 @@
+---
+/**
+ * Botão que confirma a ação nele mesmo: as cinco faixas atravessam, o texto
+ * troca atrás delas e o visto é desenhado. O texto parado vem no slot, e quem
+ * troca o estado é o setButtonState, de lib/stripe-button.ts.
+ */
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"button"> {
+  busy?: string;
+  done: string;
+}
+
+const { busy, done, type = "button", class: className, ...props } = Astro.props;
+---
+
+<button type={type} class:list={["btn", className]} data-state="idle" {...props}>
+  <span class="btn-face">
+    <span class="btn-label" data-for="idle" aria-hidden="false"><slot /></span>
+    {busy && <span class="btn-label" data-for="busy" aria-hidden="true">{busy}</span>}
+    <span class="btn-label" data-for="done" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="1.15em" height="1.15em" aria-hidden="true">
+        <path d="M4 12.500L10 18.500L20.500 6" pathLength="1"></path>
+      </svg>
+      {done}
+    </span>
+  </span>
+  <span class="btn-stripes" aria-hidden="true">
+    {[0, 1, 2, 3, 4].map((i) => <i style={`background:var(--c${i})`} />)}
+  </span>
+</button>

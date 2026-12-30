@@ -1,0 +1,17 @@
+---
+/** Plataforma de vendas: um prédio. */
+import Ribbon from "./Ribbon.astro";
+
+interface Props {
+  layers: number[];
+}
+
+const { layers } = Astro.props;
+---
+
+<Ribbon points={[[60, 410], [60, 60], [340, 60], [340, 410]]} radius={56} layers={layers} width={18} />
+{
+  [150, 230, 310].map((y, i) => (
+    <rect data-part x="160" y={y - 17} width="80" height="34" fill={`var(--c${i + 1})`} />
+  ))
+}

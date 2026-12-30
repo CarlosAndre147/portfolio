@@ -1,6 +1,7 @@
 .git
 .github
-.next
+.astro
+dist
 .env*
 .impeccable
 infra

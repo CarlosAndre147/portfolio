@@ -1,0 +1,55 @@
+---
+import type { Dictionary, Project } from "@/lib/dictionaries/types";
+import { absoluteUrl, alternateLanguages, pagePath, shareImage } from "@/lib/seo";
+import { structuredData } from "@/lib/structured-data";
+
+interface Props {
+  dict: Dictionary;
+  project?: Project;
+}
+
+const { dict, project } = Astro.props;
+const { person, meta, lang, locale } = dict;
+const title = project ? `${project.title} | ${person.name}` : meta.title;
+const description = project ? project.summary : meta.description;
+const url = absoluteUrl(pagePath(lang, project));
+const image = shareImage(lang, project);
+const { GOOGLE_SITE_VERIFICATION, BING_SITE_VERIFICATION } = import.meta.env;
+// O "<" escapado impede que um texto feche a tag do script.
+const json = JSON.stringify(structuredData(dict, project)).replaceAll("<", "\\u003c");
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="author" href={absoluteUrl(pagePath(lang))} />
+<meta name="author" content={person.name} />
+<meta name="creator" content={person.name} />
+<meta name="robots" content="max-video-preview:-1, max-image-preview:large, max-snippet:-1" />
+<link rel="canonical" href={url} />
+{
+  Object.entries(alternateLanguages(project)).map(([hreflang, href]) => (
+    <link rel="alternate" hreflang={hreflang} href={href} />
+  ))
+}
+<link rel="alternate" type="text/markdown" href={`${url}.md`} />
+{GOOGLE_SITE_VERIFICATION && <meta name="google-site-verification" content={GOOGLE_SITE_VERIFICATION} />}
+{BING_SITE_VERIFICATION && <meta name="msvalidate.01" content={BING_SITE_VERIFICATION} />}
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={url} />
+<meta property="og:site_name" content={person.name} />
+<meta property="og:locale" content={locale} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={title} />
+<meta property="og:locale:alternate" content={lang === "pt" ? "en_US" : "pt_BR"} />
+<meta property="og:type" content={project ? "article" : "website"} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+<meta name="twitter:image:alt" content={title} />
+<meta name="twitter:image:width" content="1200" />
+<meta name="twitter:image:height" content="630" />
+<script is:inline type="application/ld+json" set:html={json} />

@@ -1,0 +1,67 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import Header from "@/components/Header.astro";
+import PageHead from "@/components/PageHead.astro";
+import ProjectArt from "@/components/ProjectArt.astro";
+import Base from "@/layouts/Base.astro";
+import { layerStyle } from "@/lib/layers";
+import { projectPaths } from "@/lib/paths";
+import { pagePath } from "@/lib/seo";
+
+export const getStaticPaths = projectPaths;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { dict, project } = Astro.props;
+const { ui, lang, layerNames, projects } = dict;
+const next = projects[(projects.indexOf(project) + 1) % projects.length];
+---
+
+<Base dict={dict}>
+  <PageHead slot="head" dict={dict} project={project} />
+  <Header dict={dict} project={project} />
+  <main id="content" class="case">
+    <div class="case-top">
+      <div>
+        <h1>{project.titleLines.map((line) => <span>{`${line} `}</span>)}</h1>
+        <p>{project.context}</p>
+        <p class="soft">{project.stack}</p>
+        {
+          project.liveUrl && (
+            <a class="pill" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+              {ui.play}
+            </a>
+          )
+        }
+      </div>
+      <ProjectArt project={project} />
+    </div>
+
+    <ul class="case-layers">
+      {
+        project.layers.map((layer) => (
+          <li style={layerStyle(layer.index)}>
+            <h2>{layerNames[layer.index]}</h2>
+            <p class="case-tech">{layer.tech}</p>
+            <p>{layer.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="case-notes">
+      {
+        [...project.decisions, { title: ui.today, text: project.today }].map(({ title, text }) => (
+          <section>
+            <h2>{title}</h2>
+            <p>{text}</p>
+          </section>
+        ))
+      }
+    </div>
+
+    <a data-stripe class="case-next" href={pagePath(lang, next)}>
+      <small>{ui.nextProject}</small>
+      <span>{next.title}</span>
+    </a>
+  </main>
+</Base>
