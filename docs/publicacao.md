@@ -21,14 +21,14 @@ Ficam nas variáveis do repositório, no GitHub, e entram no build da imagem. S�
 
 ## O que fica no servidor
 
-O conteúdo de `infra/` mora em `/opt/portifolio`. Uma mudança ali precisa ser copiada para o servidor à mão.
+O conteúdo de `infra/` mora em `/opt/portfolio`. Uma mudança ali precisa ser copiada para o servidor à mão.
 
 O contêiner não publica porta nenhuma. Quem chega até ele é o túnel do Cloudflare, por uma rede do Docker que os dois compartilham.
 
 Para ver o que aconteceu na última troca:
 
 ```bash
-journalctl -u portifolio.service -n 50
+journalctl -u portfolio.service -n 50
 ```
 
 ## Voltar para uma versão anterior

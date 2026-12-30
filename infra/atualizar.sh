@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-imagem=ghcr.io/carlosandre147/portifolio:latest
+imagem=ghcr.io/carlosandre147/portfolio:latest
 recusada=estado/recusada
 mkdir -p estado
 

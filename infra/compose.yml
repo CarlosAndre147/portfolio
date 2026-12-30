@@ -1,10 +1,10 @@
 # O portfólio na VPS. Nenhuma porta é publicada: quem chega é o túnel do Cloudflare, que
 # já existe para o Skulled e enxerga este contêiner pela rede skulled_borda.
-name: portifolio
+name: portfolio
 
 services:
   site:
-    image: ghcr.io/carlosandre147/portifolio:latest
+    image: ghcr.io/carlosandre147/portfolio:latest
     restart: unless-stopped
     mem_limit: 512m
     cap_drop: [ALL]
@@ -16,7 +16,9 @@ services:
         max-file: "3"
     networks:
       borda:
-        aliases: [portifolio]
+        # O túnel procura o site pelo nome antigo, com "i". Só tirar depois de mudar o
+        # destino no painel do Cloudflare.
+        aliases: [portfolio, portifolio]
 
 networks:
   borda:

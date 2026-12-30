@@ -6,5 +6,5 @@ Wants=network-online.target
 [Service]
 Type=oneshot
 User=skulled
-ExecStart=/bin/bash /opt/portifolio/atualizar.sh
+ExecStart=/bin/bash /opt/portfolio/atualizar.sh
 TimeoutStartSec=10min

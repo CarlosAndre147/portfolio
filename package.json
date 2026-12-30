@@ -1,10 +1,10 @@
 {
-  "name": "portifolio",
+  "name": "portfolio",
   "version": "0.1.0",
   "private": true,
   "description": "Portfólio de Carlos André de Almeida",
   "homepage": "https://www.carlosandrealmeida.dev",
-  "repository": "github:CarlosAndre147/portifolio",
+  "repository": "github:CarlosAndre147/portfolio",
   "author": "Carlos André de Almeida",
   "license": "UNLICENSED",
   "type": "module",
