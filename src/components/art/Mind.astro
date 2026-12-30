@@ -1,5 +1,5 @@
 ---
-/** Psicologia: o fio embolado que se desenrola. */
+/** Psychology, as a tangled thread that unwinds. */
 import { threadPath } from "@/lib/art";
 
 interface Props {
@@ -13,7 +13,7 @@ const HEAD =
 ---
 
 <clipPath id="mind"><path d={`${HEAD}Z`}></path></clipPath>
-{/* Traços cada vez mais finos sobre o mesmo contorno viram faixas que seguem o perfil. */}
+{/* Thinner and thinner strokes over the same outline become stripes that follow the profile. */}
 <g clip-path="url(#mind)" fill="none" stroke-linejoin="round">
   {
     layers.toReversed().map((layer, i) => (

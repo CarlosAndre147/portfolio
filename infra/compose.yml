@@ -1,5 +1,5 @@
-# O portfólio na VPS. Nenhuma porta é publicada: quem chega é o túnel do Cloudflare, que
-# já existe para o Skulled e enxerga este contêiner pela rede skulled_borda.
+# The portfolio on the server. No port is published. Traffic arrives through the Cloudflare
+# tunnel that already serves Skulled and reaches this container over the skulled_borda network.
 name: portfolio
 
 services:
@@ -15,12 +15,12 @@ services:
         max-size: 10m
         max-file: "3"
     networks:
-      borda:
-        # O túnel procura o site pelo nome antigo, com "i". Só tirar depois de mudar o
-        # destino no painel do Cloudflare.
+      edge:
+        # The tunnel still looks for the site by its old name, "portifolio". Remove it only
+        # after changing the target in the Cloudflare dashboard.
         aliases: [portfolio, portifolio]
 
 networks:
-  borda:
+  edge:
     external: true
     name: skulled_borda

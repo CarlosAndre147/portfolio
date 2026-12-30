@@ -40,7 +40,7 @@ const website = ({ person }: Dictionary) => ({
   publisher: { "@id": PERSON },
 });
 
-/** Dados estruturados de uma página, num grafo só, com tudo ligado por @id. */
+/** Structured data of a page, in a single graph with everything linked by @id. */
 export function structuredData(dict: Dictionary, project?: Project) {
   const { meta, htmlLang, projects } = dict;
   const url = absoluteUrl(pagePath(dict.lang, project));

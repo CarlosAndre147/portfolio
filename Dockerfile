@@ -4,7 +4,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
-# CI=true impede o prebuild de anotar datas novas, que não voltariam para o repositório.
+# CI=true keeps the prebuild from recording new dates, which would never reach the repository.
 ENV CI=true ASTRO_TELEMETRY_DISABLED=1
 ARG PUBLIC_SITE_URL
 ARG PUBLIC_EMAILJS_SERVICE_ID

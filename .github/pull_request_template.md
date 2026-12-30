@@ -1,5 +1,5 @@
-<!-- O título segue o padrão do CONTRIBUTING.md, porque vira a mensagem do commit. -->
+<!-- The title follows CONTRIBUTING.md, because it becomes the commit message. -->
 
-## O que muda
+## What changes
 
-## Como conferi
+## How I checked it

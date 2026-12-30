@@ -1,10 +1,10 @@
 ---
 /**
- * As cinco faixas da abertura. Elas desenham as iniciais e, com a rolagem,
- * afinam e se separam até cada fio terminar no item da sua cor.
+ * The five stripes of the opening screen. They draw the initials and, on scroll,
+ * get thinner and split until each thread ends at the item of its colour.
  */
 
-/** A faixa de fora na descida é a última camada. */
+/** The outer stripe on the way down is the last layer. */
 const LAYERS = [4, 3, 2, 1, 0];
 ---
 
@@ -31,16 +31,16 @@ const LAYERS = [4, 3, 2, 1, 0];
   interface Lane {
     ribbon: SVGPathElement;
     ribbonLength: number;
-    /** Traço que vai descobrindo o fio conforme a página rola. */
+    /** Stroke that uncovers the thread as the page scrolls. */
     reveal: SVGPathElement;
     revealLength: number;
-    /** Rolagem em que o fio termina de chegar ao item. */
+    /** Scroll position where the thread finishes reaching the item. */
     end: number;
   }
 
   /**
-   * Contorno de uma faixa que afina ao longo do caminho, da largura `from` até a
-   * `to`, que ela atinge em `until`. Um traço comum só tem uma largura.
+   * Outline of a stripe that tapers along the path, from the width `from` to `to`,
+   * which it reaches at `until`. An ordinary stroke has a single width.
    */
   function taper(points: DOMPoint[], from: number, to: number, until: number) {
     const left: string[] = [];
@@ -90,17 +90,17 @@ const LAYERS = [4, 3, 2, 1, 0];
     const small = w < 700;
     const band = small ? w * 0.028 : Math.min(w * 0.0225, h * 0.036);
 
-    // As iniciais ficam entre os botões do topo e o nome, em qualquer altura.
+    // The initials sit between the top buttons and the name at any height.
     const top = Math.max(h * 0.2, 84 + band * 2.5);
     const titleTop = title.getBoundingClientRect().top - base.top;
     const bottom = Math.min(h * (small ? 0.52 : 0.61), titleTop - band * 3.2);
-    // Com pouca altura as curvas fecham mais, senão uma passaria por cima da outra.
+    // On short screens the curves tighten, otherwise one would run over the other.
     const radius = Math.min(band * 3.4, Math.max(band * 2.6, (bottom - top) / 2));
     const cLeft = small ? w * 0.13 : w * 0.37;
     const cWidth = small ? w * 0.24 : w * 0.17;
     const aLeft = cLeft + cWidth + band * (small ? 7 : 7.6);
     const aRight = aLeft + (small ? w * 0.27 : w * 0.2);
-    // A fita larga acaba logo abaixo da abertura e ali começam os fios.
+    // The wide ribbon ends just below the opening screen, where the threads begin.
     const joint = h + 6;
     const under = h * 1.02 + band * 6.5;
     const down = small ? w * 0.12 : w * 0.2;
@@ -154,7 +154,7 @@ const LAYERS = [4, 3, 2, 1, 0];
       const points = Array.from({ length: steps + 1 }, (_, n) =>
         reveal.getPointAtLength((revealLength * n) / steps),
       );
-      // Todas terminam de afinar juntas, onde começa a curva que desce.
+      // They all finish tapering together, where the downward curve begins.
       const until = points.findIndex((point) => point.x <= down + radius);
       const thin = band * (small ? 0.5 : 0.4);
       thread.setAttribute("d", taper(points, band * 1.02, thin, until));
@@ -165,7 +165,7 @@ const LAYERS = [4, 3, 2, 1, 0];
       mask.setAttribute("width", String(w));
       mask.setAttribute("height", String(names[4].y + band - joint));
 
-      // O fio chega quando o item está perto do meio da tela.
+      // The thread arrives when the item is near the middle of the screen.
       const end = Math.max(1, y - window.innerHeight * 0.58);
       return { ribbon, ribbonLength, reveal, revealLength, end };
     });
@@ -196,7 +196,7 @@ const LAYERS = [4, 3, 2, 1, 0];
 
   window.addEventListener("scroll", paint, { passive: true });
 
-  // As faixas se afastam e voltam a encostar quando alguém clica nelas.
+  // The stripes spread apart and close again when someone clicks them.
   hero.addEventListener("click", (event) => {
     if (still) return;
     const box = el.getBoundingClientRect();

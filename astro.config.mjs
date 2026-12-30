@@ -2,11 +2,11 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  // Os endereços não têm barra no fim: /pt sai do arquivo pt.html (Caddyfile).
+  // Addresses have no trailing slash. /pt is served from pt.html (Caddyfile).
   trailingSlash: "never",
   build: { format: "file" },
   server: { port: 3000 },
-  // No desenvolvimento não há Caddy para escolher o idioma de quem entra na raiz.
+  // In development there is no Caddy to pick the language of whoever opens the root.
   redirects: { "/": "/en" },
   vite: { plugins: [tailwindcss()] },
 });

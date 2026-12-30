@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
-/* ---------- Fonte ----------
-   Google Sans Flex recortada para o que o site usa: letras latinas, peso de 400
-   a 740, largura de 100 a 108 e cantos sempre redondos. Fica com um terço do
-   tamanho. Quem precisar de outro peso ou largura tem que gerar o arquivo de novo. */
+/* ---------- Font ----------
+   Google Sans Flex cut down to what the site uses, which is Latin letters, weights
+   from 400 to 740, widths from 100 to 108 and always rounded corners. It ends up a
+   third of the size. Any other weight or width needs the file generated again. */
 
 @font-face {
   font-family: "Google Sans Flex";
@@ -13,7 +13,7 @@
   font-display: swap;
 }
 
-/* A Arial com as medidas da Google Sans, para o texto não pular quando ela chega. */
+/* Arial with the metrics of Google Sans, so the text does not jump when it arrives. */
 @font-face {
   font-family: "Google Sans Flex Fallback";
   src: local(Arial);
@@ -23,10 +23,10 @@
   size-adjust: 102.1%;
 }
 
-/* ---------- Cores ----------
-   Cada camada de um sistema tem uma cor, na mesma ordem em todo o site:
-   0 interface, 1 API, 2 integrações, 3 banco de dados, 4 nuvem.
-   --t0 a --t4 são as cores de texto por cima delas. */
+/* ---------- Colours ----------
+   Each layer of a system has a colour, in the same order across the site:
+   0 interface, 1 API, 2 integrations, 3 database, 4 cloud.
+   --t0 to --t4 are the text colours on top of them. */
 
 :root {
   --bg: #eef2ea;
@@ -87,9 +87,9 @@ button {
   cursor: pointer;
 }
 
-/* ---------- Barra de rolagem ----------
-   Continua sendo a do navegador, só que pintada com as cinco faixas. No
-   celular fica a do sistema, que some sozinha. */
+/* ---------- Scrollbar ----------
+   Still the browser's own, only painted with the five stripes. Phones keep the
+   system one, which hides itself. */
 
 @media (hover: hover) and (pointer: fine) {
   ::-webkit-scrollbar {
@@ -118,13 +118,13 @@ button {
       padding-box;
   }
 
-  /* Sob o mouse as faixas engrossam até ocupar a barra inteira. */
+  /* Under the mouse the stripes thicken until they fill the whole bar. */
   ::-webkit-scrollbar-thumb:hover,
   ::-webkit-scrollbar-thumb:active {
     border-width: 0;
   }
 
-  /* O Firefox só aceita uma cor. */
+  /* Firefox only accepts one colour. */
   @supports not selector(::-webkit-scrollbar) {
     * {
       scrollbar-color: var(--c0) var(--bg);
@@ -169,7 +169,7 @@ h3 {
   transform: none;
 }
 
-/* ---------- Topo ---------- */
+/* ---------- Header ---------- */
 
 .progress {
   position: fixed;
@@ -185,7 +185,7 @@ h3 {
   transform-origin: 0 0;
 }
 
-/* Cada faixa chega um pouco depois da anterior. */
+/* Each stripe arrives slightly after the previous one. */
 .progress i:nth-child(1) { transition: transform 0.12s linear; }
 .progress i:nth-child(2) { transition: transform 0.22s linear; }
 .progress i:nth-child(3) { transition: transform 0.32s linear; }
@@ -228,7 +228,7 @@ h3 {
   padding-block: 10px;
 }
 
-/* O sublinhado entra pela esquerda e sai pela direita. */
+/* The underline enters from the left and leaves to the right. */
 .header a::after,
 .contact-links a::after,
 .plain::after {
@@ -281,7 +281,7 @@ h3 {
   scale: 0.85;
 }
 
-/* ---------- Botões ---------- */
+/* ---------- Buttons ---------- */
 
 .btn {
   position: relative;
@@ -317,7 +317,7 @@ h3 {
   transform: scale(0.96);
 }
 
-/* Todos os textos ocupam o mesmo lugar, então o botão nunca muda de tamanho. */
+/* All the labels share the same spot, so the button never changes size. */
 .btn-face {
   display: grid;
   height: 100%;
@@ -409,7 +409,7 @@ h3 {
   border-radius: 99px;
   font-size: 18px;
   font-weight: 700;
-  /* As faixas esperam embaixo e sobem quando o mouse chega. */
+  /* The stripes wait below and rise when the mouse arrives. */
   background:
     linear-gradient(var(--ink) 0 0) 0 100% / 100% 0% no-repeat,
     linear-gradient(
@@ -435,7 +435,7 @@ h3 {
   }
 }
 
-/* ---------- Pedaços que saltam ---------- */
+/* ---------- Burst pieces ---------- */
 
 .burst {
   position: fixed;
@@ -451,7 +451,7 @@ h3 {
   border-radius: 2px;
 }
 
-/* ---------- Troca de página ---------- */
+/* ---------- Page transition ---------- */
 
 .curtain {
   position: fixed;
@@ -468,7 +468,7 @@ h3 {
   transform: scaleX(0);
 }
 
-/* A página nova já nasce coberta, e o script abre. Se ele não vier, ela abre sozinha. */
+/* The new page starts out covered and the script opens it. Without the script, it opens by itself. */
 [data-covered] .curtain i {
   animation: curtain-stay 4s step-end;
 }
@@ -477,7 +477,7 @@ h3 {
   from { transform: none; }
 }
 
-/* ---------- Troca de tema ---------- */
+/* ---------- Theme change ---------- */
 
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -494,7 +494,7 @@ h3 {
   to { clip-path: circle(150vmax at var(--x, 100%) var(--y, 0)); }
 }
 
-/* ---------- Abertura ---------- */
+/* ---------- Opening screen ---------- */
 
 .home-top {
   position: relative;
@@ -539,7 +539,7 @@ h3 {
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 20px;
-  /* A fita desce por este lado. */
+  /* The ribbon comes down on this side. */
   margin: 24px 16cqw 0 0;
   font-size: 17px;
   font-weight: 600;
@@ -573,7 +573,7 @@ h3 {
   display: none;
 }
 
-/* Em janela baixa os contatos vão para o lado do texto e a fita não aperta. */
+/* In a short window the contacts move beside the text so the ribbon is not squeezed. */
 @container (min-width: 1000px) and (max-height: 780px) {
   .hero-foot {
     display: flex;
@@ -621,7 +621,7 @@ h3 {
   line-height: 1.4;
 }
 
-/* ---------- Projetos ---------- */
+/* ---------- Projects ---------- */
 
 .projects {
   padding-top: 18vh;
@@ -678,7 +678,7 @@ h3 {
   font-weight: 700;
 }
 
-/* ---------- Artes ---------- */
+/* ---------- Artworks ---------- */
 
 .art {
   --off: 1;
@@ -724,7 +724,7 @@ h3 {
   transition: transform 0.25s var(--ease-out);
 }
 
-/* ---------- O que cada sistema usa ---------- */
+/* ---------- What each system runs on ---------- */
 
 .systems {
   padding: 20vh var(--side) 0;
@@ -817,7 +817,7 @@ h3 {
   color: var(--soft);
 }
 
-/* ---------- Sobre ---------- */
+/* ---------- About ---------- */
 
 .about {
   padding: 22vh var(--side) 0;
@@ -838,7 +838,7 @@ h3 {
   line-height: 1.35;
 }
 
-/* O retrato tem o mesmo arco das faixas e encosta na linha do tempo. */
+/* The portrait has the same arc as the stripes and touches the timeline. */
 .about-intro img {
   width: 22vw;
   min-width: 220px;
@@ -887,7 +887,7 @@ h3 {
   line-height: 1.45;
 }
 
-/* ---------- Contato ---------- */
+/* ---------- Contact ---------- */
 
 .contact {
   padding: 24vh var(--side) 5vh;
@@ -940,7 +940,7 @@ h3 {
 .write-fold form {
   max-width: 620px;
   overflow: hidden;
-  /* Espaço para o contorno de foco não ser cortado pela dobra. */
+  /* Room for the focus outline, so the fold does not clip it. */
   padding: 0 6px;
   margin: 0 -6px;
 }
@@ -1000,7 +1000,7 @@ h3 {
   font-weight: 600;
 }
 
-/* ---------- Página de projeto ---------- */
+/* ---------- Project page ---------- */
 
 .case-top {
   display: grid;
@@ -1135,7 +1135,7 @@ h3 {
   line-height: 1;
 }
 
-/* ---------- Faixas que crescem com a rolagem ---------- */
+/* ---------- Stripes that grow on scroll ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
@@ -1154,7 +1154,7 @@ h3 {
   to { clip-path: inset(0); }
 }
 
-/* ---------- Telas menores ---------- */
+/* ---------- Smaller screens ---------- */
 
 @media (max-width: 1080px) {
   .header .btn {
@@ -1256,7 +1256,7 @@ h3 {
     padding-bottom: 88px;
   }
 
-  /* As seções ficam só um pouco mais separadas do que um projeto do outro. */
+  /* Sections sit only slightly further apart than one project from the next. */
   .project:last-child {
     padding-bottom: 0;
   }
@@ -1279,7 +1279,7 @@ h3 {
     max-height: 42vh;
   }
 
-  /* Sem espaço para colunas, cada faixa leva o nome da sua camada. */
+  /* With no room for columns, each stripe carries the name of its layer. */
   .systems-head,
   .gap {
     display: none;
@@ -1385,7 +1385,7 @@ h3 {
   }
 }
 
-/* Na tela mais estreita o currículo fica só no topo. */
+/* On the narrowest screens the résumé link stays only at the top. */
 @media (max-width: 350px) {
   .hero-links .pill {
     display: none;

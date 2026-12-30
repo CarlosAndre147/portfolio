@@ -1,6 +1,6 @@
 import { EASE_OUT, prefersReducedMotion } from "./motion";
 
-/** Pedaços das cinco faixas saltando de um ponto da tela. */
+/** Pieces of the five stripes bursting from a point on the screen. */
 export function burst(x: number, y: number) {
   if (prefersReducedMotion()) return;
 
@@ -22,7 +22,7 @@ export function burst(x: number, y: number) {
     const reach = 90 + Math.random() * 90;
     const dx = Math.cos(angle) * reach;
     const dy = Math.sin(angle) * reach;
-    // Cada pedaço aponta para fora, como raios saindo do clique.
+    // Each piece points outwards, like rays leaving the click.
     const turn = (angle * 180) / Math.PI + 90;
     const pose = (k: number, fall: number, scale: number) =>
       `translate(${dx * k}px, ${dy * k + fall}px) rotate(${turn}deg) scaleY(${scale})`;

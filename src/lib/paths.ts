@@ -1,7 +1,7 @@
 import { getDictionary } from "./dictionaries";
 import { supportedLanguages } from "./seo";
 
-/* As páginas que o build gera. Cada uma já recebe o dicionário do seu idioma. */
+/* The pages the build generates. Each one receives the dictionary of its language. */
 
 export const langPaths = () =>
   supportedLanguages.map((lang) => ({ params: { lang }, props: { dict: getDictionary(lang) } }));

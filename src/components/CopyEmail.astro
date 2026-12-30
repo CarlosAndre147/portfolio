@@ -6,7 +6,7 @@ interface Props {
   label: string;
   copiedLabel: string;
   class?: string;
-  /** Mostra o endereço no lugar do texto quando a tela tem espaço. */
+  /** Shows the address instead of the label when the screen has room. */
   showAddress?: boolean;
 }
 
@@ -56,13 +56,13 @@ const { email, label, copiedLabel, class: className, showAddress = false } = Ast
 
     button.addEventListener("click", async (event) => {
       const box = button.getBoundingClientRect();
-      // Pelo teclado o clique vem sem posição, então parte do meio do botão.
+      // A keyboard click has no position, so it starts from the middle of the button.
       const byKeyboard = event.detail === 0;
       const x = byKeyboard ? box.left + box.width / 2 : event.clientX;
       const y = byKeyboard ? box.top + box.height / 2 : event.clientY;
 
       const allowed = await copy(email);
-      // Sem permissão para copiar, o botão mostra o próprio endereço.
+      // Without permission to copy, the button shows the address itself.
       button.toggleAttribute("data-blocked", !allowed);
       face.replaceChildren(...(allowed ? text : [email]));
       if (!allowed) return;

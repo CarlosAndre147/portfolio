@@ -1,6 +1,6 @@
 export type Lang = "pt" | "en";
 
-/** Posição da camada na paleta: a cor da camada N é sempre `--c{N}`. */
+/** Position of the layer in the palette. The colour of layer N is always `--c{N}`. */
 export type LayerIndex = 0 | 1 | 2 | 3 | 4;
 
 export type ProjectId = "vendas" | "whats" | "legado" | "psico" | "skulled";
@@ -15,7 +15,7 @@ export interface Project {
   id: ProjectId;
   slug: string;
   title: string;
-  /** Quebra do título em telas grandes. */
+  /** Line breaks of the title on large screens. */
   titleLines: string[];
   summary: string;
   stack: string;

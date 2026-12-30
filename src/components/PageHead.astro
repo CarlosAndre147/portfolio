@@ -15,7 +15,7 @@ const description = project ? project.summary : meta.description;
 const url = absoluteUrl(pagePath(lang, project));
 const image = shareImage(lang, project);
 const { GOOGLE_SITE_VERIFICATION, BING_SITE_VERIFICATION } = import.meta.env;
-// O "<" escapado impede que um texto feche a tag do script.
+// Escaping "<" keeps the copy from closing the script tag.
 const json = JSON.stringify(structuredData(dict, project)).replaceAll("<", "\\u003c");
 ---
 

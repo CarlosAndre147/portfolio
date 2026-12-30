@@ -2,8 +2,8 @@ import type { Dictionary, Lang, Project } from "./dictionaries/types";
 import { getDictionary } from "./dictionaries";
 import { absoluteUrl, pagePath, supportedLanguages } from "./seo";
 
-/* As versões em texto do site, para assistentes de IA. Todo o conteúdo vem dos
-   dicionários; aqui ficam só as frases que ligam uma parte à outra. */
+/* The text versions of the site, for AI assistants. All the content comes from the
+   dictionaries, and only the sentences that connect the parts are written here. */
 
 const COPY = {
   pt: {
@@ -112,7 +112,7 @@ const pageLinks = (dict: Dictionary) =>
     ),
   ].join("\n");
 
-/** llms.txt de um idioma, no formato proposto em llmstxt.org. */
+/** llms.txt of one language, in the format proposed at llmstxt.org. */
 export function llmsIndex(dict: Dictionary): string {
   const { person, meta, lang } = dict;
   const copy = COPY[lang];
@@ -134,7 +134,7 @@ export function llmsIndex(dict: Dictionary): string {
   );
 }
 
-/** O llms.txt da raiz apresenta o site em inglês e lista as páginas dos dois idiomas. */
+/** The root llms.txt introduces the site in English and lists the pages of both languages. */
 export function rootLlmsIndex(): string {
   const [pt, en] = supportedLanguages.map(getDictionary);
   const { person, meta } = en;
@@ -158,7 +158,7 @@ export function rootLlmsIndex(): string {
   );
 }
 
-/** Todas as páginas de um idioma, uma depois da outra. */
+/** All the pages of one language, one after the other. */
 export const llmsFull = (dict: Dictionary) =>
   [undefined, ...dict.projects].map((project) => pageMarkdown(dict, project)).join("\n---\n\n");
 

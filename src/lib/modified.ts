@@ -4,8 +4,8 @@ import { pageContent } from "./content";
 import type { Dictionary, Project } from "./dictionaries/types";
 
 /**
- * Dia em que o texto da página mudou. Se ele mudou e ninguém anotou a data
- * ainda, não devolve nada: melhor sem data do que com uma data errada.
+ * Day the copy of the page changed. If it changed and nobody has recorded the date
+ * yet, returns nothing, because no date is better than a wrong one.
  */
 export function lastModified(dict: Dictionary, project?: Project): string | undefined {
   const path = `/${dict.lang}${project ? `/${project.slug}` : ""}`;

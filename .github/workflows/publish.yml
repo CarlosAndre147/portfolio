@@ -1,0 +1,70 @@
+name: Publish
+
+# Builds the image, checks that it responds and pushes it to GHCR. The server looks
+# for a new image every 2 minutes and swaps it in by itself (infra/update.sh).
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "infra/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  image:
+    name: Build the image
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build
+        env:
+          PUBLIC_SITE_URL: https://www.carlosandrealmeida.dev
+          PUBLIC_EMAILJS_SERVICE_ID: ${{ vars.PUBLIC_EMAILJS_SERVICE_ID }}
+          PUBLIC_EMAILJS_TEMPLATE_ID: ${{ vars.PUBLIC_EMAILJS_TEMPLATE_ID }}
+          PUBLIC_EMAILJS_PUBLIC_KEY: ${{ vars.PUBLIC_EMAILJS_PUBLIC_KEY }}
+        run: |
+          for name in SERVICE_ID TEMPLATE_ID PUBLIC_KEY; do
+            name=PUBLIC_EMAILJS_$name
+            if [ -z "${!name}" ]; then echo "::error::The repository variable $name is missing."; exit 1; fi
+          done
+          docker build --tag site \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --build-arg PUBLIC_SITE_URL \
+            --build-arg PUBLIC_EMAILJS_SERVICE_ID \
+            --build-arg PUBLIC_EMAILJS_TEMPLATE_ID \
+            --build-arg PUBLIC_EMAILJS_PUBLIC_KEY \
+            .
+
+      - name: Check that it responds
+        run: |
+          docker run --detach --name smoke --publish 127.0.0.1:3000:3000 --cap-drop ALL site
+          trap 'docker logs smoke' ERR
+          curl --silent --fail --retry 20 --retry-delay 1 --retry-all-errors --output /dev/null http://127.0.0.1:3000/en
+          for path in /pt /en.md /sitemap.xml /robots.txt /carlos_andre_cv.pdf; do
+            curl --silent --show-error --fail --output /dev/null "http://127.0.0.1:3000$path"
+          done
+          # the root sends visitors to their own language without changing the domain
+          target=$(curl --silent --head --header 'Host: www.carlosandrealmeida.dev' --header 'Accept-Language: pt-BR' http://127.0.0.1:3000/ | tr -d '\r' | sed -n 's/^location: //Ip')
+          case "$target" in /pt | http*://www.carlosandrealmeida.dev/pt) ;; *) echo "::error::The root redirected to '$target'"; exit 1 ;; esac
+
+      - name: Push to GHCR
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          printf '%s' "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          docker tag site "$image:$GITHUB_SHA"
+          docker tag site "$image:latest"
+          docker push "$image:$GITHUB_SHA"
+          docker push "$image:latest"

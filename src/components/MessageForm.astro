@@ -70,7 +70,7 @@ const { ui } = Astro.props;
       await emailjs.sendForm(serviceId, templateId, form, publicKey);
       form.reset();
       setButtonState(send, "done");
-      // O botão já mostra que foi; o aviso é para quem usa leitor de tela.
+      // The button already shows it was sent. This notice is for screen readers.
       const note = document.createElement("span");
       note.className = "sr-only";
       note.textContent = sent;

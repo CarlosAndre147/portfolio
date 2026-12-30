@@ -1,6 +1,6 @@
-/* O que o desenho e a animação das artes têm em comum. */
+/* What the drawing and the animation of the artworks have in common. */
 
-/** Os blocos que saem do monitor velho e se arrumam na janela nova. */
+/** The blocks that leave the old monitor and settle into the new window. */
 export const MOVED = [
   { x: 194, y: 298, w: 60, from: "translate(-146px,-241px) rotate(-9deg) scale(.73,.92)", via: "translate(94px,-196px) rotate(24deg) scale(.4,.8)" },
   { x: 264, y: 298, w: 70, from: "translate(-158px,-233px) rotate(7deg) scale(.83,.92)", via: "translate(19px,-196px) rotate(24deg) scale(.36,.8)" },
@@ -10,7 +10,7 @@ export const MOVED = [
 const THREAD_STEPS = 220;
 const TAIL_STEPS = 24;
 
-/** `order` vai de 0, todo embolado, a 1, uma espiral que sai pelo pescoço. */
+/** `order` goes from 0, fully tangled, to 1, a spiral that leaves through the neck. */
 export function threadPath(order: number): string {
   const points: string[] = [];
   const turns = Math.PI * 4;
@@ -23,7 +23,7 @@ export function threadPath(order: number): string {
     const loop = t * Math.PI * 15;
     const messX = 200 + (34 + 9 * Math.sin(t * 17)) * Math.cos(loop) + 32 * Math.sin(t * 10 + 1);
     const messY = 176 + (31 + 9 * Math.cos(t * 13)) * Math.sin(loop) + 34 * Math.cos(t * 7.5);
-    // O fim do fio se arruma por último e já encosta na cauda.
+    // The end of the thread settles last and already touches the tail.
     const local = Math.min(1, Math.max(0, order * 1.6 - (1 - t) * 0.6));
     const hold = t ** 14;
     const k = Math.max(local, hold);

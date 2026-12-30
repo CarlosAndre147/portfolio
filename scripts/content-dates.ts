@@ -1,7 +1,7 @@
 /**
- * Anota o dia em que o texto de cada página mudou, em src/lib/content-dates.json.
- * Roda antes do build local. Na publicação (CI) não grava nada, porque o arquivo não
- * voltaria para o repositório e a data mudaria sozinha a cada publicação.
+ * Records the day the copy of each page changed, in src/lib/content-dates.json.
+ * Runs before the local build. When publishing (CI) it writes nothing, because the file
+ * would never reach the repository and the date would change on every release.
  */
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";

@@ -1,5 +1,5 @@
 ---
-/** As cinco faixas juntas de novo, de um lado ao outro do rodapé. */
+/** The five stripes together again, from one side of the footer to the other. */
 ---
 
 <div class="closing" aria-hidden="true">
@@ -42,7 +42,7 @@
     });
   };
 
-  // Já com a altura certa, porque quem troca de idioma no rodapé volta para cá.
+  // Drawn at the right height from the start, because switching language in the footer returns here.
   layout();
   new ResizeObserver(layout).observe(box);
   const view = new IntersectionObserver(

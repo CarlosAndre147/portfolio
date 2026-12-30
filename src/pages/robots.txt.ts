@@ -1,8 +1,8 @@
 import { textResponse } from "@/lib/markdown";
 import { absoluteUrl } from "@/lib/seo";
 
-/* Robôs que buscam páginas para responder perguntas de alguém, com os nomes que
-   cada empresa publica. Os que coletam para treinar modelos seguem a regra geral. */
+/* Bots that fetch pages to answer someone's question, under the names each company
+   publishes. The ones that collect data to train models follow the general rule. */
 const ASSISTANTS = [
   "OAI-SearchBot",
   "ChatGPT-User",

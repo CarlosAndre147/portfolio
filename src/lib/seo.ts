@@ -12,15 +12,15 @@ export function absoluteUrl(path = ""): string {
   return `${siteUrl}${normalizedPath}`;
 }
 
-/** Endereço da página inicial de um idioma ou de um projeto nele, sem o domínio. */
+/** Address of the home page of a language, or of a project in it, without the domain. */
 export const pagePath = (lang: Lang, project?: Project) =>
   `/${lang}${project ? `/${project.slug}` : ""}`;
 
-/** Imagem que aparece quando alguém compartilha a página, feita com a arte dela. */
+/** Image shown when someone shares the page, made with its artwork. */
 export const shareImage = (lang: Lang, project?: Project) =>
   absoluteUrl(project ? `/og/${lang}-${project.slug}.png` : `/og-${lang}.png`);
 
-/** A mesma página em cada idioma. Quem não lê português recebe a versão em inglês. */
+/** The same page in each language. Whoever does not read Portuguese gets the English one. */
 export const alternateLanguages = (project?: Project) => ({
   pt: absoluteUrl(pagePath("pt", project)),
   en: absoluteUrl(pagePath("en", project)),

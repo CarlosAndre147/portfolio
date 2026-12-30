@@ -6,7 +6,7 @@ import { pagePath } from "@/lib/seo";
 
 interface Props {
   dict: Dictionary;
-  /** Nas páginas de projeto o menu dá lugar ao Voltar. */
+  /** On project pages the menu gives way to the Back link. */
   project?: Project;
 }
 
@@ -35,7 +35,7 @@ const otherLang = lang === "pt" ? "en" : "pt";
   </nav>
   <a href={person.cv} target="_blank" rel="noopener noreferrer">{ui.resume}</a>
   <CopyEmail email={person.email} label={ui.copyEmail} copiedLabel={ui.emailCopied} class="btn-small" />
-  {/* data-keep-place abre a outra página no mesmo ponto da leitura, e não no topo. */}
+  {/* data-keep-place opens the other page at the same reading position instead of the top. */}
   <a
     data-stripe
     data-keep-place
@@ -61,11 +61,11 @@ const otherLang = lang === "pt" ? "en" : "pt";
     previous = y;
   };
 
-  // Espera os outros scripts, porque um deles devolve a página ao ponto da leitura e
-  // essa descida esconderia o menu.
+  // Waits for the other scripts, because one of them returns the page to the reading
+  // position and that scroll would hide the menu.
   document.addEventListener("DOMContentLoaded", () => {
     previous = window.scrollY;
-    // Quem chega no meio da página precisa do fundo atrás do menu.
+    // Whoever lands mid-page needs the background behind the menu.
     if (previous >= 40) header.dataset.place = "over";
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });

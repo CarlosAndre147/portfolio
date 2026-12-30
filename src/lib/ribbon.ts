@@ -3,9 +3,9 @@ export type Point = readonly [number, number];
 const round = (n: number) => Math.round(n * 100) / 100;
 
 /**
- * Caminho paralelo a uma linha de cantos retos, deslocado `offset` para o lado.
- * Os cantos são arcos concêntricos, então várias faixas com deslocamentos
- * vizinhos encostam umas nas outras também nas curvas.
+ * Path parallel to a line with square corners, shifted sideways by `offset`.
+ * The corners are concentric arcs, so stripes with neighbouring offsets stay in
+ * contact through the curves too.
  */
 export function ribbonPath(
   points: readonly Point[],
@@ -43,6 +43,6 @@ export function ribbonPath(
   return `${d}L${round(moved[last][0])} ${round(moved[last][1])}`;
 }
 
-/** Deslocamento da faixa `i` num feixe de `count` faixas centrado na linha. */
+/** Offset of stripe `i` in a bundle of `count` stripes centred on the line. */
 export const laneOffset = (i: number, count: number, width: number) =>
   (i - (count - 1) / 2) * width;

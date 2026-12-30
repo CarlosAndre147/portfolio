@@ -1,5 +1,5 @@
-# Serve as páginas prontas que o build deixa em dist. A porta 3000 é a que o túnel do
-# Cloudflare já conhece, e o HTTPS fica por conta dele.
+# Serves the finished pages the build leaves in dist. The Cloudflare tunnel already knows
+# port 3000 and takes care of HTTPS.
 {
 	admin off
 	persist_config off
@@ -10,8 +10,8 @@
 	root * {$SITE_ROOT:/srv}
 	encode zstd gzip
 
-	# O idioma que o navegador mais quer entre os dois do site. Os navegadores mandam
-	# a lista em ordem de preferência. Sem pista, inglês.
+	# The language the browser prefers out of the two the site has. Browsers send the
+	# list in order of preference. With nothing to go on, English.
 	map {header.Accept-Language} {wanted} {
 		"~(?i)(?:^|,)\s*(pt|en)(?:[-;,\s]|$)" "${1}"
 		default en
@@ -27,21 +27,21 @@
 		Referrer-Policy strict-origin-when-cross-origin
 		Cross-Origin-Opener-Policy same-origin-allow-popups
 		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
-		# As páginas são estáticas, então não há como gerar um nonce por visita.
-		# O endereço do Cloudflare é do contador de visitas, que ele mesmo acrescenta na página.
+		# The pages are static, so there is no way to generate a nonce per visit.
+		# The Cloudflare address belongs to its analytics, which it adds to the page itself.
 		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.emailjs.com https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
 		Cache-Control "public, max-age=0, must-revalidate"
 	}
-	# Separado porque apagar um cabeçalho adia o bloco inteiro, e ele passaria por cima dos de baixo.
+	# Kept apart because deleting a header defers the whole block, which would then override the ones below.
 	header -Server
 
 	route {
-		# O site mora no www, e o endereço sem ele só encaminha.
+		# The site lives on www, and the address without it only redirects.
 		@bare host carlosandrealmeida.dev
 		redir @bare https://www.carlosandrealmeida.dev{uri} 308
 
-		# Quem chega sem idioma na raiz ou num projeto vai para o seu. O destino depende
-		# de quem pergunta, então nenhum cache pode guardar a resposta.
+		# Whoever arrives at the root or a project without a language is sent to their own.
+		# The target depends on who is asking, so no cache may keep the response.
 		@root path /
 		@project {
 			path_regexp ^/[a-z0-9-]+$
@@ -58,11 +58,11 @@
 		@slash path_regexp slash ^(/[^/\\].*?)/+$
 		redir @slash {re.slash.1}{?query} 308
 
-		# Os endereços das páginas não têm extensão, e a de erro só aparece como erro.
+		# Page addresses have no extension, and the error page only shows up as an error.
 		@hidden path *.html /pt/404 /en/404
 		error @hidden 404
 
-		# Agentes que pedem Markdown recebem a mesma página nesse formato.
+		# Agents that ask for Markdown get the same page in that format.
 		@page file {path}.html
 		header @page Vary Accept
 		@markdown {
@@ -71,7 +71,7 @@
 		}
 		rewrite @markdown {path}.md
 
-		# O buscador entende que a página de verdade é a do site.
+		# Tells search engines that the real page is the one on the site.
 		@md {
 			path_regexp md ^(/.+)\.md$
 			file {path}
@@ -89,7 +89,7 @@
 		}
 	}
 
-	# O que não existe responde no idioma do endereço ou, sem ele, no do visitante.
+	# Missing pages answer in the language of the address or, without one, in the visitor's.
 	handle_errors 404 {
 		header -Server
 		header Vary Accept-Language

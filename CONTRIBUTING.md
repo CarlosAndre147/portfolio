@@ -1,35 +1,37 @@
-# Como este repositório funciona
+# How this repository works
 
-Este é um projeto pessoal, mas toda mudança passa pelo mesmo caminho. Correções e sugestões são bem-vindas por issue.
+[Leia em português](CONTRIBUTING.pt-BR.md)
+
+This is a personal project, but every change follows the same path. Corrections and suggestions are welcome as issues, in English or Portuguese.
 
 ## Branches
 
-A `main` é o que está no ar. Cada mudança sai dela numa branch com um nome curto que diz o assunto, como `troca-de-idioma`, e volta por pull request. O merge junta tudo num commit só, e o histórico fica em linha reta.
+`main` is what is live. Each change leaves it on a branch with a short name that states the subject, such as `language-switch`, and comes back through a pull request. Merging squashes everything into one commit, which keeps the history in a straight line.
 
 ## Commits
 
-As mensagens seguem o [Conventional Commits](https://www.conventionalcommits.org/pt-br), em português, com o verbo no presente e sem ponto no fim.
+Messages follow [Conventional Commits](https://www.conventionalcommits.org/en). They are written in English, with the verb in the imperative and no full stop at the end.
 
 ```text
-fix: reduz os espaços vazios entre as seções no celular
+fix: tighten the empty space between sections on mobile
 ```
 
-| Tipo | Quando usar |
+| Type | When to use it |
 |---|---|
-| `feat` | Quem visita o site ganha algo novo |
-| `fix` | Algo que estava errado passa a funcionar |
-| `refactor` | O código muda e o site continua igual |
-| `docs` | Só a documentação muda |
-| `ci` | Montagem da imagem e publicação |
-| `chore` | Dependências, arquivos e configuração |
+| `feat` | Visitors get something new |
+| `fix` | Something that was wrong now works |
+| `refactor` | The code changes and the site stays the same |
+| `docs` | Only the documentation changes |
+| `ci` | Image build and publishing |
+| `chore` | Dependencies, files and configuration |
 
-O corpo é opcional. Quando existe, explica o motivo da mudança.
+The body is optional. When there is one, it explains the reason for the change.
 
 ## Pull requests
 
-O título segue o mesmo padrão, porque vira a mensagem do commit na `main`. O texto conta o que muda para quem visita o site e como foi conferido.
+The title follows the same convention, because it becomes the commit message on `main`. The text says what changes for visitors and how it was checked.
 
-O [`verificar.yml`](.github/workflows/verificar.yml) roda o lint, a conferência de tipos e o build em cada pull request. Os mesmos comandos funcionam na sua máquina:
+[`check.yml`](.github/workflows/check.yml) runs the linter, the type check and the build on every pull request. The same commands work locally:
 
 ```bash
 npm run lint
@@ -37,4 +39,4 @@ npm run check
 npm run build
 ```
 
-Quem mexe nos textos também inclui o `src/lib/content-dates.json` que o build atualiza. O motivo está na [arquitetura](docs/arquitetura.md#datas-do-sitemap).
+Changes to the copy also include the `src/lib/content-dates.json` that the build updates. The reason is in [architecture](docs/architecture.md#sitemap-dates).

@@ -1,5 +1,5 @@
 ---
-/** Migração: do monitor velho para a janela nova. */
+/** Migration, from the old monitor to the new window. */
 import Ribbon from "./Ribbon.astro";
 import { MOVED } from "@/lib/art";
 
@@ -11,8 +11,8 @@ const { layers } = Astro.props;
 const band = 22;
 
 /**
- * Contorno arredondado como linha aberta. O fim passa um pouco do começo para
- * não sobrar um risco na emenda depois que o traço termina de se desenhar.
+ * Rounded outline as an open line. The end runs slightly past the start so that no
+ * gap is left at the seam once the stroke has been drawn.
  */
 function outline(x: number, y: number, w: number, h: number, r: number) {
   const arc = `a${r} ${r} 0 0 1 `;

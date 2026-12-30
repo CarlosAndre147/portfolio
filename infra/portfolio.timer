@@ -1,5 +1,5 @@
 [Unit]
-Description=Procura uma versão nova do portfólio a cada 2 minutos
+Description=Look for a new version of the portfolio every 2 minutes
 
 [Timer]
 OnBootSec=2min

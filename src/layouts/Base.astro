@@ -9,7 +9,7 @@ interface Props {
 
 const { ui, htmlLang, lang } = Astro.props.dict;
 
-// Quem passa o mouse num link já deixa a outra página baixada.
+// Hovering a link downloads the other page ahead of time.
 const speculation = JSON.stringify({
   prefetch: [{ where: { selector_matches: "a[data-stripe]" }, eagerness: "moderate" }],
 });
@@ -21,8 +21,8 @@ const speculation = JSON.stringify({
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline>
-      // Roda antes da primeira pintura para a página não piscar no tema errado
-      // nem aparecer descoberta quando a anterior saiu atrás das faixas.
+      // Runs before the first paint so the page does not flash in the wrong theme
+      // or show up uncovered when the previous one left behind the stripes.
       (function () {
         const root = document.documentElement;
         let theme;
@@ -31,7 +31,7 @@ const speculation = JSON.stringify({
           if (sessionStorage.getItem("covered")) root.dataset.covered = "";
           sessionStorage.removeItem("covered");
         } catch {
-          // Navegação privada pode bloquear o armazenamento.
+          // Private browsing may block storage.
         }
         if (theme !== "light" && theme !== "dark")
           theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -71,8 +71,8 @@ const speculation = JSON.stringify({
   import { EASE_IN_OUT, prefersReducedMotion } from "@/lib/motion";
   import { readPlace, restorePlace } from "@/lib/place";
 
-  /* Os links com data-stripe trocam de página com as faixas cobrindo a tela. A
-     página de saída fecha as faixas e deixa um aviso, e a de chegada as abre. */
+  /* Links with data-stripe change pages while the stripes cover the screen. The page
+     being left closes the stripes and leaves a note, and the next one opens them. */
 
   const root = document.documentElement;
   const bands = Array.from(document.querySelectorAll<HTMLElement>(".curtain i"));
@@ -101,7 +101,7 @@ const speculation = JSON.stringify({
     try {
       sessionStorage.setItem(key, value);
     } catch {
-      // Sem armazenamento a página nova abre no topo e sem as faixas.
+      // Without storage the new page opens at the top and without the stripes.
     }
   }
 
@@ -123,14 +123,14 @@ const speculation = JSON.stringify({
       leave();
       remember("covered", "1");
       location.href = link.href;
-      // Se a página não chegar, a tela não pode ficar presa atrás das faixas.
+      // If the page never arrives, the screen must not stay stuck behind the stripes.
       window.setTimeout(uncover, 5000);
     };
     const last = move("scaleX(0)", "scaleX(1)", "0% 50%")[bands.length - 1];
     last.finished.then(navigate, navigate);
   });
 
-  // O Voltar do navegador devolve a página como ela ficou, ainda coberta.
+  // The browser's Back button restores the page as it was left, still covered.
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) uncover();
   });
@@ -140,7 +140,7 @@ const speculation = JSON.stringify({
     sessionStorage.removeItem("place");
     if (place) restorePlace(JSON.parse(place));
   } catch {
-    // Sem armazenamento não há ponto de leitura guardado.
+    // Without storage there is no saved reading position.
   }
   uncover();
 </script>

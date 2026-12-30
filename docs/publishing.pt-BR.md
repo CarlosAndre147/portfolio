@@ -1,10 +1,12 @@
 # Publicação
 
+[Read this in English](publishing.md)
+
 Tudo o que entra na `main` vai para o ar sem passo manual.
 
-1. O [`publicar.yml`](../.github/workflows/publicar.yml) monta a imagem, sobe um contêiner com ela e pede algumas páginas. Se alguma não responder, a publicação para ali.
+1. O [`publish.yml`](../.github/workflows/publish.yml) monta a imagem, sobe um contêiner com ela e pede algumas páginas. Se alguma não responder, a publicação para ali.
 2. A imagem vai para o GHCR com duas etiquetas, `latest` e o código do commit.
-3. A cada dois minutos, a VPS roda o [`atualizar.sh`](../infra/atualizar.sh). Se houver uma imagem nova, ele troca o contêiner e espera ele ficar saudável.
+3. A cada dois minutos, a VPS roda o [`update.sh`](../infra/update.sh). Se houver uma imagem nova, ele troca o contêiner e espera ele ficar saudável.
 4. Se a imagem nova não subir em 90 segundos, a anterior volta. A recusada fica anotada, e o servidor não tenta de novo até sair outra.
 
 Mudanças só em `infra/` ou em arquivos Markdown não geram publicação.

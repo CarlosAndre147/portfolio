@@ -1,9 +1,9 @@
-/** Altura da tela, de 0 a 1, em que a pessoa provavelmente está lendo. */
+/** Height of the screen, from 0 to 1, where the person is probably reading. */
 const EYE = 0.4;
 
 interface Place {
   index: number;
-  /** Quanto do bloco já passou dessa altura, de 0 a 1. */
+  /** How much of the block has gone past that height, from 0 to 1. */
   ratio: number;
 }
 
@@ -11,8 +11,8 @@ const blocks = () =>
   Array.from(document.querySelectorAll<HTMLElement>("main :is(section, article, li, div), footer"));
 
 /**
- * Bloco que está sendo lido agora. As duas línguas têm os mesmos blocos na
- * mesma ordem, só que com alturas diferentes, então guardar pixels não serve.
+ * Block being read right now. Both languages have the same blocks in the same order
+ * but with different heights, so storing pixels would not work.
  */
 export function readPlace(): Place | null {
   if (window.scrollY < 40) return null;
@@ -20,7 +20,7 @@ export function readPlace(): Place | null {
   let place: Place | null = null;
   blocks().forEach((block, index) => {
     const { top, height } = block.getBoundingClientRect();
-    // O último que contém o ponto é o mais interno.
+    // The last one that contains the point is the innermost.
     if (top <= eye && top + height > eye) place = { index, ratio: (eye - top) / height };
   });
   return place;

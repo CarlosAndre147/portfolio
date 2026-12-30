@@ -1,5 +1,7 @@
 # Arquitetura
 
+[Read this in English](architecture.md)
+
 O site é um conjunto de páginas prontas. O build do Astro escreve tudo em `dist`, e em produção só existe um Caddy entregando esses arquivos. Não há banco de dados nem código rodando no servidor.
 
 ## Textos
@@ -48,11 +50,11 @@ Enquanto ela carrega, o texto usa a Arial ajustada para as mesmas medidas, e nad
 
 ## Currículo
 
-Os dois PDFs que o site oferece saem dos arquivos em [`curriculo`](../curriculo), feitos em LaTeX. O build do site não os gera. Depois de mudar o texto, é preciso montar os PDFs com o [Tectonic](https://tectonic-typesetting.github.io) e incluir os dois no commit.
+Os dois PDFs que o site oferece saem dos arquivos em [`resume`](../resume), feitos em LaTeX. O build do site não os gera. Depois de mudar o texto, é preciso montar os PDFs com o [Tectonic](https://tectonic-typesetting.github.io) e incluir os dois no commit.
 
 ```bash
-tectonic -X compile curriculo/pt.tex -o public && mv public/pt.pdf public/carlos_andre_cv.pdf
-tectonic -X compile curriculo/en.tex -o public && mv public/en.pdf public/cv_carlos_andre.pdf
+tectonic -X compile resume/pt.tex -o public && mv public/pt.pdf public/carlos_andre_cv.pdf
+tectonic -X compile resume/en.tex -o public && mv public/en.pdf public/cv_carlos_andre.pdf
 ```
 
 ## Segurança

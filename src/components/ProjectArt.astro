@@ -22,7 +22,7 @@ const Art = { vendas: Building, whats: Balloon, legado: Migration, psico: Mind, 
   import { MOVED, threadPath } from "@/lib/art";
   import { EASE_IN_OUT, EASE_OUT, prefersReducedMotion } from "@/lib/motion";
 
-  /** Movimento próprio de cada arte. Roda quando ela aparece e a cada clique. */
+  /** The motion of each artwork. It runs when the artwork appears and on every click. */
   function play(svg: SVGSVGElement, delay: number): () => void {
     const id = svg.dataset.art;
     const parts = Array.from(svg.querySelectorAll<SVGElement>("[data-part]"));
@@ -150,7 +150,7 @@ const Art = { vendas: Building, whats: Balloon, legado: Migration, psico: Mind, 
       stop = play(svg, 0);
     });
 
-    // O crânio olha para o mouse.
+    // The skull looks at the mouse.
     const eyes = svg.querySelector<SVGGElement>("[data-eyes]");
     if (!eyes) continue;
     window.addEventListener(
