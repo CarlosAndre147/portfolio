@@ -9,7 +9,7 @@ Tudo o que entra na `main` vai para o ar sem passo manual.
 3. A cada dois minutos, a VPS roda o [`update.sh`](../infra/update.sh). Se houver uma imagem nova, ele troca o contêiner e espera ele ficar saudável.
 4. Se a imagem nova não subir em 90 segundos, a anterior volta. A recusada fica anotada, e o servidor não tenta de novo até sair outra.
 
-Mudanças só em `infra/` ou em arquivos Markdown não geram publicação.
+Mudanças só em `docs/`, em `infra/` ou em arquivos Markdown não geram publicação.
 
 ## Variáveis
 
