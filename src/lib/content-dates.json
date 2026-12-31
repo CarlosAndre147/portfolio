@@ -1,50 +1,98 @@
 {
   "/pt": {
-    "hash": "a068526665459b36",
+    "hash": "84006bc160d18e4f",
     "date": "2026-12-31"
   },
-  "/pt/plataforma-vendas": {
-    "hash": "d57bbe9eb9342598",
+  "/pt/financeiro-boletos": {
+    "hash": "baad55184e967149",
     "date": "2026-12-31"
   },
-  "/pt/whatsapp-ia": {
-    "hash": "c32196d24810568f",
+  "/pt/juncao-de-bancos": {
+    "hash": "7c14b1d84fc7e145",
     "date": "2026-12-31"
   },
   "/pt/migracao-legado": {
-    "hash": "b373521a40fe5f6d",
+    "hash": "5f03c95abf9f490b",
+    "date": "2026-12-31"
+  },
+  "/pt/plataforma-vendas": {
+    "hash": "34de7735b5f21d7e",
+    "date": "2026-12-31"
+  },
+  "/pt/proxy-mat": {
+    "hash": "f77b6f44b85376cb",
     "date": "2026-12-31"
   },
   "/pt/psicologia-online": {
-    "hash": "a5df517771af87c7",
+    "hash": "51512e56318b34e7",
+    "date": "2026-12-31"
+  },
+  "/pt/revisao-de-acesso": {
+    "hash": "28ac99f29ccf072c",
+    "date": "2026-12-31"
+  },
+  "/pt/roteador-whatsapp": {
+    "hash": "1e5d0f24107c3533",
+    "date": "2026-12-31"
+  },
+  "/pt/servidor-mcp": {
+    "hash": "853d7ac7b6bafced",
     "date": "2026-12-31"
   },
   "/pt/skulled": {
-    "hash": "4172fd623e1facb7",
+    "hash": "7502ee8455f4f838",
+    "date": "2026-12-31"
+  },
+  "/pt/whatsapp-ia": {
+    "hash": "63131cbdd3be0352",
     "date": "2026-12-31"
   },
   "/en": {
-    "hash": "fde3f5f5a227486e",
+    "hash": "d08dfcfe713fb7d1",
     "date": "2026-12-31"
   },
-  "/en/plataforma-vendas": {
-    "hash": "98c4cc78944397ad",
+  "/en/access-control-review": {
+    "hash": "d3b4f8af0f785a46",
     "date": "2026-12-31"
   },
-  "/en/whatsapp-ia": {
-    "hash": "db5349a40938791f",
+  "/en/finance-and-boletos": {
+    "hash": "f0f4134ccba06ecc",
     "date": "2026-12-31"
   },
-  "/en/migracao-legado": {
-    "hash": "63965eec87e5e7e3",
+  "/en/mcp-server": {
+    "hash": "1a483a249480a953",
     "date": "2026-12-31"
   },
-  "/en/psicologia-online": {
-    "hash": "0dbe77ba239d1efb",
+  "/en/merging-two-databases": {
+    "hash": "da39e03bd99e5cfb",
+    "date": "2026-12-31"
+  },
+  "/en/online-therapy": {
+    "hash": "3b47b10aface0442",
+    "date": "2026-12-31"
+  },
+  "/en/property-management": {
+    "hash": "a24dea10fe1b4cab",
+    "date": "2026-12-31"
+  },
+  "/en/proxy-mat": {
+    "hash": "583d6140dbb4f4ca",
+    "date": "2026-12-31"
+  },
+  "/en/sales-platform": {
+    "hash": "c81dddb397f11364",
     "date": "2026-12-31"
   },
   "/en/skulled": {
-    "hash": "fbf73f6c0c4b7e5a",
+    "hash": "c9e26dbef8687a8e",
+    "date": "2026-12-31"
+  },
+  "/en/whatsapp-assistant": {
+    "hash": "8f576791f07ec1c9",
+    "date": "2026-12-31"
+  },
+  "/en/whatsapp-router": {
+    "hash": "f24ada15b61f7a4f",
     "date": "2026-12-31"
   }
 }

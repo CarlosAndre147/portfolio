@@ -1,0 +1,38 @@
+---
+import ClosingRibbon from "./ClosingRibbon.astro";
+import CopyEmail from "./CopyEmail.astro";
+import EmailLink from "./EmailLink.astro";
+import MessageForm from "./MessageForm.astro";
+import ProfileLinks from "./ProfileLinks.astro";
+import Ribbon from "./Ribbon.astro";
+import { dictionaries } from "@/lib/dictionaries";
+import type { Layer } from "@/lib/layers";
+import type { Lang } from "@/lib/systems";
+
+interface Props {
+  lang: Lang;
+  stripes?: readonly Layer[];
+  /** The sentence about new work, which only the home page has. */
+  availability?: boolean;
+}
+
+const { lang, stripes, availability } = Astro.props;
+const { contact } = dictionaries[lang];
+---
+
+<footer>
+  <div id="contact" class="along">
+    <div class="block contact">
+      <div>
+        <h2>{contact.title}</h2>
+        {availability && <p>{contact.availability}</p>}
+        <p><EmailLink /></p>
+        <CopyEmail lang={lang} />
+        <ProfileLinks lang={lang} />
+      </div>
+      <MessageForm lang={lang} />
+    </div>
+    <Ribbon stripes={stripes} />
+  </div>
+  <ClosingRibbon stripes={stripes} />
+</footer>

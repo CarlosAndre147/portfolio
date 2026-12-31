@@ -1,0 +1,66 @@
+---
+import { viewBox, type Art, type Shape } from "@/lib/art";
+
+interface Props {
+  art: Art;
+  /** The same picture can be on the page more than once, each time with its own id. */
+  id: string;
+  /** Moves the picture from the list to the page of the project. */
+  transition?: string;
+  class?: string;
+}
+
+const { art, id, transition, class: name } = Astro.props;
+const { shapes, clip } = art;
+const look = ({ d, layer, width, edge }: Shape) => ({
+  d,
+  class: `${width ? "line" : "fill"}-${layer ?? "faded"}${edge ? " edge" : ""}`,
+  "stroke-width": width,
+});
+---
+
+<svg
+  class:list={["art", name]}
+  viewBox={viewBox(art)}
+  style={transition && `view-transition-name:${transition}`}
+  aria-hidden="true"
+>
+  {
+    clip && (
+      <clipPath id={`clip-${id}`}>
+        <path d={clip} />
+      </clipPath>
+    )
+  }
+  <g clip-path={clip && `url(#clip-${id})`}>
+    {shapes.filter(({ eye }) => !eye).map((shape) => <path {...look(shape)} />)}
+  </g>
+  {
+    shapes.some(({ eye }) => eye) && (
+      <g class="eyes">
+        {shapes.filter(({ eye }) => eye).map((shape) => <path {...look(shape)} />)}
+      </g>
+    )
+  }
+</svg>
+
+<script>
+  /* The skull looks at the mouse. */
+  const eyes = document.querySelectorAll<SVGGElement>(".eyes");
+  if (eyes.length && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    window.addEventListener(
+      "pointermove",
+      ({ clientX, clientY }) => {
+        for (const pair of eyes) {
+          const box = pair.ownerSVGElement!.getBoundingClientRect();
+          const dx = clientX - (box.left + box.width / 2);
+          const dy = clientY - (box.top + box.height * 0.44);
+          const reach = 13 * Math.min(1, Math.hypot(dx, dy) / 300);
+          const angle = Math.atan2(dy, dx);
+          pair.style.transform = `translate(${Math.cos(angle) * reach}px, ${Math.sin(angle) * reach}px)`;
+        }
+      },
+      { passive: true },
+    );
+  }
+</script>

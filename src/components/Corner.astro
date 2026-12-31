@@ -1,0 +1,49 @@
+---
+import { dictionaries } from "@/lib/dictionaries";
+import { layers, type Layer } from "@/lib/layers";
+import { UNDER } from "@/lib/ribbon";
+import type { Lang } from "@/lib/systems";
+
+interface Props {
+  lang: Lang;
+  stripes?: readonly Layer[];
+}
+
+/** Where the ribbon starts on phones and tablets. Each stripe leaves its name and turns down. */
+const { lang, stripes = layers } = Astro.props;
+const names = dictionaries[lang].layers;
+const FIRST = 18;
+const GAP = 25;
+const height = FIRST + (stripes.length - 1) * GAP + 62;
+const sizes = [
+  { name: "phone", lane: 6 },
+  { name: "tablet", lane: 12 },
+];
+---
+
+<div class="corner" aria-hidden="true">
+  <ul>
+    {stripes.map((layer) => <li>{names[layer]}</li>)}
+  </ul>
+  {
+    sizes.map(({ name, lane }) => (
+      <svg class={name} style={`height:${height}px`}>
+        <svg x="100%" overflow="visible">
+          {stripes.map((layer, i) => {
+            const under = i < stripes.length - 1 ? UNDER : 0;
+            const y = FIRST + i * GAP + under / 2;
+            const x = -(i + 0.5) * lane - under / 2;
+            const r = 18 + ((stripes.length - 1 - i) * lane - under) / 2;
+            return (
+              <path
+                class={`line-${layer}`}
+                stroke-width={lane + under}
+                d={`M-2000 ${y}H${x - r}A${r} ${r} 0 0 1 ${x} ${y + r}V${height + 1}`}
+              />
+            );
+          })}
+        </svg>
+      </svg>
+    ))
+  }
+</div>

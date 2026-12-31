@@ -1,0 +1,44 @@
+---
+import { dictionaries } from "@/lib/dictionaries";
+import { layers, type Layer } from "@/lib/layers";
+import { LANE, UNDER } from "@/lib/ribbon";
+import type { Lang } from "@/lib/systems";
+
+interface Props {
+  stripes?: readonly Layer[];
+  /** With the language, the stripes have their names written on them. */
+  names?: Lang;
+}
+
+/** The stripes that go straight down the right side, for as long as the block they are in. */
+const { stripes = layers, names } = Astro.props;
+---
+
+{
+  /* As wide as the page and measured from the right side. A narrow one would be stretched to whole
+     pixels on screens with a scale like 125%, and would not meet the curves. */
+}
+<svg class="ribbon" aria-hidden="true">
+  <svg x="100%" overflow="visible">
+    {
+      stripes.map((layer, i) => (
+        <rect
+          class={`fill-${layer}`}
+          style={`--place:${i + 1};--under:${i < stripes.length - 1 ? UNDER : 0}px`}
+          height="100%"
+        />
+      ))
+    }
+    {
+      names && (
+        <g class="names">
+          {stripes.map((layer, i) => (
+            <text class={`on-${layer}`} transform={`translate(${9.5 - (i + 1) * LANE} 14) rotate(90)`}>
+              {dictionaries[names].layers[layer]}
+            </text>
+          ))}
+        </g>
+      )
+    }
+  </svg>
+</svg>

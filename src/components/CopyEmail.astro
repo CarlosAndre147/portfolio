@@ -1,80 +1,43 @@
 ---
-import StripeButton from "./StripeButton.astro";
+import { dictionaries } from "@/lib/dictionaries";
+import type { Lang } from "@/lib/systems";
 
 interface Props {
-  email: string;
-  label: string;
-  copiedLabel: string;
-  class?: string;
-  /** Shows the address instead of the label when the screen has room. */
-  showAddress?: boolean;
+  lang: Lang;
 }
 
-const { email, label, copiedLabel, class: className, showAddress = false } = Astro.props;
+const { ui } = dictionaries[Astro.props.lang];
 ---
 
-<StripeButton
-  done={copiedLabel}
-  class={className}
-  data-copy={email}
-  data-copied={copiedLabel}
-  aria-label={showAddress ? `${label}, ${email}` : undefined}
->
-  {
-    showAddress ? (
-      <>
-        <span class="address">{email}</span>
-        <span class="address-short">{label}</span>
-      </>
-    ) : (
-      label
-    )
-  }
-</StripeButton>
+<button type="button" class="button copy" data-copied={ui.emailCopied}>
+  {/* Both texts take the same place, so the button does not change size. */}
+  <span class="copy-label">{ui.copyEmail}</span>
+  <span class="copy-done" aria-hidden="true">{ui.emailCopied}</span>
+</button>
 <span class="sr-only" role="status"></span>
 
 <script>
-  import { burst } from "@/lib/burst";
-  import { setButtonState } from "@/lib/stripe-button";
-
-  async function copy(text: string): Promise<boolean> {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch {
-      return false;
-    }
-  }
-
-  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
-    const { copy: email = "", copied = "" } = button.dataset;
-    const face = button.querySelector('[data-for="idle"]')!;
+  for (const button of document.querySelectorAll<HTMLButtonElement>(".copy")) {
+    const { copied = "" } = button.dataset;
+    const email = document.querySelector<HTMLAnchorElement>("a.email")!.pathname;
+    const label = button.querySelector(".copy-label")!;
     const status = button.nextElementSibling!;
-    const label = button.ariaLabel;
-    const text = Array.from(face.childNodes);
     let timer = 0;
 
-    button.addEventListener("click", async (event) => {
-      const box = button.getBoundingClientRect();
-      // A keyboard click has no position, so it starts from the middle of the button.
-      const byKeyboard = event.detail === 0;
-      const x = byKeyboard ? box.left + box.width / 2 : event.clientX;
-      const y = byKeyboard ? box.top + box.height / 2 : event.clientY;
-
-      const allowed = await copy(email);
-      // Without permission to copy, the button shows the address itself.
-      button.toggleAttribute("data-blocked", !allowed);
-      face.replaceChildren(...(allowed ? text : [email]));
-      if (!allowed) return;
-
-      setButtonState(button, "done");
-      button.ariaLabel = null;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch {
+        // Without permission to copy, the button shows the address itself.
+        label.textContent = email;
+        button.classList.add("shows-email");
+        return;
+      }
+      button.dataset.done = "";
       status.textContent = copied;
-      burst(x, y);
       window.clearTimeout(timer);
       timer = window.setTimeout(() => {
-        setButtonState(button, "idle");
-        button.ariaLabel = label;
+        delete button.dataset.done;
         status.textContent = "";
       }, 2400);
     });

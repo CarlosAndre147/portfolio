@@ -1,20 +1,22 @@
-import type { Dictionary, Lang, Project } from "./dictionaries/types";
-import { getDictionary } from "./dictionaries";
-import { absoluteUrl, pagePath, supportedLanguages } from "./seo";
+import { casesIn, technologies, type Case } from "./cases";
+import { dictionaries, person, type Dictionary } from "./dictionaries";
+import { byLayer } from "./layers";
+import { absoluteUrl, pagePath } from "./seo";
+import { ownSystems, type Lang } from "./systems";
 
-/* The text versions of the site, for AI assistants. All the content comes from the
-   dictionaries, and only the sentences that connect the parts are written here. */
+/* The text versions of the site, for AI assistants. The content is the same as on the pages,
+   and only the sentences that connect the parts are written here. */
 
 const COPY = {
   pt: {
     pages: "Páginas",
     links: "Contato e perfis",
     optional: "Opcional",
-    email: (email: string) => `O e-mail para contato é ${email}.`,
+    drawing: "O desenho da página",
+    stack: (names: string) => `Feito com ${names}.`,
     everyPage: "Cada endereço abaixo traz o mesmo texto da página do site, em Markdown.",
     fullText: "Todas as páginas em português",
     fullNote: "o texto completo do site num arquivo só",
-    play: (url: string) => `O jogo fica em ${url}.`,
     otherLang: "Site em inglês",
     otherNote: "as mesmas páginas em inglês",
   },
@@ -22,18 +24,17 @@ const COPY = {
     pages: "Pages",
     links: "Contact and profiles",
     optional: "Optional",
-    email: (email: string) => `The contact email is ${email}.`,
+    drawing: "The drawing on the page",
+    stack: (names: string) => `Built with ${names}.`,
     everyPage: "Each address below has the same text as the page on the site, in Markdown.",
     fullText: "Every page in English",
     fullNote: "the full text of the site in a single file",
-    play: (url: string) => `The game is at ${url}.`,
     otherLang: "Site in Portuguese",
     otherNote: "the same pages in Portuguese",
   },
 } as const;
 
-export const markdownUrl = (lang: Lang, project?: Project) =>
-  `${absoluteUrl(pagePath(lang, project))}.md`;
+export const markdownUrl = (path: string) => `${absoluteUrl(path)}.md`;
 
 const document = (...blocks: (string | false | undefined)[]) =>
   `${blocks.filter(Boolean).join("\n\n")}\n`;
@@ -41,89 +42,79 @@ const document = (...blocks: (string | false | undefined)[]) =>
 const link = (name: string, url: string, note?: string) =>
   `- [${name}](${url})${note ? `: ${note}` : ""}`;
 
-const profiles = ({ person, ui }: Dictionary) =>
+/** "TypeScript, NestJS e Prisma", with the last word joined as each language does it. */
+export const sentenceList = (lang: Lang, names: string[]) =>
+  new Intl.ListFormat(dictionaries[lang].htmlLang, { type: "conjunction" }).format(names);
+
+const profiles = ({ resume }: Dictionary) =>
   [
+    link(person.email, `mailto:${person.email}`),
     link("GitHub", person.github),
     link("LinkedIn", person.linkedin),
-    link(`${ui.resume} (PDF)`, absoluteUrl(person.cv)),
+    link(resume.label, absoluteUrl(resume.url)),
   ].join("\n");
 
-function homeMarkdown(dict: Dictionary): string {
-  const { person, abilities, projects, layerNames, about, contact, nav, ui, lang } = dict;
+export function homeMarkdown(lang: Lang): string {
+  const { jobTitle, city, intro, projects, layers, tools, about, contact } = dictionaries[lang];
+  const list = (own: boolean) =>
+    casesIn(lang)
+      .filter(({ system }) => ownSystems.includes(system) === own)
+      .flatMap(({ data, path }) => [
+        `### [${data.title}](${markdownUrl(path)})`,
+        data.summary,
+      ]);
   return document(
     `# ${person.name}`,
-    `${person.jobTitle}, ${person.place}.`,
-    person.sentence,
-    `## ${nav.what}`,
-    ...abilities.flatMap(({ title, text }) => [`### ${title}`, text]),
-    `## ${nav.projects}`,
-    ...projects.flatMap((project) => [
-      `### [${project.title}](${markdownUrl(lang, project)})`,
-      project.summary,
-      `${project.stack}.`,
-    ]),
-    `## ${ui.systemsTitle}`,
-    [
-      `| | ${layerNames.join(" | ")} |`,
-      `|${" --- |".repeat(layerNames.length + 1)}`,
-      ...projects.map(({ title, layers }) => {
-        const cells = layerNames.map((_, i) => layers.find(({ index }) => index === i)?.tech ?? "");
-        return `| ${[title, ...cells].join(" | ")} |`;
-      }),
-    ].join("\n"),
-    ui.systemsAlso,
+    `${jobTitle}, ${city}.`,
+    intro,
+    `## ${projects.atWork}`,
+    ...list(false),
+    `## ${projects.own}`,
+    ...list(true),
+    `## ${tools.title}`,
+    byLayer(technologies(lang))
+      .map(({ layer, names }) => `- ${layers[layer]}: ${names.join(", ")}`)
+      .join("\n"),
     `## ${about.title}`,
-    about.text,
+    ...about.paragraphs,
     ...about.years.flatMap(({ year, text }) => [`### ${year}`, text]),
-    `## ${nav.contact}`,
-    contact.title,
-    COPY[lang].email(person.email),
-    profiles(dict),
+    `## ${contact.title}`,
+    contact.availability,
+    profiles(dictionaries[lang]),
   );
 }
 
-function projectMarkdown(dict: Dictionary, project: Project): string {
-  const { layerNames, ui, lang } = dict;
+export function caseMarkdown({ data, entry, lang }: Case): string {
   return document(
-    `# ${project.title}`,
-    project.summary,
-    project.context,
-    `${project.stack}.`,
-    project.liveUrl && COPY[lang].play(project.liveUrl),
-    ...project.layers.flatMap(({ index, tech, text }) => [
-      `## ${layerNames[index]}`,
-      `**${tech}**`,
-      text,
-    ]),
-    ...project.decisions.flatMap(({ title, text }) => [`## ${title}`, text]),
-    `## ${ui.today}`,
-    project.today,
+    `# ${data.title}`,
+    data.summary,
+    data.role,
+    COPY[lang].stack(sentenceList(lang, data.stack)),
+    data.links.map(({ label, url }) => link(label, url)).join("\n"),
+    entry.body?.replaceAll("\r\n", "\n").trim(),
+    `## ${COPY[lang].drawing}`,
+    data.drawing,
   );
 }
 
-export const pageMarkdown = (dict: Dictionary, project?: Project) =>
-  project ? projectMarkdown(dict, project) : homeMarkdown(dict);
-
-const pageLinks = (dict: Dictionary) =>
+const pageLinks = (lang: Lang) =>
   [
-    link(dict.meta.title, markdownUrl(dict.lang), dict.meta.description),
-    ...dict.projects.map((project) =>
-      link(project.title, markdownUrl(dict.lang, project), project.summary),
-    ),
+    link(dictionaries[lang].title, markdownUrl(pagePath(lang)), dictionaries[lang].description),
+    ...casesIn(lang).map(({ data, path }) => link(data.title, markdownUrl(path), data.summary)),
   ].join("\n");
 
 /** llms.txt of one language, in the format proposed at llmstxt.org. */
-export function llmsIndex(dict: Dictionary): string {
-  const { person, meta, lang } = dict;
+export function llmsIndex(lang: Lang): string {
+  const dict = dictionaries[lang];
   const copy = COPY[lang];
   const other = lang === "pt" ? "en" : "pt";
   return document(
     `# ${person.name}`,
-    `> ${meta.description}`,
-    `${person.sentence} ${copy.email(person.email)}`,
+    `> ${dict.description}`,
+    dict.intro,
     copy.everyPage,
     `## ${copy.pages}`,
-    pageLinks(dict),
+    pageLinks(lang),
     `## ${copy.links}`,
     profiles(dict),
     `## ${copy.optional}`,
@@ -136,22 +127,21 @@ export function llmsIndex(dict: Dictionary): string {
 
 /** The root llms.txt introduces the site in English and lists the pages of both languages. */
 export function rootLlmsIndex(): string {
-  const [pt, en] = supportedLanguages.map(getDictionary);
-  const { person, meta } = en;
+  const { en } = dictionaries;
   return document(
     `# ${person.name}`,
-    `> ${meta.description}`,
-    `${person.sentence} ${COPY.en.email(person.email)}`,
+    `> ${en.description}`,
+    en.intro,
     `The site is written in English and Portuguese. ${COPY.en.everyPage}`,
     "## Pages in English",
-    pageLinks(en),
+    pageLinks("en"),
     "## Páginas em português",
-    pageLinks(pt),
+    pageLinks("pt"),
     `## ${COPY.en.links}`,
     profiles(en),
     `## ${COPY.en.optional}`,
-    [en, pt]
-      .map(({ lang }) =>
+    (["en", "pt"] as const)
+      .map((lang) =>
         link(COPY[lang].fullText, absoluteUrl(`/${lang}/llms-full.txt`), COPY[lang].fullNote),
       )
       .join("\n"),
@@ -159,8 +149,8 @@ export function rootLlmsIndex(): string {
 }
 
 /** All the pages of one language, one after the other. */
-export const llmsFull = (dict: Dictionary) =>
-  [undefined, ...dict.projects].map((project) => pageMarkdown(dict, project)).join("\n---\n\n");
+export const llmsFull = (lang: Lang) =>
+  [homeMarkdown(lang), ...casesIn(lang).map(caseMarkdown)].join("\n---\n\n");
 
 export const textResponse = (body: string, type: "plain" | "markdown") =>
   new Response(body, { headers: { "Content-Type": `text/${type}; charset=utf-8` } });

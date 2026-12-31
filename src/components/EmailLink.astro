@@ -1,0 +1,12 @@
+---
+import { person } from "@/lib/dictionaries";
+
+// Written as character codes, which most programs that collect addresses do not read.
+const encode = (text: string) => Array.from(text, (char) => `&#${char.codePointAt(0)};`).join("");
+
+// When the address does not fit in one line, it breaks before the "@".
+const [name, domain] = person.email.split("@");
+const link = `<a class="email" href="${encode(`mailto:${person.email}`)}">${encode(name)}<wbr>${encode(`@${domain}`)}</a>`;
+---
+
+<Fragment set:html={link} />

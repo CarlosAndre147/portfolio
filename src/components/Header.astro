@@ -1,74 +1,35 @@
 ---
-import CopyEmail from "./CopyEmail.astro";
 import ThemeToggle from "./ThemeToggle.astro";
-import type { Dictionary, Project } from "@/lib/dictionaries/types";
+import type { Case } from "@/lib/cases";
+import { dictionaries, person } from "@/lib/dictionaries";
 import { pagePath } from "@/lib/seo";
+import type { Lang } from "@/lib/systems";
 
 interface Props {
-  dict: Dictionary;
-  /** On project pages the menu gives way to the Back link. */
-  project?: Project;
+  lang: Lang;
+  item?: Case;
 }
 
-const { dict, project } = Astro.props;
-const { lang, nav, person, ui } = dict;
+const { lang, item } = Astro.props;
+const { nav, resume, ui } = dictionaries[lang];
 const otherLang = lang === "pt" ? "en" : "pt";
+const home = item ? `/${lang}` : "";
 ---
 
-<div class="progress" aria-hidden="true">
-  {[0, 1, 2, 3, 4].map((i) => <i style={`background:var(--c${i})`} />)}
-</div>
-<header class="header" data-place="top">
-  <nav aria-label={ui.mainNav}>
-    {
-      project ? (
-        <a data-stripe href={`/${lang}#${project.slug}`}>{ui.back}</a>
-      ) : (
-        <>
-          <a href="#what">{nav.what}</a>
-          <a href="#projects">{nav.projects}</a>
-          <a href="#about">{nav.about}</a>
-          <a href="#contact">{nav.contact}</a>
-        </>
-      )
-    }
+<header class="header">
+  {item && <a class="home-link" href={`/${lang}`}>{person.shortName}</a>}
+  <nav aria-label={nav.label}>
+    <a href={`${home}#projects`}>{nav.projects}</a>
+    <a href={`${home}#about`}>{nav.about}</a>
+    <a href="#contact">{nav.contact}</a>
   </nav>
-  <a href={person.cv} target="_blank" rel="noopener noreferrer">{ui.resume}</a>
-  <CopyEmail email={person.email} label={ui.copyEmail} copiedLabel={ui.emailCopied} class="btn-small" />
-  {/* data-keep-place opens the other page at the same reading position instead of the top. */}
+  <a class="resume" href={resume.url}>{nav.resume}</a>
   <a
-    data-stripe
+    class="other-lang"
     data-keep-place
-    href={pagePath(otherLang, project)}
+    href={pagePath(otherLang, item)}
     hreflang={otherLang}
-    lang={otherLang}
-    aria-label={`${ui.switchLang}, ${ui.switchLangLabel}`}>{ui.switchLang}</a
+    lang={otherLang}>{ui.otherLang}</a
   >
-  <ThemeToggle label={ui.toggleTheme} />
+  <ThemeToggle label={ui.darkTheme} />
 </header>
-
-<script>
-  const header = document.querySelector<HTMLElement>(".header")!;
-  const progress = document.querySelector<HTMLElement>(".progress")!;
-  let previous = 0;
-
-  const onScroll = () => {
-    const y = window.scrollY;
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.setProperty("--p", String(max > 0 ? Math.min(1, y / max) : 0));
-    if (Math.abs(y - previous) < 6 && y > 40) return;
-    header.dataset.place = y < 40 ? "top" : y > previous ? "away" : "over";
-    previous = y;
-  };
-
-  // Waits for the other scripts, because one of them returns the page to the reading
-  // position and that scroll would hide the menu.
-  document.addEventListener("DOMContentLoaded", () => {
-    previous = window.scrollY;
-    // Whoever lands mid-page needs the background behind the menu.
-    if (previous >= 40) header.dataset.place = "over";
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-  });
-</script>

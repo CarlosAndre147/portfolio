@@ -9,63 +9,39 @@ Este é o código do [www.carlosandrealmeida.dev](https://www.carlosandrealmeida
 <a href="https://www.carlosandrealmeida.dev/pt">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-pt-dark.png">
-    <img src="docs/images/home-pt-light.png" alt="Abertura do site, com as iniciais CA desenhadas por cinco faixas de cor que descem pela página">
+    <img src="docs/images/home-pt-light.png" alt="Página inicial do site, com cinco faixas coloridas que desenham as letras C e A e descem ao lado da lista de projetos">
   </picture>
 </a>
 
 ## A ideia
 
-Eu cuido de sistemas da interface até a nuvem e queria que o site mostrasse isso sem precisar repetir em cada parágrafo. Cinco faixas desenham as minhas iniciais, e cada uma representa uma camada. Com a rolagem, as faixas se separam e cada uma termina na habilidade que representa. As mesmas cores voltam na arte de cada projeto e na tabela que mostra o que cada sistema usa.
+Eu trabalho num sistema desde a tela até o servidor, então o site tem uma faixa para cada uma dessas partes. São a interface, a API, o banco de dados, as integrações e o servidor. Na página inicial as cinco desenham as minhas iniciais e descem ao lado do texto.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/systems-pt-dark.png">
-  <img src="docs/images/systems-pt-light.png" alt="Tabela dos projetos por camada, com a tecnologia de cada um dentro da faixa daquela camada">
-</picture>
-
-## Resultados
-
-O site nasceu em Next.js e passou para o Astro em dezembro de 2026, com as mesmas páginas e a mesma aparência. Estes são os resultados do Lighthouse na página inicial antes e depois, simulando um celular, com as duas versões na mesma máquina.
-
-| | Next.js | Astro |
-|---|---|---|
-| Desempenho | 96 | 100 |
-| Largest Contentful Paint | 2,7 s | 1,65 s |
-| JavaScript | 162 KB | 17 KB |
-| Página inteira | 258 KB | 97 KB |
-
-No site publicado, o desempenho ficou em 97 e 99 em duas medições, com 100 em acessibilidade, boas práticas e SEO nas duas.
+A página de um projeto só tem as faixas das partes em que eu trabalhei. A junção de dois bancos tem uma amarela sozinha, e a plataforma de vendas tem as cinco. As mesmas cores fazem a figura de cada projeto, o desenho que mostra como ele funciona e a lista de tecnologias.
 
 ## Decisões
 
 ### Páginas prontas, sem framework no navegador
 
-O conteúdo só muda quando eu publico, então o Astro gera as doze páginas antes e o navegador recebe o HTML pronto. O React fazia pouco aqui além de trocar o tema, copiar um e-mail e iniciar animações, e custava a maior parte dos 162 KB de JavaScript. Scripts pequenos em TypeScript e as APIs de animação do navegador fazem o mesmo trabalho.
+O conteúdo só muda quando eu publico, então o Astro escreve todas as páginas antes e o navegador recebe o HTML pronto. Os scripts que sobraram trocam o tema, copiam o meu e-mail, enviam o formulário e guardam a posição de leitura. Mexer no DOM à mão funciona bem neste tamanho e não funcionaria numa aplicação com muito estado.
 
-O preço é mexer no DOM à mão, o que funciona bem neste tamanho e não funcionaria numa aplicação com muito estado.
+### Desenhos escritos como dados
 
-### Páginas de verdade que parecem contínuas
+As faixas saem de uma lista de pontos no [`ribbon.ts`](src/lib/ribbon.ts), que calcula as cinco linhas paralelas e as curvas. A figura de cada projeto é feita com elas no [`art.ts`](src/lib/art.ts). Os desenhos que mostram como os sistemas funcionam são listas de etapas e caminhos no [`drawings.ts`](src/lib/drawings.ts). O Astro transforma tudo em SVG durante o build. O único script que sobra faz os olhos do crânio seguirem o mouse.
 
-Cada endereço é uma página comum, sem roteador no navegador, e por isso o histórico, os links e o botão Voltar funcionam como ele espera. As faixas cobrem a tela, a página seguinte carrega por baixo e as abre de novo. Um aviso no `sessionStorage`, lido antes da primeira pintura, diz a ela que deve começar coberta.
+As palavras dentro dos desenhos são texto de verdade, por isso acompanham o idioma e podem ser selecionadas. Em troca, posiciono à mão cada etapa de um desenho novo.
 
-Se a página seguinte não chegar, ou se o script dela não rodar, as faixas se abrem sozinhas.
+### Um arquivo Markdown por projeto e idioma
 
-### Faixas calculadas
+Cada projeto é um arquivo em [`src/content/cases`](src/content/cases). Os dois idiomas são escritos separados, e nenhum é tradução do outro. O build para se faltar um projeto num dos idiomas, ou se as duas versões não tiverem as mesmas seções, tecnologias e links.
 
-O desenho precisa caber em qualquer tela e terminar em textos cuja posição depende do idioma e da fonte. Uma imagem não faria isso. O [`ribbon.ts`](src/lib/ribbon.ts) recebe uma linha de cantos retos e devolve o caminho de cada faixa. Em cada canto os arcos têm o mesmo centro e raios diferentes, e é isso que mantém cinco faixas encostadas numa curva sem sobra nem sobreposição.
-
-O [`HeroRibbon.astro`](src/components/HeroRibbon.astro) mede o título e a lista de habilidades antes de desenhar. Na descida as faixas também afinam, e um traço de SVG só tem uma largura. Por isso esse trecho é um contorno preenchido, calculado a partir de pontos do caminho.
-
-### Um arquivo de textos com tipos para cada idioma
-
-Todo o texto mora no [`pt.ts`](src/lib/dictionaries/pt.ts) e no [`en.ts`](src/lib/dictionaries/en.ts), e os dois seguem o mesmo tipo do TypeScript. Se eu acrescentar uma frase num idioma e esquecer o outro, a conferência de tipos do pull request falha.
-
-As páginas, os dados estruturados, o sitemap e uma versão em Markdown de cada página para assistentes de IA saem desses arquivos, e todos dizem a mesma coisa. O custo é que corrigir um erro de digitação exige um commit.
+As páginas, os dados estruturados, o sitemap e as imagens de compartilhamento saem desses arquivos, e todos dizem a mesma coisa.
 
 ### Trocar de idioma sem perder o lugar
 
-Mudar de idioma no meio de uma página costuma levar a pessoa de volta ao topo. Aqui a outra versão abre no trecho que ela estava lendo.
+Mudar de idioma no meio de uma página costuma levar a pessoa de volta ao topo. Aqui a outra versão abre na seção que ela estava lendo.
 
-Guardar a rolagem em pixels não funciona, porque o mesmo parágrafo tem uma altura em cada idioma. O [`place.ts`](src/lib/place.ts) guarda qual bloco está diante dos olhos de quem lê e quanto dele já passou. Isso depende de as duas versões terem os mesmos blocos na mesma ordem, o que acontece porque elas usam os mesmos modelos.
+Guardar a rolagem em pixels não funciona, porque os textos têm tamanhos diferentes. O [`place.ts`](src/lib/place.ts) guarda qual seção está diante dos olhos de quem lê e quanto dela já passou.
 
 ### Um servidor que busca as próprias atualizações
 
@@ -73,7 +49,7 @@ O GitHub Actions monta a imagem e só a guarda se as páginas responderem. O ser
 
 ```mermaid
 flowchart LR
-  A[Pull request] -->|lint, tipos, build| B[main]
+  A[Pull request] -->|lint, tipos, build, endereços| B[main]
   B --> C[Monta a imagem]
   C -->|páginas respondem| D[Registro do GitHub]
   D -->|a cada 2 minutos| E[Servidor]

@@ -1,0 +1,95 @@
+---
+import { drawings, DRAWING_WIDTH, type Label } from "@/lib/drawings";
+import { ribbonPath } from "@/lib/ribbon";
+import type { Lang, SystemId } from "@/lib/systems";
+
+interface Props {
+  system: SystemId;
+  lang: Lang;
+  /** What the drawing shows, for whoever cannot see it. */
+  description: string;
+}
+
+const { system, lang, description } = Astro.props;
+const { height, panels, checks = [], flows, people = [], texts } = drawings[system];
+const NAME = 17;
+const NOTE = 15;
+const GAP = 3;
+const ARROW = { long: 15, wide: 13 };
+
+const lines = (label?: Label) => label?.[lang].split("|") ?? [];
+
+/** Which way the last piece of a line goes. */
+function direction(points: [number, number][]) {
+  const [[ax, ay], [bx, by]] = points.slice(-2);
+  return [Math.sign(bx - ax), Math.sign(by - ay)];
+}
+
+function arrow(points: [number, number][]): string {
+  const [x, y] = points[points.length - 1];
+  const [dx, dy] = direction(points);
+  const [bx, by] = [x - dx * ARROW.long, y - dy * ARROW.long];
+  return `M${x} ${y}L${bx - dy * ARROW.wide} ${by - dx * ARROW.wide}L${bx + dy * ARROW.wide} ${by + dx * ARROW.wide}Z`;
+}
+
+/** The line stops inside the arrow, so its square end does not show past the tip. */
+function track(points: [number, number][], open = false): string {
+  const [x, y] = points[points.length - 1];
+  const [dx, dy] = direction(points);
+  const back = open ? 0 : ARROW.long - 1;
+  return ribbonPath([...points.slice(0, -1), [x - dx * back, y - dy * back]], 20);
+}
+---
+
+<svg
+  class="drawing"
+  viewBox={`0 0 ${DRAWING_WIDTH} ${height}`}
+  width={DRAWING_WIDTH}
+  height={height}
+  role="img"
+  aria-label={description}
+>
+  {
+    panels.map(({ x, y, w, h, old }) => (
+      <rect
+        class:list={["panel", { old }]}
+        x={x + GAP}
+        y={y + GAP}
+        width={w - 2 * GAP}
+        height={h - 2 * GAP}
+        rx="12"
+      />
+    ))
+  }
+  {/* The first line is the main one, so it goes on top of the ones that leave it. */}
+  {
+    flows.toReversed().map(({ layer, points, dashed, open }) => (
+      <>
+        <path class:list={["flow", `line-${layer}`, { dashed }]} d={track(points, open)} />
+        {!open && <path class={`fill-${layer}`} d={arrow(points)} />}
+      </>
+    ))
+  }
+  {checks.map(([x, y]) => <rect class="check" x={x - 16} y={y - 6} width="32" height="12" rx="6" />)}
+  {people.map(({ x, y, chosen }) => <circle class:list={["person", { chosen }]} cx={x} cy={y} r="10" />)}
+  {
+    texts.map(({ x, y, name, note, anchor }) => {
+      const names = lines(name);
+      const start = names.length ? y + (names.length - 1) * NAME * 1.15 + NOTE * 1.45 : y;
+      return (
+        <g text-anchor={anchor}>
+          {names.map((line, i) => (
+            <text class="name" font-size={NAME} x={x} y={y + i * NAME * 1.15}>
+              {line}
+            </text>
+          ))}
+          {lines(note).map((line, i) => (
+            <text class="note" font-size={NOTE} x={x} y={start + i * NOTE * 1.28}>
+              {line}
+            </text>
+          ))}
+        </g>
+      );
+    })
+  }
+</svg>

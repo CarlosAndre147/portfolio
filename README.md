@@ -9,63 +9,39 @@ This is the code behind [www.carlosandrealmeida.dev](https://www.carlosandrealme
 <a href="https://www.carlosandrealmeida.dev/en">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-en-dark.png">
-    <img src="docs/images/home-en-light.png" alt="Opening screen of the site, with the initials CA drawn by five colour stripes that run down the page">
+    <img src="docs/images/home-en-light.png" alt="Home page of the site, with five coloured stripes that draw the letters C and A and go down beside the list of projects">
   </picture>
 </a>
 
 ## The idea
 
-I look after systems from the interface to the cloud, and I wanted the site to show that without having to say it in every paragraph. Five stripes draw my initials, and each one stands for a layer. On scroll, the stripes come apart and each one ends at the skill it represents. The same colours return in the artwork of each project and in the table that shows what each system runs on.
+I work on a system from the screen to the server, so the site has a stripe for each of those parts. There is one for the interface, the API, the database, the integrations and the server. On the home page the five of them draw my initials and go down beside the text.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/systems-en-dark.png">
-  <img src="docs/images/systems-en-light.png" alt="Table of projects by layer, with the technology each one uses inside the stripe of that layer">
-</picture>
-
-## Results
-
-The site started in Next.js and moved to Astro in December 2026, with the same pages and the same look. These are the Lighthouse results for the home page before and after, simulating a phone, with both versions on the same machine.
-
-| | Next.js | Astro |
-|---|---|---|
-| Performance | 96 | 100 |
-| Largest Contentful Paint | 2.7 s | 1.65 s |
-| JavaScript | 162 KB | 17 KB |
-| Whole page | 258 KB | 97 KB |
-
-On the live site, performance came out at 97 and 99 in two runs, with 100 for accessibility, best practices and SEO in both.
+The page of a project only has the stripes of the parts I worked on. Merging two databases has a single yellow one, and the sales platform has all five. The same colours make the picture of each project, the drawing that shows how it works and the list of technologies.
 
 ## Decisions
 
-### Static pages, without a framework in the browser
+### Finished pages, without a framework in the browser
 
-The content only changes when I publish, so Astro generates all twelve pages ahead of time and the browser receives finished HTML. React did little here besides switching themes, copying an email and starting animations, and it cost most of the 162 KB of JavaScript. Small TypeScript scripts and the browser's own animation APIs do the same work.
+The content only changes when I publish, so Astro writes every page ahead of time and the browser receives finished HTML. The scripts that are left switch the theme, copy my email, send the form and keep the reading position. Handling the DOM by hand is fine at this size and would not be in an application with a lot of state.
 
-The price is handling the DOM by hand, which is fine at this size and would not be in an application with a lot of state.
+### Drawings written as data
 
-### Real page loads that look continuous
+The stripes come from a list of points in [`ribbon.ts`](src/lib/ribbon.ts), which works out the five parallel lines and their corners. The picture of each project is made with them in [`art.ts`](src/lib/art.ts). The drawings that show how the systems work are lists of steps and paths in [`drawings.ts`](src/lib/drawings.ts). Astro turns all of it into SVG during the build. The only script left makes the eyes of the skull follow the mouse.
 
-Every address is an ordinary page, with no client-side router, so history, links and the Back button work the way the browser intends. The stripes cover the screen, the next page loads underneath and opens them again. A note in `sessionStorage`, read before the first paint, tells it to start out covered.
+The words inside the drawings are real text, so they change with the language and can be selected. The cost is that I place every step of a new drawing by hand.
 
-If the next page does not arrive or its script does not run, the stripes still open by themselves.
+### One Markdown file per project and language
 
-### Stripes that are calculated
+Each project is a file in [`src/content/cases`](src/content/cases). The two languages are written separately, and neither is a translation of the other. The build stops if a project is missing in one language, or if the two versions do not have the same sections, technologies and links.
 
-The drawing has to fit any screen and end at pieces of text whose position depends on the language and the font. An image could not do that. [`ribbon.ts`](src/lib/ribbon.ts) takes a line with square corners and returns the path of each stripe. Every corner uses arcs with the same centre and a different radius, which is what keeps five stripes touching through a curve with no gaps or overlaps.
-
-[`HeroRibbon.astro`](src/components/HeroRibbon.astro) measures the title and the list of skills before drawing. As the stripes come down they also get thinner, and an SVG stroke only has one width. That stretch is therefore drawn as a filled outline, calculated from points along the path.
-
-### One typed file of copy per language
-
-All the text lives in [`pt.ts`](src/lib/dictionaries/pt.ts) and [`en.ts`](src/lib/dictionaries/en.ts), and both follow the same TypeScript type. If I add a sentence in one language and forget the other, the type check on the pull request fails.
-
-The pages, the structured data, the sitemap and a Markdown version of each page for AI assistants are generated from those files, so all of them say the same thing. The cost is that fixing a typo takes a commit.
+The pages, the structured data, the sitemap and the sharing images all come from those files, so they say the same thing.
 
 ### Switching language without losing your place
 
-Changing language halfway down a page usually sends people back to the top. Here the other version opens at the passage they were reading.
+Changing language halfway down a page usually sends people back to the top. Here the other version opens at the section they were reading.
 
-Saving the scroll position in pixels does not work, because the same paragraph has a different height in each language. [`place.ts`](src/lib/place.ts) saves which block is under the reader's eyes and how much of it has gone by. It relies on both versions having the same blocks in the same order, which holds because they share the same templates.
+Saving the scroll position in pixels does not work, because the texts have different lengths. [`place.ts`](src/lib/place.ts) saves which section is under the reader's eyes and how much of it has gone by.
 
 ### A server that fetches its own updates
 
@@ -73,7 +49,7 @@ GitHub Actions builds the image and only stores it if the pages respond. The ser
 
 ```mermaid
 flowchart LR
-  A[Pull request] -->|lint, types, build| B[main]
+  A[Pull request] -->|lint, types, build, addresses| B[main]
   B --> C[Build the image]
   C -->|pages respond| D[GitHub registry]
   D -->|every 2 minutes| E[Server]

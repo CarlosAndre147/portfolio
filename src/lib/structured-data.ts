@@ -1,65 +1,61 @@
-import { technologies } from "./content";
-import type { Dictionary, Project } from "./dictionaries/types";
+import { casesIn, technologies, type Case } from "./cases";
+import { dictionaries, person } from "./dictionaries";
 import { lastModified } from "./modified";
 import { absoluteUrl, pagePath, shareImage } from "./seo";
+import type { Lang } from "./systems";
 
 const PERSON = absoluteUrl("/#person");
 const WEBSITE = absoluteUrl("/#website");
 
-const pageId = (dict: Dictionary, project?: Project) =>
-  `${absoluteUrl(pagePath(dict.lang, project))}#page`;
-
-function person({ person, projects, lang }: Dictionary) {
+function author(lang: Lang) {
+  const { jobTitle, intro, city } = dictionaries[lang];
   return {
     "@type": "Person",
     "@id": PERSON,
     name: person.name,
-    alternateName: person.nameLines[0],
-    jobTitle: person.jobTitle,
-    description: person.sentence,
+    alternateName: person.shortName,
+    jobTitle,
+    description: intro,
     url: absoluteUrl(pagePath(lang)),
-    image: { "@type": "ImageObject", url: absoluteUrl(person.avatar), width: 512, height: 512 },
-    email: person.email,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: person.place.split(",")[0],
-      addressCountry: person.country,
-    },
-    knowsAbout: technologies(projects),
+    image: { "@type": "ImageObject", url: absoluteUrl(person.avatar), width: 400, height: 400 },
+    worksFor: { "@type": "Organization", name: "DataClix" },
+    address: { "@type": "PostalAddress", addressLocality: city, addressCountry: person.country },
+    knowsAbout: technologies(lang),
     sameAs: [person.github, person.linkedin],
   };
 }
 
-const website = ({ person }: Dictionary) => ({
+const website = {
   "@type": "WebSite",
   "@id": WEBSITE,
   url: absoluteUrl("/"),
   name: person.name,
-  alternateName: person.nameLines[0],
+  alternateName: person.shortName,
   inLanguage: ["pt-BR", "en"],
   publisher: { "@id": PERSON },
-});
+};
 
 /** Structured data of a page, in a single graph with everything linked by @id. */
-export function structuredData(dict: Dictionary, project?: Project) {
-  const { meta, htmlLang, projects } = dict;
-  const url = absoluteUrl(pagePath(dict.lang, project));
+export function structuredData(lang: Lang, item?: Case) {
+  const { title, description, htmlLang } = dictionaries[lang];
+  const path = pagePath(lang, item);
+  const url = absoluteUrl(path);
   const common = {
-    "@id": pageId(dict, project),
+    "@id": `${url}#page`,
     url,
     inLanguage: htmlLang,
     isPartOf: { "@id": WEBSITE },
-    dateModified: lastModified(dict, project),
+    dateModified: lastModified(path),
   };
 
-  const page = project
+  const page = item
     ? [
         {
           "@type": "WebPage",
           ...common,
-          name: project.title,
-          description: project.summary,
-          primaryImageOfPage: { "@type": "ImageObject", url: shareImage(dict.lang, project) },
+          name: item.data.title,
+          description: item.data.summary,
+          primaryImageOfPage: { "@type": "ImageObject", url: shareImage(lang, item) },
           breadcrumb: { "@id": `${url}#breadcrumb` },
           mainEntity: { "@id": `${url}#article` },
         },
@@ -67,32 +63,27 @@ export function structuredData(dict: Dictionary, project?: Project) {
           "@type": "BreadcrumbList",
           "@id": `${url}#breadcrumb`,
           itemListElement: [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: dict.person.name,
-              item: absoluteUrl(pagePath(dict.lang)),
-            },
-            { "@type": "ListItem", position: 2, name: project.title, item: url },
+            { "@type": "ListItem", position: 1, name: person.name, item: absoluteUrl(`/${lang}`) },
+            { "@type": "ListItem", position: 2, name: item.data.title, item: url },
           ],
         },
         {
           "@type": "Article",
           "@id": `${url}#article`,
-          headline: project.title,
-          description: project.summary,
-          image: shareImage(dict.lang, project),
+          headline: item.data.title,
+          description: item.data.summary,
+          image: shareImage(lang, item),
           inLanguage: htmlLang,
-          dateModified: lastModified(dict, project),
+          dateModified: lastModified(path),
           author: { "@id": PERSON },
-          mainEntityOfPage: { "@id": pageId(dict, project) },
-          mentions: technologies([project]).map((name) => ({ "@type": "Thing", name })),
-          ...(project.liveUrl && {
+          mainEntityOfPage: { "@id": `${url}#page` },
+          mentions: item.data.stack.map((name) => ({ "@type": "Thing", name })),
+          ...(item.system === "skulled" && {
             about: {
               "@type": "VideoGame",
-              name: project.title,
-              description: project.summary,
-              url: project.liveUrl,
+              name: item.data.title,
+              description: item.data.summary,
+              url: item.data.links[0].url,
               author: { "@id": PERSON },
             },
           }),
@@ -102,17 +93,17 @@ export function structuredData(dict: Dictionary, project?: Project) {
         {
           "@type": "ProfilePage",
           ...common,
-          name: meta.title,
-          description: meta.description,
+          name: title,
+          description,
           mainEntity: { "@id": PERSON },
-          hasPart: projects.map((item) => ({
+          hasPart: casesIn(lang).map(({ path, data }) => ({
             "@type": "WebPage",
-            "@id": pageId(dict, item),
-            url: absoluteUrl(pagePath(dict.lang, item)),
-            name: item.title,
+            "@id": `${absoluteUrl(path)}#page`,
+            url: absoluteUrl(path),
+            name: data.title,
           })),
         },
       ];
 
-  return { "@context": "https://schema.org", "@graph": [website(dict), ...page, person(dict)] };
+  return { "@context": "https://schema.org", "@graph": [website, ...page, author(lang)] };
 }

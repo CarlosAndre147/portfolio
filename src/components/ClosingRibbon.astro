@@ -1,57 +1,35 @@
 ---
-/** The five stripes together again, from one side of the footer to the other. */
+import { layers, type Layer } from "@/lib/layers";
+import { bundle, LANE } from "@/lib/ribbon";
+
+interface Props {
+  stripes?: readonly Layer[];
+}
+
+/** The end of the ribbon, which turns the corner and leaves through the left side of the window. */
+const { stripes = layers } = Astro.props;
+
+/* One drawing for each width of the stripes, in whole pixels and measured from the right side. */
+const sizes = [
+  { name: "phone", lane: 6, radius: 6, room: 9 },
+  { name: "tablet", lane: 12, radius: 12, room: 18 },
+  { name: "wide", lane: LANE, radius: 30, room: 41 },
+].map(({ name, lane, radius, room }) => {
+  const half = (stripes.length * lane) / 2;
+  const height = 2 * half + room;
+  const y = height - half - 1;
+  return { name, height, paths: bundle([[-half, -1], [-half, y], [-10000, y]], half + radius, stripes, lane) };
+});
 ---
 
-<div class="closing" aria-hidden="true">
-  <svg class="art" data-seen="false">
-    {
-      [0, 1, 2, 3, 4].map((i) => (
-        <path data-draw pathLength="1" stroke={`var(--c${i})`} style={`transition-delay:${i * 55}ms`} />
-      ))
-    }
-  </svg>
-</div>
-
-<script>
-  import { laneOffset, ribbonPath } from "@/lib/ribbon";
-
-  const box = document.querySelector<HTMLElement>(".closing")!;
-  const svg = box.querySelector("svg")!;
-
-  const layout = () => {
-    const width = box.clientWidth;
-    const small = width < 700;
-    const band = small ? 11 : 30;
-    const height = small ? 190 : 430;
-    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
-    svg.querySelectorAll("path").forEach((path, i) => {
-      path.setAttribute(
-        "d",
-        ribbonPath(
-          [
-            [-20, band * 3],
-            [width * 0.62, band * 3],
-            [width * 0.62, height - band * 3],
-            [width + 20, height - band * 3],
-          ],
-          band * 3.4,
-          laneOffset(i, 5, band),
-        ),
-      );
-      path.setAttribute("stroke-width", String(band + 0.5));
-    });
-  };
-
-  // Drawn at the right height from the start, because switching language in the footer returns here.
-  layout();
-  new ResizeObserver(layout).observe(box);
-  const view = new IntersectionObserver(
-    ([entry]) => {
-      if (!entry.isIntersecting) return;
-      svg.dataset.seen = "true";
-      view.disconnect();
-    },
-    { threshold: 0.3 },
-  );
-  view.observe(box);
-</script>
+{
+  sizes.map(({ name, height, paths }) => (
+    <svg class={`closing ${name}`} style={`height:${height}px`} aria-hidden="true">
+      <svg x="100%" overflow="visible">
+        {paths.map(({ layer, ...line }) => (
+          <path class={`line-${layer}`} {...line} />
+        ))}
+      </svg>
+    </svg>
+  ))
+}
