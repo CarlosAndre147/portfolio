@@ -1,24 +1,26 @@
 ---
 system: sales
 title: CRM and sales platform
-summary: The back end more than 200 people use to sell new apartments, from the first contact to the signed contract.
-role: I started this back end in April 2024 and wrote most of it.
-stack: [TypeScript, NestJS, Prisma, MySQL, Next.js, React, React Native, AWS, Linux, GitHub Actions]
+summary: The system property developers and real estate agencies use to sell apartments, from the first contact to the signed contract.
+role: I started the back end in April 2024 and wrote most of it. I am also the top contributor to the front ends. More than 200 people use the platform at work.
+stack: [TypeScript, NestJS, Prisma, MySQL, Next.js, React, React Native, WhatsApp, AWS, Linux, GitHub Actions]
 drawing: A lead comes in from an ad form or from the website and enters the CRM. The queue picks the next agent, who accepts it or lets it go to the next one. After that come the reservation of the unit, the proposal and the contract with electronic signature, which goes on to finance.
 ---
 
-When a property developer launches a building, many agencies sell the apartments at the same time. The platform shows every agent which units are free and what they cost, and it takes the sale to the contract.
+When a property developer launches a building, many agencies sell the apartments at the same time. The platform brings all of them together, and every agent can see which units are free, what they cost and where each client is in the process.
 
-I designed this data model, and I write more of the back end than anyone else. I am also the top contributor to its three front ends in Next.js, and one of the two developers of the buyers' app in React Native.
+## Looking after clients
 
-## Who gets the lead
+People who fill in an ad or the form on the website go straight into the system. It picks an agent who is on duty and tells them on WhatsApp. The agent accepts with a button in the message and follows the client on a board with stages, tasks and a calendar.
 
-The queue picks the next agent on duty and waits for an answer, which can come from a button on WhatsApp. If the agent does not accept in time, the lead goes to the next one.
+## From the reservation to the contract
 
-## Two approvals at the same time
+The agent reserves the unit on the map of the building and prepares the proposal. The system creates the contract as a PDF and sends it for electronic signature. If something changes later, it makes the amendment and calculates the installments again.
 
-When two people approved the same proposal together, the commissions were saved twice. Now the transaction locks the row of the proposal and replaces the commissions instead of adding to them.
+## Integrations
 
-## MySQL is also the queue
+The platform works with Meta ads, WhatsApp, electronic signature, credit checks and Google Calendar. WhatsApp notifications go through a queue, which keeps the message and tries again when the provider is down.
 
-I did not add Redis or a queue service. The queues are tables with locks, so there is one thing less to run on each server. The cost is that one process cannot see the cache of another.
+## Screens
+
+The three front ends are in Next.js. I rebuilt the proposal screen for phones, tablets and desktops, and the sales screen, with filters and a kanban board. I also work on the React Native app where buyers follow their installments.

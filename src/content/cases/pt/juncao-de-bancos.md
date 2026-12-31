@@ -1,22 +1,22 @@
 ---
 system: merge
 title: Junção de dois bancos de dados
-summary: Script que levou os dados de um cliente para a instalação de outro e reaproveitou o que já existia.
-role: Escrevi o script e juntei as instalações em fevereiro de 2026. A mudança no login e nas senhas foi de um colega.
+summary: Script que juntou os sistemas de dois clientes num só, com os dados de um passando para o banco do outro.
+role: Escrevi o script e fiz a junção em fevereiro de 2026. A mudança no login e nas senhas foi de um colega.
 stack: [TypeScript, Prisma, MySQL]
 drawing: À esquerda, o banco de origem. À direita, o de destino. Cada registro passa por duas perguntas no caminho. A primeira é se ele já existe do outro lado, e nesse caso o registro do destino é reaproveitado. A segunda é se o id é numérico, e nesse caso ele recebe um id novo e o par vai para um mapa, que traduz as chaves estrangeiras.
 ---
 
-Dois clientes usavam o mesmo código, cada um com o seu MySQL. O script lê de um banco e grava no outro, e copiou 155 dos 161 modelos de dados. Ficou de fora o que é controle de cada instalação, como permissões e auditoria.
+Dois clientes da plataforma de vendas passaram a usar a mesma instalação. Cada um tinha o seu banco MySQL, com empresas, usuários, leads, propostas e contratos. O script, em TypeScript, copiou 155 dos 161 modelos de dados. Os outros são controles internos de cada instalação.
 
-## Os números que se repetiam
+## Cadastros que existiam nos dois lados
 
-Em parte das tabelas, os dois bancos contavam os registros a partir de 1. Esses registros ganham um id novo no destino, e um mapa com o par antigo e novo traduz cada chave estrangeira antes de gravar.
+O script reconhece quem já estava no destino e reaproveita o cadastro. Usuários são comparados pelo e-mail, e empresas, pelo nome. Dois leads só são juntados quando nome, telefones e e-mails são iguais, para nunca misturar duas pessoas.
 
-## Quando dois cadastros são o mesmo
+## Ligações entre os dados
 
-Usuário é o mesmo quando o e-mail é igual. Empresa é a mesma quando o nome bate ou está numa lista que montei à mão. Com lead fui conservador e só juntei cadastros idênticos, porque preferi a mesma pessoa em dois cadastros a duas pessoas num só.
+Uma proposta pertence a uma unidade, que pertence a uma torre. O script copia as tabelas nessa ordem, dá números novos aos registros quando precisa e refaz as ligações entre eles no banco de destino.
 
-## Ensaiar antes de gravar
+## Ensaio antes da troca
 
-Um modo de ensaio percorre tudo sem gravar nada. No fim sai um relatório por tabela, com o que foi criado, o que foi reaproveitado e o que deu erro.
+Um modo de ensaio percorre os dois bancos sem gravar nada. No fim sai um relatório de cada tabela, com o que foi criado e o que foi reaproveitado.

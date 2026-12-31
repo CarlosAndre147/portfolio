@@ -1,20 +1,18 @@
 ---
 system: assistant
 title: Assistente de WhatsApp para corretores
-summary: Assistente em piloto que registra no CRM o atendimento que o corretor conta num áudio.
+summary: Assistente que ouve o áudio do corretor no WhatsApp e registra o atendimento no CRM. Está em piloto.
 role: Fiz em outubro de 2026, com modelos do Amazon Bedrock. Uma lista fechada de usuários participa do piloto.
-stack: [TypeScript, NestJS, Amazon Bedrock, WhatsApp, MySQL, AWS]
-drawing: O áudio do corretor é transcrito. Uma primeira chamada ao modelo extrai o que ele contou. Uma segunda escolhe as tags só entre as candidatas. O resultado vira uma ficha, que volta para o corretor. Ele corrige por mensagem ou confirma num botão, e só então o atendimento entra no CRM.
+stack: [TypeScript, NestJS, Amazon Bedrock, WhatsApp, MySQL]
+drawing: O áudio do corretor é transcrito. Um modelo extrai o que ele contou. Depois as tags do CRM são escolhidas, cada uma com o trecho que a justifica. O resultado vira uma ficha, que volta para o corretor. Ele corrige por mensagem ou confirma num botão, e só então o atendimento entra no CRM.
 ---
 
-Corretor passa o dia na rua e deixa o CRM para depois. Com o assistente, ele sai da visita, grava um áudio no WhatsApp e recebe uma ficha com o que foi entendido. Nada é gravado antes de ele confirmar.
+Corretor passa o dia na rua e já usa o WhatsApp o tempo todo. Depois de uma visita, ele grava um áudio contando como foi, e o assistente devolve uma ficha com o cliente, o resumo do atendimento e o que ficou agendado.
 
-## Sete de vinte
+## O corretor sempre confirma
 
-Na primeira conferência, com 20 mensagens reais, o modelo acertou 7. Os erros estavam nas tags, porque eu pedia que ele entendesse o atendimento e escolhesse entre centenas delas no mesmo prompt.
+Ele confere a ficha, corrige por mensagem se quiser e confirma num botão. Só então o atendimento entra no histórico do cliente.
 
-Dividi em duas chamadas. A primeira só extrai o que o corretor contou. A segunda escolhe entre as tags candidatas e precisa mostrar o trecho que justifica cada uma.
+## Como o áudio vira registro
 
-## O que ficou desligado
-
-O código também sabe mudar o cadastro do lead a partir da conversa. Deixei isso desligado, e no piloto o assistente só registra atendimento e agendamento.
+O Amazon Bedrock transcreve o áudio. Um modelo de linguagem extrai o que o corretor contou, e uma segunda etapa escolhe as tags do CRM e mostra o trecho que justifica cada uma. Com o trabalho dividido assim, uso um modelo de baixo custo.
