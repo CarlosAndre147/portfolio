@@ -37,11 +37,11 @@ export const pt: Dictionary = {
     },
     {
       title: "Integrações e IA",
-      text: "WhatsApp, assinatura eletrônica, boletos e assistentes no AWS Bedrock.",
+      text: "WhatsApp, assinatura eletrônica, boletos, servidor MCP e assistente no Amazon Bedrock.",
     },
     {
       title: "Banco de dados",
-      text: "Modelagem, consultas e migrações em MySQL, PostgreSQL e MongoDB.",
+      text: "Modelagem, consultas e migrações em MySQL e PostgreSQL, incluindo a junção das bases de dois clientes.",
     },
     {
       title: "Nuvem",
@@ -64,37 +64,37 @@ export const pt: Dictionary = {
         {
           index: 0,
           tech: "Next.js",
-          text: "Incorporadora, imobiliárias e corretores trabalham no mesmo painel. O comprador acompanha tudo num aplicativo que também fiz.",
+          text: "Incorporadora, imobiliárias e corretores trabalham no mesmo painel. O comprador acompanha tudo num aplicativo em que também trabalho.",
         },
         {
           index: 1,
           tech: "NestJS",
-          text: "Uma única API atende todas as incorporadoras, com os dados de cada uma isolados.",
+          text: "A API de CRM e vendas roda em instalações separadas do mesmo código. A do financeiro é uma só e abre o banco de cada incorporadora.",
         },
         {
           index: 2,
           tech: "WhatsApp, assinatura, boletos",
-          text: "A API conversa com a assinatura eletrônica e com a emissão de boletos.",
+          text: "As APIs conversam com a assinatura eletrônica e emitem boletos por cinco bancos, com chave de idempotência para não cobrar duas vezes.",
         },
         {
           index: 3,
-          tech: "MySQL no RDS",
-          text: "Separei os dados de cada empresa no banco desde a primeira versão.",
+          tech: "MySQL",
+          text: "Em 2026 juntei as instalações de dois clientes numa só, com um script que copiou 155 dos 161 modelos de dados de um banco para o outro.",
         },
         {
           index: 4,
-          tech: "EC2, S3 e Docker",
-          text: "Os serviços sobem em containers, com deploy pelo GitHub Actions. Essa parte também fica comigo.",
+          tech: "Lightsail e S3",
+          text: "Os serviços rodam com pm2 em servidores Linux, com deploy pelo GitHub Actions. No financeiro, o deploy volta sozinho se a versão nova não responder.",
         },
       ],
       decisions: [
         {
-          title: "Isolar os dados desde o começo",
-          text: "Várias empresas usam a mesma base. Fiz a separação no banco e na API já na primeira versão, em vez de deixar isso para a interface.",
+          title: "Um banco por incorporadora no financeiro",
+          text: "A API do financeiro é uma só. Um middleware lê de qual incorporadora é a requisição e abre a conexão com o banco dela, que fica em cache.",
         },
         {
-          title: "Revisar a segurança da API",
-          text: "Passei por autenticação, isolamento entre clientes, segredos e CORS, e corrigi o que encontrei.",
+          title: "Revisar o controle de acesso",
+          text: "Em 2026 revisei a API por conta própria. Fechei o acesso a proposta de outra empresa pela URL, um escalonamento de privilégio e rotas sem autenticação.",
         },
         {
           title: "Uma infraestrutura que eu consigo manter",
@@ -102,7 +102,7 @@ export const pt: Dictionary = {
         },
       ],
       today:
-        "Está em produção desde a primeira versão. Continuo responsável pela manutenção e pelas funcionalidades novas.",
+        "Está em produção desde a primeira versão, com mais de 200 usuários. Continuo responsável pela manutenção e pelas funcionalidades novas.",
     },
     {
       id: "whats",
@@ -110,38 +110,42 @@ export const pt: Dictionary = {
       title: "WhatsApp com IA",
       titleLines: ["WhatsApp", "com IA"],
       summary:
-        "O corretor manda um áudio ou uma foto e o assistente atualiza o cadastro do cliente no CRM.",
-      stack: "WhatsApp Business API, AWS Bedrock, NestJS",
+        "O corretor manda um áudio ou um texto contando o atendimento e o assistente registra no CRM depois que ele confirma.",
+      stack: "WhatsApp, Amazon Bedrock, NestJS",
       context:
         "Corretores passam o dia na rua e deixam para depois a atualização do cadastro. A ideia foi deixar que fizessem isso pelo WhatsApp, que já usam o dia inteiro.",
       layers: [
         {
           index: 0,
           tech: "Next.js",
-          text: "As conversas aparecem no CRM ao lado do cadastro do cliente.",
+          text: "O que o corretor confirma aparece como atividade no histórico do lead.",
         },
         {
           index: 1,
           tech: "NestJS",
-          text: "Recebe os eventos do WhatsApp, aplica a alteração e registra no histórico.",
+          text: "Identifica o corretor pelo telefone, monta uma ficha com o que entendeu e só grava depois da confirmação.",
         },
         {
           index: 2,
-          tech: "API da Meta e AWS Bedrock",
-          text: "O modelo transcreve o áudio, lê a imagem e transforma o pedido numa alteração no cadastro.",
+          tech: "Amazon Bedrock",
+          text: "O Bedrock transcreve o áudio e um modelo extrai o atendimento a registrar no lead.",
         },
       ],
       decisions: [
         {
-          title: "Usar a API oficial",
-          text: "Dá mais trabalho no começo do que automatizar o aplicativo, mas é o caminho que a Meta permite e não quebra quando o aplicativo muda.",
+          title: "Nada é gravado sem confirmação",
+          text: "O corretor vê a ficha que o assistente montou, corrige por mensagem se precisar e confirma num botão. O modelo erra às vezes e o cadastro não pode mudar por engano.",
         },
         {
-          title: "Aceitar áudio e foto",
+          title: "Aceitar áudio",
           text: "Na rua é mais rápido gravar um áudio do que digitar. Se só aceitasse texto, o corretor continuaria deixando para depois.",
         },
+        {
+          title: "Medir antes de trocar de modelo",
+          text: "Na primeira conferência o modelo acertou 7 de 20 frases reais, porque escolhia entre centenas de tags num prompt só. Dividi a interpretação em duas chamadas e mantive o modelo mais barato.",
+        },
       ],
-      today: "Está em uso, e o corretor atualiza o cadastro mandando uma mensagem.",
+      today: "Está em piloto, com uma lista fechada de usuários.",
     },
     {
       id: "legado",
@@ -149,20 +153,30 @@ export const pt: Dictionary = {
       title: "Migração de legado",
       titleLines: ["Migração", "de legado"],
       summary:
-        "Reescrevi em NestJS e Next.js um sistema imobiliário antigo em PHP e liguei um site público à mesma API.",
-      stack: "PHP, NestJS, Next.js",
+        "Reescrevi em NestJS o back-end de um sistema imobiliário antigo em PHP e fiz a API que os sites públicos das imobiliárias usam.",
+      stack: "PHP, NestJS, PostgreSQL",
       context:
         "O sistema era em PHP, sem padrão de código, e qualquer alteração demorava e podia quebrar outra parte. A imobiliária também queria um site em que os clientes vissem os imóveis.",
       layers: [
         {
           index: 0,
           tech: "Next.js",
-          text: "Reescrevi o painel interno e criei o site público de busca de imóveis.",
+          text: "No painel fiz telas de recibos, contratos e aluguéis. O site público de cada imobiliária lê a mesma API.",
         },
         {
           index: 1,
           tech: "NestJS",
-          text: "As regras saíram do PHP para uma API separada em módulos e com testes.",
+          text: "As regras saíram do PHP para uma API separada em módulos. Em 2026 fiz dela uma API única para todas as imobiliárias.",
+        },
+        {
+          index: 3,
+          tech: "MySQL e PostgreSQL",
+          text: "Cada imobiliária tinha o seu banco. Escrevi as cargas que levaram todos para um PostgreSQL só, com modo de simulação antes de gravar.",
+        },
+        {
+          index: 4,
+          tech: "Docker, EC2 e S3",
+          text: "Montei o deploy em Docker Compose numa EC2, com as imagens geradas pelo GitHub Actions.",
         },
       ],
       decisions: [
@@ -175,7 +189,7 @@ export const pt: Dictionary = {
           text: "O que é cadastrado no painel aparece no site sem sincronização nenhuma.",
         },
       ],
-      today: "O sistema antigo foi desligado e a imobiliária trabalha no novo.",
+      today: "Dezenas de imobiliárias já usam a versão nova, e as que faltam estão sendo migradas.",
     },
     {
       id: "psico",
@@ -183,16 +197,16 @@ export const pt: Dictionary = {
       title: "Psicologia online",
       titleLines: ["Psicologia", "online"],
       summary:
-        "Peguei o projeto pela metade, refatorei o que existia e entreguei agenda, sessões e pagamentos.",
+        "Assumi uma plataforma começada por outra equipe, refiz o pagamento e entreguei pacotes de sessões, reembolso e repasse.",
       stack: "Java, Vue.js, PostgreSQL",
       context:
-        "O cliente chegou com um projeto começado por outra equipe. Faltavam partes centrais, como a agenda e os pagamentos, e o que existia precisava ser reorganizado antes de ir para produção.",
+        "O cliente chegou com um projeto começado por outra equipe. O pagamento por PIX deixava sessões pagas sem confirmação, e faltavam regras do negócio, como reembolso e pacotes de sessões.",
       layers: [
         { index: 0, tech: "Vue.js", text: "As telas de agenda, sessão e pagamento." },
         {
           index: 1,
-          tech: "Java",
-          text: "Refatorei a API e implementei agendamento, pagamentos e relatórios.",
+          tech: "Java e Spring Boot",
+          text: "Refiz o pagamento, criei a conciliação do PIX e escrevi os testes que a base não tinha.",
         },
         { index: 3, tech: "PostgreSQL", text: "Pacientes, sessões e pagamentos." },
       ],
@@ -206,7 +220,7 @@ export const pt: Dictionary = {
           text: "Aprendi o código e entreguei nele, porque uma reescrita atrasaria o lançamento.",
         },
       ],
-      today: "A plataforma entrou em produção e segue estável.",
+      today: "Rodou em produção até o cliente encerrar o contrato com a empresa.",
     },
     {
       id: "skulled",
@@ -215,7 +229,7 @@ export const pt: Dictionary = {
       titleLines: ["Skulled"],
       summary:
         "Um jogo de adivinhar o animal pelo crânio, que criei, publiquei e mantenho sozinho.",
-      stack: "Next.js, TypeScript, Supabase",
+      stack: "Next.js, TypeScript, PostgreSQL",
       context:
         "Queria um projeto em que eu decidisse tudo, do que construir até quando publicar. Escolhi um jogo curto sobre identificar crânios de animais.",
       layers: [
@@ -231,10 +245,14 @@ export const pt: Dictionary = {
         },
         {
           index: 3,
-          tech: "PostgreSQL no Supabase",
+          tech: "PostgreSQL",
           text: "Espécies, partidas e jogadores.",
         },
-        { index: 4, tech: "skulled.fun", text: "Publico e mantenho sozinho." },
+        {
+          index: 4,
+          tech: "skulled.fun",
+          text: "Roda numa VPS que eu administro, com Docker Compose, backup contínuo e uma restauração testada toda semana.",
+        },
       ],
       decisions: [
         {
@@ -246,13 +264,13 @@ export const pt: Dictionary = {
           text: "Todos leem a mesma base de espécies, então testar uma mecânica nova não exige dados novos.",
         },
       ],
-      today: "Está no ar e tem uma comunidade no Discord.",
+      today: "Está no ar, com mais de 300 jogadores por mês e uma comunidade no Discord.",
       liveUrl: "https://www.skulled.fun",
     },
   ],
   about: {
     title: "De 2022 até aqui",
-    text: "Aprendi a maior parte do que sei mantendo sistemas que já estavam em uso e voltando ao código quando alguma coisa dava errado. Gosto de deixar o código fácil de entender para quem vier depois de mim.",
+    text: "Aprendi a maior parte do que sei mantendo sistemas que já estavam em uso e voltando ao código quando alguma coisa dava errado. Gosto de deixar o código fácil de entender para quem vier depois de mim. Desde meados de 2026 trabalho todos os dias com agentes de código, hoje a partir de especificação e plano escritos, com testes junto do código.",
     years: [
       {
         year: "2022",
@@ -283,7 +301,7 @@ export const pt: Dictionary = {
     openCase: "Ver como foi feito",
     play: "Jogar",
     systemsTitle: "O que cada sistema usa",
-    systemsAlso: "Também trabalho com React, Node.js, Prisma, MongoDB e Linux.",
+    systemsAlso: "Também trabalho com React, Node.js, Prisma, Go e Linux.",
     today: "Hoje",
     nextProject: "Próximo projeto",
     resume: "Currículo",
