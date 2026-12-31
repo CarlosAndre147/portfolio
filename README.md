@@ -35,7 +35,7 @@ A phone gets a second arrangement of the same rooms and doors, because shrinking
 
 Each project is a file in [`src/content/cases`](src/content/cases). The two languages are written separately, and neither is a translation of the other. The build stops if a project is missing in one language, or if the two versions do not have the same sections, technologies and links.
 
-The pages, the structured data, the sitemap, the sharing images and the Markdown version for AI assistants all come from those files, so they say the same thing.
+The pages, the structured data, the sitemap and the sharing images all come from those files, so they say the same thing.
 
 ### Switching language without losing your place
 

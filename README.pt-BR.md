@@ -35,7 +35,7 @@ No celular aparece uma segunda arrumação dos mesmos cômodos e portas, porque 
 
 Cada projeto é um arquivo em [`src/content/cases`](src/content/cases). Os dois idiomas são escritos separados, e nenhum é tradução do outro. O build para se faltar um projeto num dos idiomas, ou se as duas versões não tiverem as mesmas seções, tecnologias e links.
 
-As páginas, os dados estruturados, o sitemap, as imagens de compartilhamento e a versão em Markdown para assistentes de IA saem desses arquivos, e todos dizem a mesma coisa.
+As páginas, os dados estruturados, o sitemap e as imagens de compartilhamento saem desses arquivos, e todos dizem a mesma coisa.
 
 ### Trocar de idioma sem perder o lugar
 

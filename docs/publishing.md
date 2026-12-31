@@ -9,7 +9,7 @@ Everything that lands on `main` goes live without a manual step.
 3. Every two minutes the server runs [`update.sh`](../infra/update.sh). If there is a new image, it replaces the container and waits for it to become healthy.
 4. If the new image does not come up within 90 seconds, the previous one returns. The rejected image is written down, and the server does not try it again until another one comes out.
 
-Changes that only touch `docs/`, `infra/` or Markdown files do not trigger publishing.
+Changes that only touch `docs/`, `infra/` or the Markdown files at the root do not trigger publishing. The projects are Markdown too, and a change to them publishes the site.
 
 ## Variables
 
