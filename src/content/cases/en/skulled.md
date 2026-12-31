@@ -11,16 +11,16 @@ links:
     url: https://www.skulled.fun
 ---
 
-The game has six modes, more than 600 species and an interface in 14 languages. You can play without an account, and if you create one later your progress comes with you.
+The game has six modes, more than 600 species and an interface in 14 languages. The data comes from public biology databases, and I do the final review. You can play without an account, and if you create one later your progress comes with you.
 
-## The server does the scoring
+## The server keeps the score
 
-The browser sends the answers, and the server calculates the score again. A game with a ranking cannot trust a score that comes from the browser.
+The browser only sends the answers, and the server calculates the points. This way the ranking does not depend on what comes from the player's computer.
 
-## Leaving Vercel and Supabase
+## My own server
 
-In December 2026 I moved the game to a VPS that I manage, with the same Supabase parts hosted by me. Now I control every setting of the server and the database, and I decide where the money goes. In return, the updates, the alerts and the server are my job.
+The game runs on a VPS that I manage, with Docker, Linux and PostgreSQL. I control every setting of the server and the database, and I decide where the money goes. The site has two instances, and one stays online while the other gets the new version.
 
-## Backups that get restored
+## Backups tested every week
 
-Every week a real restore runs into a separate database, because I do not want to find out on a bad day that a backup is broken.
+The database is copied all the time. Once a week that copy is restored into a separate database, to confirm that it works.

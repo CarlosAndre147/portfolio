@@ -11,16 +11,16 @@ links:
     url: https://www.skulled.fun
 ---
 
-São seis modos, mais de 600 espécies e interface em 14 idiomas. Dá para jogar sem conta, e quem cria uma depois leva o progresso junto.
+São seis modos de jogo, mais de 600 espécies e interface em 14 idiomas. Os dados vêm de bases públicas de biologia, e a revisão final é minha. Dá para jogar sem conta, e quem cria uma depois leva o progresso junto.
 
-## Os pontos são calculados no servidor
+## Pontuação no servidor
 
-O navegador manda o que a pessoa respondeu, e a pontuação é calculada de novo no servidor. Num jogo com ranking, o que vem do navegador não serve como prova.
+O navegador só manda as respostas, e quem calcula os pontos é o servidor. Assim o ranking não depende do que vem do computador de quem joga.
 
-## Sair da Vercel e do Supabase
+## Servidor próprio
 
-Em dezembro de 2026 mudei o jogo para uma VPS que eu administro, com as mesmas peças do Supabase hospedadas por mim. Assim controlo cada parâmetro do servidor e do banco e decido onde o dinheiro é gasto. Em troca, atualização, alerta e servidor viraram tarefa minha.
+O jogo roda numa VPS que eu administro, com Docker, Linux e PostgreSQL. Controlo cada parâmetro do servidor e do banco e decido onde o dinheiro é gasto. O site tem duas instâncias, e uma continua no ar enquanto a outra recebe a versão nova.
 
-## Backup que é restaurado
+## Backup testado toda semana
 
-Toda semana uma restauração é feita de verdade num banco separado, porque um backup que ninguém restaurou pode não funcionar no dia em que for preciso.
+O banco é copiado o tempo todo. Uma vez por semana essa cópia é restaurada num banco separado, para confirmar que ela funciona.

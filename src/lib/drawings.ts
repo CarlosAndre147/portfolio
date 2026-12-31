@@ -223,14 +223,14 @@ export const drawings: Record<SystemId, Drawing> = {
       {
         x: 68,
         y: 174,
-        name: { pt: "Primeira chamada", en: "First call" },
-        note: { pt: "extrai o que ele contou", en: "extracts what was said" },
+        name: { pt: "Extração", en: "Extraction" },
+        note: { pt: "o que o corretor contou", en: "what the agent said" },
       },
       {
         x: 68,
         y: 258,
-        name: { pt: "Segunda chamada", en: "Second call" },
-        note: { pt: "escolhe entre as tags|candidatas", en: "chooses from the|candidate tags" },
+        name: { pt: "Tags do CRM", en: "CRM tags" },
+        note: { pt: "com o trecho que|justifica cada uma", en: "with the words that|support each one" },
       },
       {
         x: 68,
@@ -363,7 +363,7 @@ export const drawings: Record<SystemId, Drawing> = {
         x: 60,
         y: 134,
         name: { pt: "Aviso", en: "Webhook" },
-        note: { pt: "às vezes|não chega", en: "sometimes|gets lost" },
+        note: { pt: "confirma|na hora", en: "confirms|right away" },
       },
       {
         x: 228,
@@ -375,8 +375,8 @@ export const drawings: Record<SystemId, Drawing> = {
       {
         x: 22,
         y: 462,
-        name: { pt: "Limpeza", en: "Cleanup" },
-        note: { pt: "pergunta antes de apagar", en: "asks before it deletes" },
+        name: { pt: "Sessão sem pagamento", en: "Unpaid session" },
+        note: { pt: "o sistema confere antes de apagar", en: "checked before it is deleted" },
       },
     ],
   },

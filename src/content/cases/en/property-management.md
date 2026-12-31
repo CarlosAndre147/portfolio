@@ -1,22 +1,22 @@
 ---
 system: estate
 title: Property management system
-summary: A back end for real estate agencies that went from PHP to NestJS in 2024 and became one API for all of them in 2026.
-role: I rewrote the back end in 2024 and was the only developer on it for the 2026 version, from March to June. Then a colleague took over. Dozens of agencies already run on the new version.
+summary: The system where real estate agencies manage properties, rentals, contracts and payments to owners. I moved its back end from PHP to NestJS.
+role: I rewrote the back end in 2024 and built the version that brings the agencies together in one API in 2026. Dozens of them already use it, and today a colleague looks after the project.
 stack: [TypeScript, NestJS, Prisma, PostgreSQL, MySQL, Redis, Next.js, Docker, AWS, GitHub Actions]
 drawing: Before, each agency had its own API and its own database. Now all of them use the same API. A middleware finds which agency the request belongs to, and the Prisma layer filters every query by it before it reaches PostgreSQL, which holds the data of all of them.
 ---
 
-The system takes care of properties, rentals, contracts, receipts and payments to the owners. Each agency also has a website with its listings, which reads the same data.
+Each agency has a panel for its daily work and a website with its listings. Both use the same API, so a property added in the panel is already on the website. The 2024 version also created the listings file that property portals read.
 
-## One API instead of many
+## One API for every agency
 
-Each agency had its own API and its own database, so every fix had to be deployed once per client. I put all of them in one PostgreSQL database. The Prisma layer filters every query by agency, so the person who writes a new route does not have to remember it. Almost all the tests I wrote for the project are about this layer.
+In 2026 I built a single API with PostgreSQL, and the agencies move to it one at a time. The system identifies the agency on each request and filters the data by itself, and tests cover this separation.
 
-## Bringing the old data
+## Moving the data
 
-Every new record keeps the id of the old one, so the loader can run again without creating duplicates. It looks for an existing client by tax ID, then by email, and only then by name.
+I wrote the loaders that take the data and the images of each agency from the old system to the new one. They recognize people who are already registered and can run again without creating duplicates.
 
-## A server that can be rebuilt from zero
+## A server on AWS
 
-Everything runs in Docker Compose on one EC2 machine, and GitHub Actions replaces the container with each version. I also wrote a guide to build that machine from zero, because someone else was going to look after it.
+The API, PostgreSQL and Redis run in Docker on an AWS machine. With each version, GitHub Actions builds the image and updates the server. I also wrote a guide to build that machine from zero.

@@ -1,22 +1,22 @@
 ---
 system: finance
 title: Finance and boletos
-summary: The back end that charges the installments after a sale and issues boletos, Brazilian payment slips, through the APIs of five banks.
+summary: The system that charges the installments of an apartment after the sale. It issues boletos, Brazilian payment slips, through the APIs of five banks.
 role: I started it in February 2025, wrote almost all of the back end and still take care of it. Clients already use all five banks.
 stack: [TypeScript, NestJS, Prisma, MySQL, Next.js, React, AWS, GitHub Actions]
 drawing: A request for a boleto arrives with an idempotency key. The system checks if the key was used before. If it was, the existing boleto is returned. If not, the system asks the bank to issue one and saves the result. Payments come in by another path, which locks the charge before it records anything.
 ---
 
-In Brazil, people pay for a new apartment over several years, and the installments follow price indexes such as INCC and IPCA. The system receives the signed contract, creates the installments and charges each one.
+In Brazil, people pay for a new apartment over several years. The system receives the signed contract, takes it through three approval steps, creates the installments and updates the amounts with price indexes such as INCC and IPCA.
 
-## Never charge twice
+## Payment slips from five banks
 
-When a bank takes too long to answer, nobody knows if the boleto was issued. Every request carries an idempotency key, so a second attempt finds the first one and does not create another boleto. Recording a payment locks the charge, so two payments cannot overwrite each other.
+Every bank has its own API, login method and rules. The system issues the boleto, records the payment and closes the installment. It also accepts partial payments and can join several installments in one boleto.
 
-## Five banks
+## Protection against double charges
 
-Every bank has its own API, its own login method and its own rules, and one of them asks for a digital certificate. In the code each bank has its own service, and I wrote almost all of them.
+Every request for a boleto carries a unique key. If the bank takes too long to answer and the system tries again, it finds the first request and does not create another boleto. This technique is called idempotency.
 
-## One API for all the developers
+## Separate data for each company
 
-The sales data is in the installation of each property developer. A middleware reads which company the request belongs to, and a single service opens the connection to the right database. It can never be wrong, so it is the only place that opens one.
+One API serves all the property developers, and the sales data of each one is in its own database. On every request, the system identifies the company and opens the right connection.
