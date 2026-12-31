@@ -52,6 +52,8 @@ jobs:
           expect en /en/whatsapp-ia /en/whatsapp-assistant
           expect en /en/migracao-legado.md /en/property-management.md
           expect en /en/psicologia-online /en/online-therapy
+          expect en /og-pt.png /og/pt.png
+          expect en /og/en-whatsapp-ia.png /og/en-whatsapp-assistant.png
           expect pt-BR /whatsapp-ia /pt/whatsapp-ia
           expect en-US /whatsapp-ia /en/whatsapp-ia
           expect en /en/sales-platform ""
