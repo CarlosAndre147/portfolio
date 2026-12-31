@@ -31,14 +31,13 @@ const shape = ({ data, entry }: Case) =>
   JSON.stringify([
     entry.body?.match(/^## /gm)?.length ?? 0,
     data.stack,
-    data.related.map(({ to }) => to),
     data.links.map(({ url }) => url),
   ]);
 for (const system of systems) {
   const [first, ...others] = langs.map((lang) => findCase(lang, system));
   for (const other of others)
     if (shape(first) !== shape(other))
-      throw new Error(`"${first.path}" and "${other.path}" do not have the same sections, stack, related systems or links.`);
+      throw new Error(`"${first.path}" and "${other.path}" do not have the same sections, stack or links.`);
 
   for (const name of first.data.stack)
     if (!technologyLayers[name]) throw new Error(`"${name}" has no layer in layers.ts.`);
@@ -51,10 +50,10 @@ export const casePaths = () =>
     casesIn(lang).map((item) => ({ params: { lang, slug: item.slug }, props: { item } })),
   );
 
-/** Every technology and the projects that use it, from the most used to the least. */
-export function technologies(cases: Case[]): { name: string; cases: Case[] }[] {
-  const names = [...new Set(cases.flatMap(({ data }) => data.stack))];
-  return names
-    .map((name) => ({ name, cases: cases.filter(({ data }) => data.stack.includes(name)) }))
-    .sort((a, b) => b.cases.length - a.cases.length);
+/** Every technology, from the one in most projects to the one in fewest. */
+export function technologies(lang: Lang): string[] {
+  const times = new Map<string, number>();
+  for (const name of casesIn(lang).flatMap(({ data }) => data.stack))
+    times.set(name, (times.get(name) ?? 0) + 1);
+  return [...times.keys()].sort((a, b) => times.get(b)! - times.get(a)!);
 }

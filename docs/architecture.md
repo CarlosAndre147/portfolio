@@ -6,7 +6,7 @@ The site is a set of finished pages. The Astro build writes everything to `dist`
 
 ## Copy
 
-Each project is a Markdown file in [`src/content/cases`](../src/content/cases). The folder is the language and the file name is the address, so `en/mcp-server.md` is served at `/en/mcp-server`. The top of the file has the title, the summary, the technologies and the systems it talks to, and [`content.config.ts`](../src/content.config.ts) checks that nothing is missing.
+Each project is a Markdown file in [`src/content/cases`](../src/content/cases). The folder is the language and the file name is the address, so `en/mcp-server.md` is served at `/en/mcp-server`. The top of the file has the title, the summary, his part in the project and the technologies, and [`content.config.ts`](../src/content.config.ts) checks that nothing is missing.
 
 The home page and the interface are in [`src/lib/dictionaries`](../src/lib/dictionaries), one file per language, and the `Dictionary` type keeps both in the same shape.
 
@@ -22,15 +22,19 @@ The file is left alone during publishing, because the change would never make it
 
 [`layers.ts`](../src/lib/layers.ts) says which of the five stripes each project has, and which stripe each technology belongs to. A technology with no stripe stops the build. [`ribbon.ts`](../src/lib/ribbon.ts) turns a line with square corners into parallel stripes with round ones.
 
-On wide screens [`HeroRibbon.astro`](../src/components/HeroRibbon.astro) draws the initials, and on phones it only turns the corner. [`Ribbon.astro`](../src/components/Ribbon.astro) is the straight part beside the text, and [`ClosingRibbon.astro`](../src/components/ClosingRibbon.astro) is the curve at the end. They are separate elements, so their sizes are whole pixels. Any fraction would leave a small step where two of them meet.
+On wide screens [`HeroRibbon.astro`](../src/components/HeroRibbon.astro) draws the initials. On phones and tablets the stripes are thinner and start in [`Corner.astro`](../src/components/Corner.astro), where each one leaves its name. [`Ribbon.astro`](../src/components/Ribbon.astro) is the straight part beside the text, and [`ClosingRibbon.astro`](../src/components/ClosingRibbon.astro) is the curve at the end.
 
-[`drawings.ts`](../src/lib/drawings.ts) has the drawing of each project, with the labels in both languages. A stripe is what goes through the steps, in the colour of the layer that does the work, and a white collar around it is a check that only lets some through. The description for screen readers is in the `drawing` field of the Markdown file.
+They are separate elements, so all of them are measured from the right side of the page, in whole pixels, and each one goes 2 pixels under the next. Without this, some screens show a small step or a thin line where two of them meet.
 
-[`og/[name].png.ts`](../src/pages/og/%5Bname%5D.png.ts) makes the sharing images during the build, from the same stripes. It uses resvg in WebAssembly and the two TrueType files in `src/fonts`, because the build image has no fonts installed.
+[`art.ts`](../src/lib/art.ts) has the picture of each project, made with the stripes that the project has. [`Picture.astro`](../src/components/Picture.astro) puts it on the pages, and the sharing images use the same shapes.
+
+[`drawings.ts`](../src/lib/drawings.ts) has the drawing that shows how each system works, with the labels in both languages. A stripe is what goes through the steps, in the colour of the layer that does the work, and a white collar around it is a check that only lets some through. The description for screen readers is in the `drawing` field of the Markdown file.
+
+[`og/[name].png.ts`](../src/pages/og/%5Bname%5D.png.ts) makes the sharing images during the build. It uses resvg in WebAssembly and the two TrueType files in `src/fonts`, because the build image has no fonts installed.
 
 ## Moving between pages
 
-Every address is a real page, loaded by the browser in the usual way. A CSS view transition joins one page to the next, and the title of the project moves from the list to the top of its page. Browsers without it, and people who ask for less motion, get an ordinary page change.
+Every address is a real page, loaded by the browser in the usual way. A CSS view transition joins one page to the next, and the title and the picture of the project move from the list to the top of its page. Browsers without it, and people who ask for less motion, get an ordinary page change.
 
 When the language changes, [`place.ts`](../src/lib/place.ts) remembers which section was being read and how much of it had gone by. The copy has a different length in each language, so a position in pixels would land in the wrong place.
 

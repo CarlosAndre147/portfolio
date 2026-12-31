@@ -12,30 +12,33 @@ interface Props {
 
 /** The stripes that go straight down the right side, for as long as the block they are in. */
 const { stripes = layers, names } = Astro.props;
-const width = stripes.length * LANE;
-const share = (n: number) => `${(n / width) * 100}%`;
-const lanes = stripes.map((layer, i) => ({
-  layer,
-  x: width - (i + 1) * LANE,
-  under: i < stripes.length - 1 ? UNDER : 0,
-}));
 ---
 
-<svg class="ribbon" style={`--stripes:${stripes.length}`} aria-hidden="true">
-  {
-    lanes.map(({ layer, x, under }) => (
-      <rect class={`fill-${layer}`} x={share(x - under)} width={share(LANE + under)} height="100%" />
-    ))
-  }
-  {
-    names && (
-      <svg class="names" viewBox={`0 0 ${width} 160`} width="100%" height="160" preserveAspectRatio="xMidYMin">
-        {lanes.map(({ layer, x }) => (
-          <text class={`on-${layer}`} transform={`translate(${x + 9.5} 14) rotate(90)`}>
-            {dictionaries[names].layers[layer]}
-          </text>
-        ))}
-      </svg>
-    )
-  }
+{
+  /* As wide as the page and measured from the right side. A narrow one would be stretched to whole
+     pixels on screens with a scale like 125%, and would not meet the curves. */
+}
+<svg class="ribbon" aria-hidden="true">
+  <svg x="100%" overflow="visible">
+    {
+      stripes.map((layer, i) => (
+        <rect
+          class={`fill-${layer}`}
+          style={`--place:${i + 1};--under:${i < stripes.length - 1 ? UNDER : 0}px`}
+          height="100%"
+        />
+      ))
+    }
+    {
+      names && (
+        <g class="names">
+          {stripes.map((layer, i) => (
+            <text class={`on-${layer}`} transform={`translate(${9.5 - (i + 1) * LANE} 14) rotate(90)`}>
+              {dictionaries[names].layers[layer]}
+            </text>
+          ))}
+        </g>
+      )
+    }
+  </svg>
 </svg>

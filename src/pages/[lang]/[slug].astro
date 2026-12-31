@@ -1,23 +1,26 @@
 ---
 import type { InferGetStaticPropsType } from "astro";
 import Contact from "@/components/Contact.astro";
+import Corner from "@/components/Corner.astro";
 import Drawing from "@/components/Drawing.astro";
 import Header from "@/components/Header.astro";
 import OtherProjects from "@/components/OtherProjects.astro";
 import PageHead from "@/components/PageHead.astro";
+import Picture from "@/components/Picture.astro";
 import Ribbon from "@/components/Ribbon.astro";
+import Stack from "@/components/Stack.astro";
 import Base from "@/layouts/Base.astro";
-import { casePaths, findCase } from "@/lib/cases";
+import { arts } from "@/lib/art";
+import { casePaths } from "@/lib/cases";
 import { dictionaries } from "@/lib/dictionaries";
 import { projectLayers } from "@/lib/layers";
-import { sentenceList } from "@/lib/markdown";
 
 export const getStaticPaths = casePaths;
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { item } = Astro.props;
 const { data, lang, system, entry } = item;
-const { page, layers } = dictionaries[lang];
+const { page } = dictionaries[lang];
 const stripes = projectLayers[system];
 
 // The drawing goes between the opening of the text and its first section.
@@ -28,69 +31,51 @@ const sections = html.indexOf("<h2");
 <Base lang={lang}>
   <PageHead slot="head" lang={lang} item={item} />
   <Header lang={lang} item={item} />
-  <main id="content" class="along case">
-    <article class="block">
-      <h1 style={`view-transition-name:title-${system}`}>{data.title}</h1>
-      <p class="summary">{data.summary}</p>
-      <p class="role">{data.role}</p>
-      {/* The stripes beside the text have these names. */}
-      <p class="sr-only">
-        {
-          sentenceList(
-            lang,
-            stripes.map((layer) => layers[layer]),
-          )
-        }
-      </p>
-      {
-        data.links.length > 0 && (
-          <ul class="links">
-            {data.links.map(({ label, url }) => (
-              <li>
-                <a class="button" href={url}>
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        )
-      }
-      <div class="prose" set:html={html.slice(0, sections)} />
-      <div class="figure">
-        <Drawing system={system} lang={lang} description={data.drawing} />
-        <ul class="stack">
-          {data.stack.map((name) => <li>{name}</li>)}
-        </ul>
+  <main id="content" class="case">
+    <article>
+      <div class="top along">
+        <div>
+          <h1 style={`view-transition-name:title-${system}`}>{data.title}</h1>
+          <p class="summary">{data.summary}</p>
+          <p class="role">{data.role}</p>
+          {
+            data.links.length > 0 && (
+              <ul class="links">
+                {data.links.map(({ label, url }) => (
+                  <li>
+                    <a class="button" href={url}>
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+        </div>
+        <Picture art={arts[system]} id={system} transition={`art-${system}`} />
+        <Ribbon stripes={stripes} names={lang} />
       </div>
-      <div class="prose" set:html={html.slice(sections)} />
+      <Corner lang={lang} stripes={stripes} />
+      <div class="along">
+        <div class="block">
+          <div class="prose" set:html={html.slice(0, sections)} />
+          <div class="figure">
+            <Drawing system={system} lang={lang} description={data.drawing} />
+            <Stack lang={lang} names={data.stack} hideLayers />
+          </div>
+          <div class="prose" set:html={html.slice(sections)} />
+        </div>
+        <Ribbon stripes={stripes} />
+      </div>
     </article>
 
-    {
-      data.related.length > 0 && (
-        <section class="block related">
-          <h2>{page.related}</h2>
-          <ul>
-            {data.related.map(({ to, text }) => {
-              const other = findCase(lang, to);
-              return (
-                <li>
-                  <h3>
-                    <a href={other.path}>{other.data.title}</a>
-                  </h3>
-                  <p>{text}</p>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      )
-    }
-
-    <section class="block">
-      <h2>{page.others}</h2>
-      <OtherProjects lang={lang} current={system} />
-    </section>
-    <Ribbon stripes={stripes} names={lang} />
+    <div class="along">
+      <section class="block">
+        <h2>{page.others}</h2>
+        <OtherProjects lang={lang} current={system} />
+      </section>
+      <Ribbon stripes={stripes} />
+    </div>
   </main>
   <Contact lang={lang} stripes={stripes} />
 </Base>

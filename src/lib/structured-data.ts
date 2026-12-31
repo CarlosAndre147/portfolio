@@ -20,7 +20,7 @@ function author(lang: Lang) {
     image: { "@type": "ImageObject", url: absoluteUrl(person.avatar), width: 400, height: 400 },
     worksFor: { "@type": "Organization", name: "DataClix" },
     address: { "@type": "PostalAddress", addressLocality: city, addressCountry: person.country },
-    knowsAbout: technologies(casesIn(lang)).map(({ name }) => name),
+    knowsAbout: technologies(lang),
     sameAs: [person.github, person.linkedin],
   };
 }

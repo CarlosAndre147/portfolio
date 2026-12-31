@@ -44,3 +44,9 @@ export const technologyLayers: Record<string, Layer> = {
   Docker: "server",
   "GitHub Actions": "server",
 };
+
+/** The names of each layer that has any, in the order of the stripes. */
+export const byLayer = (names: string[]): { layer: Layer; names: string[] }[] =>
+  layers
+    .map((layer) => ({ layer, names: names.filter((name) => technologyLayers[name] === layer) }))
+    .filter(({ names }) => names.length > 0);

@@ -1,6 +1,6 @@
 ---
 import { layers, type Layer } from "@/lib/layers";
-import { bundle, LANE, type Point } from "@/lib/ribbon";
+import { bundle, LANE } from "@/lib/ribbon";
 
 interface Props {
   stripes?: readonly Layer[];
@@ -8,27 +8,28 @@ interface Props {
 
 /** The end of the ribbon, which turns the corner and leaves through the left side of the window. */
 const { stripes = layers } = Astro.props;
-const WIDTH = 10000;
-const INNER_RADIUS = 30;
-const half = (stripes.length * LANE) / 2;
-const height = 2 * half + 41;
-const points: Point[] = [
-  [WIDTH - half, -1],
-  [WIDTH - half, height - half - 1],
-  [-10, height - half - 1],
-];
+
+/* One drawing for each width of the stripes, in whole pixels and measured from the right side. */
+const sizes = [
+  { name: "phone", lane: 6, radius: 6, room: 9 },
+  { name: "tablet", lane: 12, radius: 12, room: 18 },
+  { name: "wide", lane: LANE, radius: 30, room: 41 },
+].map(({ name, lane, radius, room }) => {
+  const half = (stripes.length * lane) / 2;
+  const height = 2 * half + room;
+  const y = height - half - 1;
+  return { name, height, paths: bundle([[-half, -1], [-half, y], [-10000, y]], half + radius, stripes, lane) };
+});
 ---
 
-<svg
-  class="closing"
-  style={`--stripes:${stripes.length}`}
-  viewBox={`0 0 ${WIDTH} ${height}`}
-  preserveAspectRatio="xMaxYMid slice"
-  aria-hidden="true"
->
-  {
-    bundle(points, half + INNER_RADIUS, stripes).map(({ layer, ...line }) => (
-      <path class={`line-${layer}`} {...line} />
-    ))
-  }
-</svg>
+{
+  sizes.map(({ name, height, paths }) => (
+    <svg class={`closing ${name}`} style={`height:${height}px`} aria-hidden="true">
+      <svg x="100%" overflow="visible">
+        {paths.map(({ layer, ...line }) => (
+          <path class={`line-${layer}`} {...line} />
+        ))}
+      </svg>
+    </svg>
+  ))
+}

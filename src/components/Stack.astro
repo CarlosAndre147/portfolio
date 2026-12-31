@@ -1,0 +1,30 @@
+---
+import { dictionaries } from "@/lib/dictionaries";
+import { byLayer } from "@/lib/layers";
+import { sentenceList } from "@/lib/markdown";
+import type { Lang } from "@/lib/systems";
+
+interface Props {
+  lang: Lang;
+  names: string[];
+  /** On the project pages the stripes beside the text already have their names. */
+  hideLayers?: boolean;
+}
+
+const { lang, names, hideLayers } = Astro.props;
+const { layers } = dictionaries[lang];
+---
+
+<ul class="stack">
+  {
+    byLayer(names).map(({ layer, names }) => (
+      <li>
+        <svg viewBox="0 0 28 10" aria-hidden="true">
+          <path class={`fill-${layer}`} d="M0 0H28V10H0Z" />
+        </svg>
+        <span class={hideLayers ? "sr-only" : "layer"}>{layers[layer]}</span>
+        <span>{sentenceList(lang, names)}</span>
+      </li>
+    ))
+  }
+</ul>

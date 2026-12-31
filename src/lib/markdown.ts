@@ -1,5 +1,6 @@
-import { casesIn, findCase, technologies, type Case } from "./cases";
+import { casesIn, technologies, type Case } from "./cases";
 import { dictionaries, person, type Dictionary } from "./dictionaries";
+import { byLayer } from "./layers";
 import { absoluteUrl, pagePath } from "./seo";
 import { ownSystems, type Lang } from "./systems";
 
@@ -54,14 +55,13 @@ const profiles = ({ resume }: Dictionary) =>
   ].join("\n");
 
 export function homeMarkdown(lang: Lang): string {
-  const { jobTitle, city, intro, projects, tools, about, contact } = dictionaries[lang];
-  const cases = casesIn(lang);
+  const { jobTitle, city, intro, projects, layers, tools, about, contact } = dictionaries[lang];
   const list = (own: boolean) =>
-    cases
+    casesIn(lang)
       .filter(({ system }) => ownSystems.includes(system) === own)
       .flatMap(({ data, path }) => [
         `### [${data.title}](${markdownUrl(path)})`,
-        [data.summary, data.status].filter(Boolean).join(" "),
+        data.summary,
       ]);
   return document(
     `# ${person.name}`,
@@ -72,8 +72,8 @@ export function homeMarkdown(lang: Lang): string {
     `## ${projects.own}`,
     ...list(true),
     `## ${tools.title}`,
-    technologies(cases)
-      .map(({ name, cases }) => `- ${name}: ${cases.map(({ data }) => data.title).join(", ")}`)
+    byLayer(technologies(lang))
+      .map(({ layer, names }) => `- ${layers[layer]}: ${names.join(", ")}`)
       .join("\n"),
     `## ${about.title}`,
     ...about.paragraphs,
@@ -85,7 +85,6 @@ export function homeMarkdown(lang: Lang): string {
 }
 
 export function caseMarkdown({ data, entry, lang }: Case): string {
-  const { page } = dictionaries[lang];
   return document(
     `# ${data.title}`,
     data.summary,
@@ -95,13 +94,6 @@ export function caseMarkdown({ data, entry, lang }: Case): string {
     entry.body?.replaceAll("\r\n", "\n").trim(),
     `## ${COPY[lang].drawing}`,
     data.drawing,
-    data.related.length > 0 && `## ${page.related}`,
-    data.related
-      .map(({ to, text }) => {
-        const other = findCase(lang, to);
-        return link(other.data.title, markdownUrl(other.path), text);
-      })
-      .join("\n"),
   );
 }
 

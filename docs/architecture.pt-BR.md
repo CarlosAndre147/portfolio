@@ -6,7 +6,7 @@ O site é um conjunto de páginas prontas. O build do Astro escreve tudo em `dis
 
 ## Textos
 
-Cada projeto é um arquivo Markdown em [`src/content/cases`](../src/content/cases). A pasta é o idioma e o nome do arquivo é o endereço, então `pt/servidor-mcp.md` aparece em `/pt/servidor-mcp`. O começo do arquivo tem o título, o resumo, as tecnologias e os sistemas com que ele conversa, e o [`content.config.ts`](../src/content.config.ts) confere se não falta nada.
+Cada projeto é um arquivo Markdown em [`src/content/cases`](../src/content/cases). A pasta é o idioma e o nome do arquivo é o endereço, então `pt/servidor-mcp.md` aparece em `/pt/servidor-mcp`. O começo do arquivo tem o título, o resumo, a minha parte no projeto e as tecnologias, e o [`content.config.ts`](../src/content.config.ts) confere se não falta nada.
 
 A página inicial e a interface ficam em [`src/lib/dictionaries`](../src/lib/dictionaries), um arquivo por idioma, com a mesma forma garantida pelo tipo `Dictionary`.
 
@@ -22,15 +22,19 @@ Na publicação o arquivo não é alterado, porque a mudança não voltaria para
 
 O [`layers.ts`](../src/lib/layers.ts) diz quais das cinco faixas cada projeto tem e a qual faixa pertence cada tecnologia. Uma tecnologia sem faixa para o build. O [`ribbon.ts`](../src/lib/ribbon.ts) transforma uma linha de cantos retos em faixas paralelas de cantos redondos.
 
-Em telas largas o [`HeroRibbon.astro`](../src/components/HeroRibbon.astro) desenha as iniciais, e no celular ele só vira a esquina. O [`Ribbon.astro`](../src/components/Ribbon.astro) é a parte reta ao lado do texto, e o [`ClosingRibbon.astro`](../src/components/ClosingRibbon.astro) é a curva do fim. Como são elementos separados, as medidas são em pixels inteiros. Qualquer fração deixaria um degrau pequeno onde dois deles se encontram.
+Em telas largas o [`HeroRibbon.astro`](../src/components/HeroRibbon.astro) desenha as iniciais. No celular e no tablet as faixas são mais finas e começam no [`Corner.astro`](../src/components/Corner.astro), onde cada uma deixa o seu nome. O [`Ribbon.astro`](../src/components/Ribbon.astro) é a parte reta ao lado do texto, e o [`ClosingRibbon.astro`](../src/components/ClosingRibbon.astro) é a curva do fim.
 
-O [`drawings.ts`](../src/lib/drawings.ts) tem o desenho de cada projeto, com os textos nos dois idiomas. Uma faixa é o que passa pelas etapas, na cor da parte que faz o trabalho, e um anel branco em volta dela é uma conferência que só deixa passar alguns. A descrição para leitores de tela fica no campo `drawing` do arquivo Markdown.
+Como são elementos separados, todos são medidos a partir do lado direito da página, em pixels inteiros, e cada um entra 2 pixels embaixo do seguinte. Sem isso, algumas telas mostram um degrau pequeno ou uma linha fina onde dois deles se encontram.
 
-O [`og/[name].png.ts`](../src/pages/og/%5Bname%5D.png.ts) faz as imagens de compartilhamento durante o build, com as mesmas faixas. Ele usa o resvg em WebAssembly e os dois arquivos TrueType de `src/fonts`, porque a imagem do build não tem nenhuma fonte instalada.
+O [`art.ts`](../src/lib/art.ts) tem a figura de cada projeto, feita com as faixas que o projeto tem. O [`Picture.astro`](../src/components/Picture.astro) põe a figura nas páginas, e as imagens de compartilhamento usam as mesmas formas.
+
+O [`drawings.ts`](../src/lib/drawings.ts) tem o desenho que mostra como cada sistema funciona, com os textos nos dois idiomas. Uma faixa é o que passa pelas etapas, na cor da parte que faz o trabalho, e um anel branco em volta dela é uma conferência que só deixa passar alguns. A descrição para leitores de tela fica no campo `drawing` do arquivo Markdown.
+
+O [`og/[name].png.ts`](../src/pages/og/%5Bname%5D.png.ts) faz as imagens de compartilhamento durante o build. Ele usa o resvg em WebAssembly e os dois arquivos TrueType de `src/fonts`, porque a imagem do build não tem nenhuma fonte instalada.
 
 ## Troca de página
 
-Cada endereço é uma página de verdade, com carregamento normal do navegador. Uma transição em CSS liga uma página à seguinte, e o título do projeto sai da lista e vai até o alto da página dele. Navegadores que não conhecem o recurso, e quem pede menos movimento, veem uma troca comum.
+Cada endereço é uma página de verdade, com carregamento normal do navegador. Uma transição em CSS liga uma página à seguinte, e o título e a figura do projeto saem da lista e vão até o alto da página dele. Navegadores que não conhecem o recurso, e quem pede menos movimento, veem uma troca comum.
 
 Na troca de idioma, o [`place.ts`](../src/lib/place.ts) guarda qual seção está sendo lida e quanto dela já passou. Os textos têm tamanhos diferentes em cada idioma, e guardar a posição em pixels levaria ao lugar errado.
 

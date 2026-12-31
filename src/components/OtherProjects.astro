@@ -1,23 +1,30 @@
 ---
+import Picture from "./Picture.astro";
+import { arts } from "@/lib/art";
 import { casesIn } from "@/lib/cases";
 import type { Lang, SystemId } from "@/lib/systems";
 
 interface Props {
   lang: Lang;
-  current?: SystemId;
+  current: SystemId;
 }
 
 const { lang, current } = Astro.props;
+const cases = casesIn(lang);
+const here = cases.findIndex(({ system }) => system === current);
+/** The next three of the list, which starts again when it ends. */
+const next = [1, 2, 3].map((step) => cases[(here + step) % cases.length]);
 ---
 
 <ul class="others">
   {
-    casesIn(lang)
-      .filter(({ system }) => system !== current)
-      .map(({ data, path }) => (
-        <li>
-          <a href={path}>{data.title}</a>
-        </li>
-      ))
+    next.map(({ data, path, system }) => (
+      <li>
+        <a href={path}>
+          <Picture art={arts[system]} id={`others-${system}`} />
+          <span>{data.title}</span>
+        </a>
+      </li>
+    ))
   }
 </ul>

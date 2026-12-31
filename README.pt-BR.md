@@ -17,7 +17,7 @@ Este é o código do [www.carlosandrealmeida.dev](https://www.carlosandrealmeida
 
 Eu trabalho num sistema desde a tela até o servidor, então o site tem uma faixa para cada uma dessas partes. São a interface, a API, o banco de dados, as integrações e o servidor. Na página inicial as cinco desenham as minhas iniciais e descem ao lado do texto.
 
-A página de um projeto só tem as faixas das partes em que eu trabalhei. A junção de dois bancos tem uma amarela sozinha, e a plataforma de vendas tem as cinco. As mesmas cores aparecem no desenho que mostra como cada sistema funciona e na lista de tecnologias.
+A página de um projeto só tem as faixas das partes em que eu trabalhei. A junção de dois bancos tem uma amarela sozinha, e a plataforma de vendas tem as cinco. As mesmas cores fazem a figura de cada projeto, o desenho que mostra como ele funciona e a lista de tecnologias.
 
 ## Decisões
 
@@ -27,7 +27,7 @@ O conteúdo só muda quando eu publico, então o Astro escreve todas as páginas
 
 ### Desenhos escritos como dados
 
-As faixas saem de uma lista de pontos no [`ribbon.ts`](src/lib/ribbon.ts), que calcula as cinco linhas paralelas e as curvas. Os desenhos das páginas de projeto são listas de etapas e caminhos no [`drawings.ts`](src/lib/drawings.ts). O Astro transforma tudo em SVG durante o build, e o navegador não recebe nenhum script para isso.
+As faixas saem de uma lista de pontos no [`ribbon.ts`](src/lib/ribbon.ts), que calcula as cinco linhas paralelas e as curvas. A figura de cada projeto é feita com elas no [`art.ts`](src/lib/art.ts). Os desenhos que mostram como os sistemas funcionam são listas de etapas e caminhos no [`drawings.ts`](src/lib/drawings.ts). O Astro transforma tudo em SVG durante o build. O único script que sobra faz os olhos do crânio seguirem o mouse.
 
 As palavras dentro dos desenhos são texto de verdade, por isso acompanham o idioma e podem ser selecionadas. Em troca, posiciono à mão cada etapa de um desenho novo.
 

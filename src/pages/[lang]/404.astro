@@ -1,9 +1,10 @@
 ---
 import type { InferGetStaticPropsType } from "astro";
 import ClosingRibbon from "@/components/ClosingRibbon.astro";
-import OtherProjects from "@/components/OtherProjects.astro";
+import Picture from "@/components/Picture.astro";
 import Ribbon from "@/components/Ribbon.astro";
 import Base from "@/layouts/Base.astro";
+import { question } from "@/lib/art";
 import { langPaths } from "@/lib/cases";
 import { dictionaries } from "@/lib/dictionaries";
 
@@ -11,7 +12,7 @@ export const getStaticPaths = langPaths;
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { lang } = Astro.props;
-const { ui, nav } = dictionaries[lang];
+const { ui } = dictionaries[lang];
 ---
 
 <Base lang={lang}>
@@ -22,10 +23,9 @@ const { ui, nav } = dictionaries[lang];
   <main id="content">
     <div class="along">
       <div class="block lost">
+        <Picture art={question} id="question" />
         <h1>{ui.notFound}</h1>
         <p><a class="button" href={`/${lang}`}>{ui.goHome}</a></p>
-        <h2>{nav.projects}</h2>
-        <OtherProjects lang={lang} />
       </div>
       <Ribbon />
     </div>

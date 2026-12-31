@@ -31,15 +31,17 @@
   --interface: light-dark(#143a62, #3a78bd);
   --api: light-dark(#1798a6, #2bb6c4);
   --database: light-dark(#ffc72c, #ffd04d);
-  --integrations: light-dark(#8fcf6f, #a4e083);
+  --integrations: light-dark(#5cad50, #6fbd5c);
   --server: light-dark(#0c6b4a, #17926a);
   --on-interface: #ffffff;
   --on-server: light-dark(#ffffff, #04140f);
   --on-bright: #04140f;
+  /* What a project left behind, in the pictures. */
+  --faded: light-dark(#b9c5bb, #34524a);
 
   --edge: 1.25rem;
-  --lane: 0.75rem;
-  --gap: 1.375rem;
+  --lane: 0.375rem;
+  --gap: 1rem;
 }
 
 :root[data-theme="light"] {
@@ -60,7 +62,7 @@ html {
   background: var(--ground);
   color: var(--ink);
   font-family: "Google Sans Flex", "Google Sans Flex fallback", sans-serif;
-  line-height: 1.55;
+  line-height: 1.6;
   text-size-adjust: none;
   accent-color: var(--hover);
 }
@@ -186,6 +188,13 @@ svg {
   translate: 0 0;
 }
 
+@media (width >= 48rem) {
+  :root {
+    --lane: 0.75rem;
+    --gap: 2rem;
+  }
+}
+
 @media (width >= 62.5rem) {
   :root {
     --edge: 2.5rem;
@@ -223,11 +232,16 @@ svg {
 
 .ribbon {
   position: absolute;
-  inset: 0 0 auto auto;
-  width: calc(var(--lane) * var(--stripes));
-  max-width: none;
+  inset: 0 0 auto;
+  width: 100%;
   /* Goes under the next piece, otherwise a hairline shows between them on some screens. */
-  height: calc(100% + 1px);
+  height: calc(100% + 2px);
+  pointer-events: none;
+}
+
+.ribbon rect {
+  x: calc(var(--lane) * var(--place) * -1 - var(--under));
+  width: calc(var(--lane) + var(--under));
 }
 
 .names {
@@ -296,6 +310,24 @@ svg {
   stroke: var(--server);
 }
 
+.fill-faded {
+  fill: var(--faded);
+}
+
+.line-faded {
+  stroke: var(--faded);
+}
+
+[class^="line-"] {
+  fill: none;
+}
+
+/* A line around the shape, so that it stands out from the one under it. */
+.edge {
+  stroke: var(--ground);
+  stroke-width: 6;
+}
+
 .on-interface {
   fill: var(--on-interface);
 }
@@ -308,17 +340,29 @@ svg {
   fill: var(--on-bright);
 }
 
-/* As tall as the stripes and the inner side of the corner, which is 41 of 28. */
 .closing {
   width: calc(100% + 100vw);
   max-width: none;
-  height: calc(var(--lane) * (var(--stripes) + 41 / 28));
   margin-left: -100vw;
 }
 
-.closing path,
-.initials path {
-  fill: none;
+/* The curves have one drawing for each width of the stripes. */
+@media (width < 48rem) {
+  svg:is(.tablet, .wide) {
+    display: none;
+  }
+}
+
+@media (48rem <= width < 78.5rem) {
+  svg:is(.phone, .wide) {
+    display: none;
+  }
+}
+
+@media (width >= 78.5rem) {
+  svg:is(.phone, .tablet) {
+    display: none;
+  }
 }
 
 /* Buttons and form */
@@ -377,6 +421,7 @@ html:not(.js) :is(.copy, .theme, .message) {
 .message {
   display: grid;
   gap: 1.25rem;
+  align-content: start;
 }
 
 .message label {
@@ -408,7 +453,7 @@ html:not(.js) :is(.copy, .theme, .message) {
 }
 
 /* Taller than the letters, so they are easy to touch. */
-:is(.links, .others, .group h3, .related h3) a:not(.button) {
+:is(.links, .group h3) a:not(.button) {
   display: inline-block;
   padding-block: 0.15rem;
 }
@@ -530,7 +575,7 @@ html:not(.js) :is(.copy, .theme, .message) {
 }
 
 .initials,
-.hero .ribbon {
+:is(.hero, .top) .ribbon {
   display: none;
 }
 
@@ -543,7 +588,8 @@ html:not(.js) :is(.copy, .theme, .message) {
 .corner {
   display: grid;
   grid-template-columns: 8rem minmax(0, 1fr);
-  margin-top: 1.625rem;
+  /* Goes under the ribbon, like the other pieces. */
+  margin: 1.625rem 0 -2px;
 }
 
 .corner ul {
@@ -555,11 +601,6 @@ html:not(.js) :is(.copy, .theme, .message) {
 
 .corner svg {
   width: 100%;
-  height: 11.125rem;
-}
-
-.corner path {
-  fill: none;
 }
 
 @media (width < 78.5rem) {
@@ -594,6 +635,10 @@ html:not(.js) :is(.copy, .theme, .message) {
     display: none;
   }
 
+  .top .ribbon {
+    display: block;
+  }
+
   .initials {
     position: absolute;
     inset: 0 0 auto;
@@ -604,52 +649,9 @@ html:not(.js) :is(.copy, .theme, .message) {
 
   /* When the text is longer than the drawing, the stripes go on until the end of the text. */
   .hero .ribbon {
-    top: 40rem;
+    top: calc(40rem - 2px);
     display: block;
-    height: calc(100% - 40rem + 1px);
-  }
-}
-
-/* The stripes draw the initials once, when the page opens. */
-@media (prefers-reduced-motion: no-preference) {
-  .initials path {
-    stroke-dasharray: 1 1;
-    animation: draw 1.1s cubic-bezier(0.3, 0, 0.1, 1) backwards;
-  }
-
-  .initials path:nth-of-type(2) {
-    animation-delay: 50ms;
-  }
-
-  .initials path:nth-of-type(3) {
-    animation-delay: 100ms;
-  }
-
-  .initials path:nth-of-type(4) {
-    animation-delay: 150ms;
-  }
-
-  .initials path:nth-of-type(5) {
-    animation-delay: 200ms;
-  }
-
-  @keyframes draw {
-    from {
-      stroke-dashoffset: 1;
-    }
-  }
-}
-
-/* The rest of the ribbon waits for the initials to arrive at it. */
-@media (width >= 78.5rem) and (prefers-reduced-motion: no-preference) {
-  :is(.hero, .hero ~ .along) > .ribbon {
-    animation: go-down 0.6s 0.7s linear backwards;
-  }
-
-  @keyframes go-down {
-    from {
-      clip-path: inset(0 0 100%);
-    }
+    height: calc(100% - 40rem + 4px);
   }
 }
 
@@ -662,8 +664,37 @@ html:not(.js) :is(.copy, .theme, .message) {
 
 .group ul {
   display: grid;
-  gap: 2.25rem;
+  gap: 3rem;
   margin-top: 1.25rem;
+}
+
+.group li {
+  display: grid;
+  gap: 1rem;
+}
+
+.picture {
+  display: block;
+}
+
+.group .picture {
+  width: 7rem;
+}
+
+.group .main .picture {
+  width: 9.5rem;
+}
+
+@media (width >= 36rem) {
+  .group li {
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: 2.25rem;
+    align-items: center;
+  }
+
+  .group .picture {
+    justify-self: center;
+  }
 }
 
 @media (width >= 62.5rem) {
@@ -672,13 +703,30 @@ html:not(.js) :is(.copy, .theme, .message) {
     column-gap: 3rem;
   }
 
-  .main {
+  .group li {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .group .picture {
+    width: 100%;
+  }
+
+  .group .main {
     grid-column: 1 / -1;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 3.5rem;
+    align-items: center;
+  }
+
+  .group .main .picture {
+    width: 100%;
   }
 }
 
 .group p {
-  max-width: 36em;
+  max-width: 31em;
   margin-top: 0.4rem;
   color: var(--soft);
 }
@@ -695,55 +743,40 @@ html:not(.js) :is(.copy, .theme, .message) {
   width: fit-content;
 }
 
-.tools {
-  margin-top: 1.5rem;
-  columns: 21rem;
-  column-gap: 4rem;
-}
-
-.tools section {
-  padding-bottom: 1.75rem;
-  break-inside: avoid;
-}
-
-.tools h3 {
-  margin-bottom: 0.5rem;
-}
-
-.tools li {
+/* Each row starts with a piece of the stripe. */
+.stack {
   display: grid;
-  grid-template-columns: 9.25rem calc((100% - 11.25rem) * var(--share)) 1fr;
+  gap: 1rem;
+  align-content: start;
+}
+
+.stack li {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  column-gap: 1rem;
   align-items: center;
-  line-height: 1.75rem;
 }
 
-.bar {
-  height: 0.875rem;
+.stack .layer {
+  color: var(--soft);
 }
 
-.count {
-  padding-left: 0.6rem;
-  font-weight: 600;
+.stack .layer + span {
+  grid-column: 2;
 }
 
-.bar-interface {
-  background: var(--interface);
+h2 + .stack {
+  margin-top: 1.5rem;
 }
 
-.bar-api {
-  background: var(--api);
-}
+@media (width >= 48rem) {
+  .stack li:has(.layer) {
+    grid-template-columns: 1.75rem 9rem minmax(0, 1fr);
+  }
 
-.bar-database {
-  background: var(--database);
-}
-
-.bar-integrations {
-  background: var(--integrations);
-}
-
-.bar-server {
-  background: var(--server);
+  .stack .layer + span {
+    grid-column: 3;
+  }
 }
 
 .about {
@@ -755,7 +788,7 @@ html:not(.js) :is(.copy, .theme, .message) {
   display: grid;
   gap: 1rem;
   align-content: start;
-  max-width: 36em;
+  max-width: 31em;
 }
 
 .about img {
@@ -765,35 +798,32 @@ html:not(.js) :is(.copy, .theme, .message) {
 
 .years {
   display: grid;
-  gap: 1.25rem;
-  max-width: 36em;
+  gap: 1rem;
+}
+
+.years li {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-items: baseline;
 }
 
 .years p {
-  margin-top: 0.15rem;
+  max-width: 31em;
 }
 
 @media (width >= 48rem) {
-  .years li {
-    display: grid;
-    grid-template-columns: 4.5rem minmax(0, 1fr);
-    align-items: baseline;
-  }
-
-  .years p {
-    margin-top: 0;
-  }
-
   .about {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 1.75rem 3.5rem;
   }
 
-  .about > :is(h2, .years) {
+  .about h2 {
     grid-column: 1 / -1;
   }
 
   .about img {
+    grid-row: 2 / span 2;
+    grid-column: 2;
     width: 14rem;
   }
 }
@@ -807,10 +837,24 @@ html:not(.js) :is(.copy, .theme, .message) {
 
 /* Project pages */
 
+.top {
+  display: grid;
+  gap: 1.75rem;
+}
+
+/* The ribbon starts under the names of the stripes. */
+@media (width < 78.5rem) {
+  .top {
+    padding-right: 0;
+  }
+}
+
+.top .art {
+  width: 10rem;
+}
+
 .case h1 {
   padding-top: 1rem;
-  /* On a phone the longest words have to fit beside the stripes. */
-  font-size: min(2.5rem, 9.6vw);
 }
 
 .summary {
@@ -821,7 +865,7 @@ html:not(.js) :is(.copy, .theme, .message) {
 }
 
 .role {
-  max-width: 36em;
+  max-width: 31em;
   margin-top: 1rem;
   color: var(--soft);
 }
@@ -831,8 +875,15 @@ html:not(.js) :is(.copy, .theme, .message) {
 }
 
 .prose {
-  max-width: 36em;
-  margin-top: 2.5rem;
+  max-width: 31em;
+  padding-top: 2.5rem;
+}
+
+/* The curve already leaves room above the text. */
+@media (width < 78.5rem) {
+  .corner + .along .prose:first-child {
+    padding-top: 0.5rem;
+  }
 }
 
 .prose p + p {
@@ -841,6 +892,10 @@ html:not(.js) :is(.copy, .theme, .message) {
 
 .prose h2 {
   margin-block: 3.5rem 0.85rem;
+}
+
+.prose h2:first-child {
+  margin-top: 0;
 }
 
 /* The drawing always has a dark ground, where every stripe can be seen well. */
@@ -919,57 +974,77 @@ html:not(.js) :is(.copy, .theme, .message) {
   fill: var(--soft);
 }
 
-.stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.15rem 1.1rem;
-  align-content: start;
-  color: var(--soft);
-}
-
-.related ul {
-  display: grid;
-  gap: 1.5rem;
-  max-width: 36em;
-  margin-top: 1.25rem;
-}
-
-.related p {
-  margin-top: 0.3rem;
-}
-
 .others {
   display: grid;
-  gap: 0.3rem 3rem;
-  margin-top: 1.25rem;
+  gap: 1.25rem 2.5rem;
+  margin-top: 1.5rem;
+}
+
+.others a {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: center;
+  width: fit-content;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.others a:hover {
+  text-decoration: underline;
 }
 
 @media (width >= 48rem) {
+  .top {
+    grid-template-columns: minmax(0, 1fr) 13rem;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .top .art {
+    width: 100%;
+  }
+
   .others {
-    grid-template-columns: repeat(2, fit-content(24rem));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* The pictures have different heights and stand on the same line. */
+  .others a {
+    grid-template-columns: none;
+    grid-template-rows: 8.5rem auto;
+  }
+
+  .others .art {
+    align-self: end;
+    width: 8rem;
   }
 
   .figure {
     grid-template-columns: 24.5rem minmax(0, 1fr);
   }
 
-  .stack {
-    flex-direction: column;
-    padding-top: 1rem;
+  .figure .stack {
+    align-content: center;
   }
 }
 
 @media (width >= 62.5rem) {
-  .case h1 {
+  .top {
+    grid-template-columns: minmax(0, 1fr) 17rem;
     padding-top: 1.75rem;
-    font-size: 3.875rem;
+  }
+
+  .case h1 {
+    padding-top: 0;
+    font-size: 3.5rem;
   }
 
   .prose {
-    margin-top: 3.5rem;
+    padding-top: 3.5rem;
   }
 
-  .prose h2 {
+  .prose h2:not(:first-child) {
     margin-top: 4.5rem;
   }
 
@@ -984,8 +1059,8 @@ html:not(.js) :is(.copy, .theme, .message) {
   padding-top: 3rem;
 }
 
-.lost .others {
-  margin-top: 0;
+.lost > .art {
+  width: 9.5rem;
 }
 
 /* Contact */
@@ -1000,12 +1075,6 @@ html:not(.js) :is(.copy, .theme, .message) {
   gap: 1rem;
   align-content: start;
   justify-items: start;
-}
-
-@media (width < 48rem) {
-  .contact .email {
-    font-size: 0.875rem;
-  }
 }
 
 @media (width >= 48rem) {

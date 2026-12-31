@@ -17,7 +17,7 @@ This is the code behind [www.carlosandrealmeida.dev](https://www.carlosandrealme
 
 I work on a system from the screen to the server, so the site has a stripe for each of those parts. There is one for the interface, the API, the database, the integrations and the server. On the home page the five of them draw my initials and go down beside the text.
 
-The page of a project only has the stripes of the parts I worked on. Merging two databases has a single yellow one, and the sales platform has all five. The same colours are in the drawing that shows how each system works and in the list of technologies.
+The page of a project only has the stripes of the parts I worked on. Merging two databases has a single yellow one, and the sales platform has all five. The same colours make the picture of each project, the drawing that shows how it works and the list of technologies.
 
 ## Decisions
 
@@ -27,7 +27,7 @@ The content only changes when I publish, so Astro writes every page ahead of tim
 
 ### Drawings written as data
 
-The stripes come from a list of points in [`ribbon.ts`](src/lib/ribbon.ts), which works out the five parallel lines and their corners. The drawings of the project pages are lists of steps and paths in [`drawings.ts`](src/lib/drawings.ts). Astro turns all of it into SVG during the build, and the browser receives no script for it.
+The stripes come from a list of points in [`ribbon.ts`](src/lib/ribbon.ts), which works out the five parallel lines and their corners. The picture of each project is made with them in [`art.ts`](src/lib/art.ts). The drawings that show how the systems work are lists of steps and paths in [`drawings.ts`](src/lib/drawings.ts). Astro turns all of it into SVG during the build. The only script left makes the eyes of the skull follow the mouse.
 
 The words inside the drawings are real text, so they change with the language and can be selected. The cost is that I place every step of a new drawing by hand.
 

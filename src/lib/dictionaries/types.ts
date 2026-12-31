@@ -23,11 +23,11 @@ export interface Dictionary {
   projects: { atWork: string; own: string };
   /** The five stripes. */
   layers: Record<Layer, string>;
-  tools: { title: string; usedIn: (projects: string) => string };
+  tools: { title: string };
   about: { title: string; paragraphs: string[]; years: { year: string; text: string }[] };
   contact: { title: string; availability: string };
   /** Pages of the projects. */
-  page: { related: string; others: string };
+  page: { others: string };
   ui: {
     skip: string;
     otherLang: string;
