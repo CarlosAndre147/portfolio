@@ -2,7 +2,7 @@
 system: finance
 title: Financeiro e boletos
 summary: Back-end que acompanha o contrato depois da venda e emite boletos pelas APIs de cinco bancos.
-role: Comecei em fevereiro de 2025 e escrevi quase todo o back-end. Continuo cuidando dele.
+role: Comecei em fevereiro de 2025 e escrevi quase todo o back-end. Continuo cuidando dele, e clientes já usam os cinco bancos.
 room: Financeiro|e boletos
 note: APIs de|cinco bancos
 stack: [TypeScript, NestJS, Prisma, MySQL, Next.js, React, AWS, GitHub Actions]

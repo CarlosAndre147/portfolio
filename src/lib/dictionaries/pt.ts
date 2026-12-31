@@ -28,7 +28,7 @@ export const pt: Dictionary = {
     title: "Sobre",
     paragraphs: [
       "Moro em São João del-Rei, em Minas Gerais. A DataClix é uma fábrica de software que atende o mercado imobiliário e outros setores. Nos sistemas em que sou o desenvolvedor principal, decido a arquitetura e respondo direto ao dono.",
-      "Programo com agentes de IA todos os dias, principalmente Claude Code e Cursor. Começo pelo plano da mudança e testo antes de subir o código.",
+      "Programo com agentes de IA todos os dias, principalmente Claude Code e Cursor. Começo pelo plano da mudança e testo antes de subir o código. Em 2026 também passei a revisar e integrar pull requests de colegas.",
     ],
     years: [
       {
@@ -53,7 +53,7 @@ export const pt: Dictionary = {
   contact: {
     title: "Contato",
     availability:
-      "Aceito conversar sobre vagas full stack, remotas ou com mudança dentro do Brasil.",
+      "Aceito conversar sobre vagas full stack, remotas ou com mudança dentro do Brasil, e também sobre trabalhos freelance.",
   },
   page: { doors: "Com quais sistemas este conversa", others: "Outros projetos" },
   ui: {

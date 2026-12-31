@@ -28,7 +28,7 @@ export const en: Dictionary = {
     title: "About me",
     paragraphs: [
       "I live in São João del-Rei, a city in the state of Minas Gerais. DataClix builds software for the real estate market and for other clients. In the systems where I am the main developer, I decide the architecture and report directly to the owner.",
-      "I work with AI coding agents every day, mostly Claude Code and Cursor. I start from a plan for the change and test before the code ships.",
+      "I work with AI coding agents every day, mostly Claude Code and Cursor. I start from a plan for the change and test before the code ships. In 2026 I also started to review and merge pull requests from colleagues.",
     ],
     years: [
       {
@@ -52,7 +52,7 @@ export const en: Dictionary = {
   },
   contact: {
     title: "Contact",
-    availability: "I am open to full stack roles, remote or with a move inside Brazil.",
+    availability: "I am open to full stack roles, remote or with a move inside Brazil, and to freelance work.",
   },
   page: { doors: "Systems it talks to", others: "Other projects" },
   ui: {

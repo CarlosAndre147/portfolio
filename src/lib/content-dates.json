@@ -1,10 +1,10 @@
 {
   "/pt": {
-    "hash": "cefab18a3dde5a69",
+    "hash": "1ec0e5e0f320ed0f",
     "date": "2026-12-31"
   },
   "/pt/financeiro-boletos": {
-    "hash": "e1cae810c83c33a0",
+    "hash": "dec98a5e57970953",
     "date": "2026-12-31"
   },
   "/pt/juncao-de-bancos": {
@@ -20,7 +20,7 @@
     "date": "2026-12-31"
   },
   "/pt/proxy-mat": {
-    "hash": "99bcf526f9af6daf",
+    "hash": "2139dcb36b2e6563",
     "date": "2026-12-31"
   },
   "/pt/psicologia-online": {
@@ -40,7 +40,7 @@
     "date": "2026-12-31"
   },
   "/pt/skulled": {
-    "hash": "fbdcd14a91df46a5",
+    "hash": "315642ce470ba569",
     "date": "2026-12-31"
   },
   "/pt/whatsapp-ia": {
@@ -48,7 +48,7 @@
     "date": "2026-12-31"
   },
   "/en": {
-    "hash": "fea24542aa263ac7",
+    "hash": "da80313539c24939",
     "date": "2026-12-31"
   },
   "/en/access-control-review": {
@@ -56,7 +56,7 @@
     "date": "2026-12-31"
   },
   "/en/finance-and-boletos": {
-    "hash": "c6af3fa9eb723e21",
+    "hash": "9074af37adce35a9",
     "date": "2026-12-31"
   },
   "/en/mcp-server": {
@@ -72,11 +72,11 @@
     "date": "2026-12-31"
   },
   "/en/property-management": {
-    "hash": "122ba5d37bb06ab0",
+    "hash": "fa010ccdaf0d5090",
     "date": "2026-12-31"
   },
   "/en/proxy-mat": {
-    "hash": "1d93a518f31efba3",
+    "hash": "072532ee983f5f67",
     "date": "2026-12-31"
   },
   "/en/sales-platform": {
@@ -84,7 +84,7 @@
     "date": "2026-12-31"
   },
   "/en/skulled": {
-    "hash": "9b16ce30ae5f70af",
+    "hash": "c28308384f781cb8",
     "date": "2026-12-31"
   },
   "/en/whatsapp-assistant": {

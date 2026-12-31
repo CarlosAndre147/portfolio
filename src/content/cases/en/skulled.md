@@ -3,7 +3,7 @@ system: skulled
 title: Skulled
 searchTitle: Skulled, a game about animal skulls
 summary: A browser game where you name the animal from a photo of its skull, with more than 300 players a month.
-role: This is my own project. I created it in December 2025 and still run it. You can play it at skulled.fun.
+role: This is my own project. I created it in December 2025, built it alone and still run it. You can play it at skulled.fun.
 room: Skulled
 note: More than 300|players a month
 stack: [TypeScript, Next.js, React, PostgreSQL, Docker, Linux, GitHub Actions]
@@ -23,7 +23,7 @@ A good part of the logic is in SQL and PL/pgSQL. Row level security decides whic
 
 ## Leaving Vercel and Supabase
 
-Until December 2026 the game ran on Vercel with managed Supabase. I moved it because of the monthly bill. It now runs on a VPS that I manage, with Docker Compose and the same Supabase parts hosted by me.
+Until December 2026 the game ran on Vercel with managed Supabase. I moved it to a VPS that I manage, with Docker Compose and the same Supabase parts hosted by me. Now I control every setting of the server and the database, and I decide where the money goes.
 
 I rehearsed the copy of the database with the real data and compared both sides before the switch. The script that makes the switch undoes everything if it fails in the middle.
 
@@ -33,4 +33,4 @@ The cache needed the most care. A CDN must never keep the response of one player
 
 pgBackRest archives the database continuously. Every week a real restore runs into a separate database, because I do not want to find out on a bad day that a backup is broken.
 
-The site runs in two instances, and a deploy starts the new version in one of them before it stops the other. The bill is smaller, and in return the updates, the alerts and the server are now my job.
+The site runs in two instances, and a deploy starts the new version in one of them before it stops the other. In return for that control, the updates, the alerts and the server are now my job.

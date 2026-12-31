@@ -2,7 +2,7 @@
 system: estate
 title: Property management system
 summary: A back end for real estate agencies that went from PHP to NestJS in 2024 and became one API for all of them in 2026.
-role: I rewrote the back end in 2024 and was the only back-end developer of the 2026 version, from March to June. Then a colleague took over. Agencies already run on the new version.
+role: I rewrote the back end in 2024 and was the only back-end developer of the 2026 version, from March to June. Then a colleague took over. Dozens of agencies already run on the new version.
 room: Property|management
 note: One API for all agencies
 stack: [TypeScript, NestJS, Prisma, PostgreSQL, MySQL, Redis, Next.js, Docker, AWS, GitHub Actions]

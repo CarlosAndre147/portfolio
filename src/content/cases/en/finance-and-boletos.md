@@ -2,7 +2,7 @@
 system: finance
 title: Finance and boletos
 summary: The back end that follows a contract after the sale and issues boletos, Brazilian payment slips, through the APIs of five banks.
-role: I started it in February 2025, wrote almost all of the back end and still take care of it.
+role: I started it in February 2025, wrote almost all of the back end and still take care of it. Clients already use all five banks.
 room: Finance|and boletos
 note: The APIs of|five banks
 stack: [TypeScript, NestJS, Prisma, MySQL, Next.js, React, AWS, GitHub Actions]

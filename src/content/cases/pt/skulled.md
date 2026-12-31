@@ -3,7 +3,7 @@ system: skulled
 title: Skulled
 searchTitle: Skulled, jogo de identificar animais pelo crânio
 summary: Jogo de navegador de identificar animais pela foto do crânio, com mais de 300 jogadores por mês.
-role: É um projeto meu, que criei em dezembro de 2025 e mantenho desde então. Está no ar em skulled.fun.
+role: É um projeto meu, que criei em dezembro de 2025, fiz sozinho e mantenho desde então. Está no ar em skulled.fun.
 room: Skulled
 note: Mais de 300|jogadores por mês
 stack: [TypeScript, Next.js, React, PostgreSQL, Docker, Linux, GitHub Actions]
@@ -23,7 +23,7 @@ Boa parte da lógica está em SQL e PL/pgSQL, com RLS decidindo que linhas cada 
 
 ## Sair da Vercel e do Supabase
 
-Até dezembro de 2026 o jogo rodava na Vercel com o Supabase gerenciado. A conta por mês me fez mudar para uma VPS que eu administro, com Docker Compose e as mesmas peças do Supabase hospedadas por mim.
+Até dezembro de 2026 o jogo rodava na Vercel com o Supabase gerenciado. Mudei para uma VPS que eu administro, com Docker Compose e as mesmas peças do Supabase hospedadas por mim. Assim controlo cada parâmetro do servidor e do banco, e sou eu que decido onde o dinheiro é gasto.
 
 Ensaiei a cópia do banco com os dados reais e comparei os dois lados antes de trocar. O script da troca desfaz tudo se falhar no meio.
 
@@ -33,4 +33,4 @@ O maior cuidado foi com o cache. A CDN não pode guardar a resposta de um jogado
 
 O pgBackRest arquiva o banco continuamente. Toda semana uma restauração é feita de verdade num banco separado, porque um backup que ninguém restaurou pode não funcionar no dia em que for preciso.
 
-O site roda em duas instâncias, e o deploy sobe a versão nova numa delas antes de tirar a outra. Em troca da conta menor, atualização, alerta e servidor viraram tarefa minha.
+O site roda em duas instâncias, e o deploy sobe a versão nova numa delas antes de tirar a outra. Em troca desse controle, atualização, alerta e servidor viraram tarefa minha.
