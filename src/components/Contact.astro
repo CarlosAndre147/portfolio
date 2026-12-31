@@ -1,0 +1,25 @@
+---
+import CopyEmail from "./CopyEmail.astro";
+import MessageForm from "./MessageForm.astro";
+import ProfileLinks from "./ProfileLinks.astro";
+import { dictionaries, person } from "@/lib/dictionaries";
+import type { Lang } from "@/lib/systems";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { contact } = dictionaries[lang];
+---
+
+<footer id="contact" class="contact">
+  <div>
+    <h2>{contact.title}</h2>
+    <p>{contact.availability}</p>
+    <p><a class="email" href={`mailto:${person.email}`}>{person.email}</a></p>
+    <CopyEmail lang={lang} />
+    <ProfileLinks lang={lang} />
+  </div>
+  <MessageForm lang={lang} />
+</footer>

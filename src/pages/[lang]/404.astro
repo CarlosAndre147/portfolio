@@ -1,22 +1,27 @@
 ---
 import type { InferGetStaticPropsType } from "astro";
+import ProjectPlan from "@/components/ProjectPlan.astro";
 import Base from "@/layouts/Base.astro";
-import { langPaths } from "@/lib/paths";
+import { langPaths } from "@/lib/cases";
+import { dictionaries } from "@/lib/dictionaries";
 
 export const getStaticPaths = langPaths;
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
-const { dict } = Astro.props;
-const { ui, lang } = dict;
+const { lang } = Astro.props;
+const { ui, nav } = dictionaries[lang];
 ---
 
-<Base dict={dict}>
+<Base lang={lang}>
   <Fragment slot="head">
-    <title>{ui.notFoundTitle}</title>
+    <title>{ui.notFound}</title>
     <meta name="robots" content="noindex" />
   </Fragment>
   <main id="content" class="lost">
-    <h1>{ui.notFoundTitle}</h1>
-    <a data-stripe class="pill" href={`/${lang}`}>{ui.notFoundLink}</a>
+    <h1>{ui.notFound}</h1>
+    <p><a class="button" href={`/${lang}`}>{ui.goHome}</a></p>
+    <nav class="big-plan" aria-label={nav.projects}>
+      <ProjectPlan lang={lang} />
+    </nav>
   </main>
 </Base>

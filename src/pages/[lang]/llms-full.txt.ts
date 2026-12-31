@@ -1,8 +1,8 @@
 import type { APIRoute, InferGetStaticPropsType } from "astro";
+import { langPaths } from "@/lib/cases";
 import { llmsFull, textResponse } from "@/lib/markdown";
-import { langPaths } from "@/lib/paths";
 
 export const getStaticPaths = langPaths;
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
-export const GET: APIRoute<Props> = ({ props }) => textResponse(llmsFull(props.dict), "plain");
+export const GET: APIRoute<Props> = ({ props }) => textResponse(llmsFull(props.lang), "plain");

@@ -1,23 +1,24 @@
-import { getDictionary } from "@/lib/dictionaries";
+import { casesIn } from "@/lib/cases";
 import { lastModified } from "@/lib/modified";
-import { absoluteUrl, alternateLanguages, pagePath, supportedLanguages } from "@/lib/seo";
+import { absoluteUrl, alternateLanguages, pagePath } from "@/lib/seo";
+import { langs } from "@/lib/systems";
 
 export function GET() {
-  const urls = supportedLanguages.flatMap((lang) => {
-    const dict = getDictionary(lang);
-    return [undefined, ...dict.projects].map((project) => {
-      const date = lastModified(dict, project);
+  const urls = langs.flatMap((lang) =>
+    [undefined, ...casesIn(lang)].map((item) => {
+      const path = pagePath(lang, item);
+      const date = lastModified(path);
       return [
         "<url>",
-        `<loc>${absoluteUrl(pagePath(lang, project))}</loc>`,
-        ...Object.entries(alternateLanguages(project)).map(
+        `<loc>${absoluteUrl(path)}</loc>`,
+        ...Object.entries(alternateLanguages(item)).map(
           ([code, url]) => `<xhtml:link rel="alternate" hreflang="${code}" href="${url}" />`,
         ),
         ...(date ? [`<lastmod>${date}</lastmod>`] : []),
         "</url>",
       ].join("\n");
-    });
-  });
+    }),
+  );
   return new Response(
     [
       '<?xml version="1.0" encoding="UTF-8"?>',

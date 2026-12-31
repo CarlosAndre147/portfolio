@@ -1,0 +1,82 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import { render } from "astro:content";
+import Contact from "@/components/Contact.astro";
+import Drawing from "@/components/Drawing.astro";
+import Header from "@/components/Header.astro";
+import PageHead from "@/components/PageHead.astro";
+import ProjectPlan from "@/components/ProjectPlan.astro";
+import Base from "@/layouts/Base.astro";
+import { casePaths, findCase } from "@/lib/cases";
+import { dictionaries } from "@/lib/dictionaries";
+
+export const getStaticPaths = casePaths;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { item } = Astro.props;
+const { data, lang, system, entry } = item;
+const { page } = dictionaries[lang];
+const { Content } = await render(entry);
+---
+
+<Base lang={lang}>
+  <PageHead slot="head" lang={lang} item={item} />
+  <Header lang={lang} item={item} />
+  <main id="content">
+    <article class="case">
+      <div class="case-head">
+        <h1>{data.title}</h1>
+        <p class="summary">{data.summary}</p>
+        <p>{data.role}</p>
+        {
+          data.links.length > 0 && (
+            <ul class="links">
+              {data.links.map(({ label, url }) => (
+                <li>
+                  <a class="button" href={url}>
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+      <div class="case-drawing">
+        <Drawing system={system} lang={lang} description={data.drawing} />
+        <ul class="stack">
+          {data.stack.map((name) => <li>{name}</li>)}
+        </ul>
+      </div>
+      <div class="prose">
+        <Content />
+      </div>
+    </article>
+
+    {
+      data.doors.length > 0 && (
+        <section class="doors">
+          <h2>{page.doors}</h2>
+          <ul>
+            {data.doors.map(({ to, text }) => {
+              const other = findCase(lang, to);
+              return (
+                <li>
+                  <h3>
+                    <a href={other.path}>{other.data.title}</a>
+                  </h3>
+                  <p>{text}</p>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )
+    }
+
+    <nav class="big-plan" aria-label={page.others}>
+      <ProjectPlan lang={lang} current={system} />
+    </nav>
+  </main>
+  <Contact lang={lang} />
+</Base>

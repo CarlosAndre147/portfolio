@@ -1,89 +1,73 @@
 ---
-import StripeButton from "./StripeButton.astro";
-import type { Dictionary } from "@/lib/dictionaries/types";
+import { dictionaries } from "@/lib/dictionaries";
+import type { Lang } from "@/lib/systems";
 
 interface Props {
-  ui: Dictionary["ui"];
+  lang: Lang;
 }
 
-const { ui } = Astro.props;
+const { ui } = dictionaries[Astro.props.lang];
 ---
 
-<div class="write">
-  <button type="button" class="write-toggle" aria-expanded="false" aria-controls="write-form">
-    {ui.openForm}
-    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
-      <path d="M10 3V17"></path>
-      <path d="M3 10H17"></path>
-    </svg>
-  </button>
-  <div id="write-form" class="write-fold" data-open="false" inert>
-    <form data-error={ui.formError} data-no-config={ui.formNoConfig} data-sent={ui.formSent}>
-      <label for="write-name">{ui.formName}</label>
-      <input id="write-name" name="name" autocomplete="name" required />
-      <label for="write-email">{ui.formEmail}</label>
-      <input id="write-email" name="email" type="email" autocomplete="email" required />
-      <label for="write-message">{ui.formMessage}</label>
-      <textarea id="write-message" name="message" rows="4" required></textarea>
-      <StripeButton type="submit" busy={ui.formSending} done={ui.formSent}>{ui.formSend}</StripeButton>
-      <p class="write-status" role="status"></p>
-    </form>
+<form
+  class="message"
+  data-send={ui.send}
+  data-sending={ui.sending}
+  data-sent={ui.sent}
+  data-error={ui.sendError}
+  data-off={ui.formOff}
+>
+  <div>
+    <label for="message-name">{ui.name}</label>
+    <input id="message-name" name="name" autocomplete="name" required />
   </div>
-</div>
+  <div>
+    <label for="message-email">{ui.email}</label>
+    <input id="message-email" name="email" type="email" autocomplete="email" required />
+  </div>
+  <div class="wide">
+    <label for="message-text">{ui.message}</label>
+    <textarea id="message-text" name="message" rows="5" required></textarea>
+  </div>
+  <div class="wide send">
+    <button type="submit" class="button">{ui.send}</button>
+    <p role="status"></p>
+  </div>
+</form>
 
 <script>
-  import { burst } from "@/lib/burst";
-  import { setButtonState } from "@/lib/stripe-button";
-
-  const toggle = document.querySelector<HTMLButtonElement>(".write-toggle")!;
-  const fold = document.querySelector<HTMLElement>(".write-fold")!;
-  const form = fold.querySelector("form")!;
-  const send = form.querySelector<HTMLButtonElement>(".btn")!;
-  const status = form.querySelector(".write-status")!;
-  let timer = 0;
-
-  toggle.addEventListener("click", () => {
-    const open = fold.inert;
-    fold.inert = !open;
-    fold.dataset.open = toggle.ariaExpanded = String(open);
-    if (open) window.setTimeout(() => form.querySelector("input")?.focus(), 60);
-  });
+  const form = document.querySelector<HTMLFormElement>(".message")!;
+  const button = form.querySelector("button")!;
+  const status = form.querySelector('[role="status"]')!;
+  const { send = "", sending = "", sent = "", error = "", off = "" } = form.dataset;
+  let busy = false;
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (send.dataset.state === "busy") return;
-    const { error = "", noConfig = "", sent = "" } = form.dataset;
-    status.textContent = "";
+    if (busy) return;
 
     const serviceId = import.meta.env.PUBLIC_EMAILJS_SERVICE_ID;
     const templateId = import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID;
     const publicKey = import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY;
     if (!serviceId || !templateId || !publicKey) {
-      status.textContent = noConfig;
+      status.textContent = off;
       return;
     }
 
-    window.clearTimeout(timer);
-    setButtonState(send, "busy");
+    busy = true;
+    status.textContent = "";
+    button.textContent = sending;
+    button.ariaDisabled = "true";
     try {
       const { default: emailjs } = await import("@emailjs/browser");
       await emailjs.sendForm(serviceId, templateId, form, publicKey);
       form.reset();
-      setButtonState(send, "done");
-      // The button already shows it was sent. This notice is for screen readers.
-      const note = document.createElement("span");
-      note.className = "sr-only";
-      note.textContent = sent;
-      status.replaceChildren(note);
-      const box = send.getBoundingClientRect();
-      burst(box.left + box.width / 2, box.top + box.height / 2);
-      timer = window.setTimeout(() => {
-        setButtonState(send, "idle");
-        status.textContent = "";
-      }, 3200);
+      status.textContent = sent;
     } catch {
-      setButtonState(send, "idle");
       status.textContent = error;
     }
+    button.textContent = send;
+    button.ariaDisabled = null;
+    busy = false;
   });
 </script>

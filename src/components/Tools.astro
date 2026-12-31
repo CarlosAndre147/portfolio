@@ -1,0 +1,45 @@
+---
+import { casesIn, technologies } from "@/lib/cases";
+import { dictionaries } from "@/lib/dictionaries";
+import { sentenceList } from "@/lib/markdown";
+import { widePlan } from "@/lib/plan";
+import type { Lang } from "@/lib/systems";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { tools } = dictionaries[lang];
+const { rooms, walls, width, height } = widePlan;
+const room = Object.fromEntries(rooms.map((item) => [item.id, item]));
+---
+
+{/* One small plan for each technology, with the rooms that use it filled in. */}
+<section class="tools">
+  <h2>{tools.title}</h2>
+  <svg class="defs" width="0" height="0" aria-hidden="true">
+    <symbol id="plan-walls" viewBox={`-8 -8 ${width + 16} ${height + 16}`}>
+      {walls.map(({ d }) => <path d={d} />)}
+    </symbol>
+  </svg>
+  <ul>
+    {
+      technologies(casesIn(lang)).map(({ name, cases }) => (
+        <li>
+          <svg viewBox={`-8 -8 ${width + 16} ${height + 16}`} width="150" height="77" aria-hidden="true">
+            {cases.map(({ system }) => {
+              const { x, y, w, h } = room[system];
+              return <rect x={x} y={y} width={w} height={h} />;
+            })}
+            <use href="#plan-walls" x="-8" y="-8" width={width + 16} height={height + 16} />
+          </svg>
+          <span>{name}</span>
+          <span class="sr-only">
+            {tools.usedIn(sentenceList(lang, cases.map(({ data }) => data.title)))}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</section>

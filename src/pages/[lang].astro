@@ -1,86 +1,80 @@
 ---
 import type { InferGetStaticPropsType } from "astro";
-import ClosingRibbon from "@/components/ClosingRibbon.astro";
+import Contact from "@/components/Contact.astro";
 import CopyEmail from "@/components/CopyEmail.astro";
 import Header from "@/components/Header.astro";
-import HeroRibbon from "@/components/HeroRibbon.astro";
-import MessageForm from "@/components/MessageForm.astro";
 import PageHead from "@/components/PageHead.astro";
-import ProjectRow from "@/components/ProjectRow.astro";
-import Systems from "@/components/Systems.astro";
+import ProfileLinks from "@/components/ProfileLinks.astro";
+import ProjectPlan from "@/components/ProjectPlan.astro";
+import Tools from "@/components/Tools.astro";
 import Base from "@/layouts/Base.astro";
-import { langPaths } from "@/lib/paths";
+import { casesIn, langPaths } from "@/lib/cases";
+import { dictionaries, person } from "@/lib/dictionaries";
+import { ownSystems } from "@/lib/systems";
 
 export const getStaticPaths = langPaths;
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
-const { dict } = Astro.props;
-const { person, abilities, projects, about, contact, nav, ui } = dict;
-
-/** The timeline skips teal so that two similar shades do not touch. */
-const YEAR_COLORS = [0, 1, 2, 4];
+const { lang } = Astro.props;
+const { intro, nav, projects, about } = dictionaries[lang];
+const cases = casesIn(lang);
+const groups = [
+  { title: projects.atWork, items: cases.filter(({ system }) => !ownSystems.includes(system)) },
+  { title: projects.own, items: cases.filter(({ system }) => ownSystems.includes(system)) },
+];
 ---
 
-<Base dict={dict}>
-  <PageHead slot="head" dict={dict} />
-  <Header dict={dict} />
+<Base lang={lang}>
+  <PageHead slot="head" lang={lang} />
+  <Header lang={lang} />
   <main id="content">
-    <div class="home-top">
-      <HeroRibbon />
-      <div class="hero" data-hero>
-        <h1>{person.nameLines[0]} <br />{person.nameLines[1]}</h1>
-        <div class="hero-foot">
-          <p>{person.sentence}</p>
-          <div class="hero-links">
-            <CopyEmail
-              email={person.email}
-              label={ui.copyEmail}
-              copiedLabel={ui.emailCopied}
-              showAddress
-            />
-            <a class="pill" href={person.cv} target="_blank" rel="noopener noreferrer">{ui.resume}</a>
-            <a class="plain" href={person.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a class="plain" href={person.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          </div>
+    <div class="hero">
+      <h1>{person.nameLines[0]} <br />{person.nameLines[1]}</h1>
+      <div>
+        <p>{intro}</p>
+        <div class="hero-links">
+          <CopyEmail lang={lang} />
+          <ProfileLinks lang={lang} />
         </div>
       </div>
-      <section id="what" class="abilities" aria-label={nav.what}>
-        <ul data-abilities>
-          {
-            abilities.map(({ title, text }) => (
-              <li>
-                <h2>{title}</h2>
-                <p>{text}</p>
-              </li>
-            ))
-          }
-        </ul>
-      </section>
     </div>
 
-    <section id="projects" class="projects" aria-label={nav.projects}>
-      {projects.map((project) => <ProjectRow project={project} dict={dict} />)}
-    </section>
+    <nav class="big-plan" aria-label={nav.projects}>
+      <ProjectPlan lang={lang} />
+    </nav>
 
-    <Systems dict={dict} />
+    <div id="projects" class="projects">
+      {
+        groups.map(({ title, items }) => (
+          <section>
+            <h2>{title}</h2>
+            <ul>
+              {items.map(({ data, path }) => (
+                <li>
+                  <h3>
+                    <a href={path}>{data.title}</a>
+                  </h3>
+                  <p>{data.summary}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+
+    <Tools lang={lang} />
 
     <section id="about" class="about">
       <h2>{about.title}</h2>
-      <div class="about-intro">
-        <p>{about.text}</p>
-        <img
-          src={person.avatar}
-          alt={person.name}
-          width="512"
-          height="512"
-          loading="lazy"
-          decoding="async"
-        />
+      <div class="about-text">
+        {about.paragraphs.map((text) => <p>{text}</p>)}
       </div>
+      <img src={person.avatar} alt={person.name} width="512" height="512" loading="lazy" decoding="async" />
       <ol class="years">
         {
-          about.years.map(({ year, text }, i) => (
-            <li style={`--c:var(--c${YEAR_COLORS[i]})`}>
+          about.years.map(({ year, text }) => (
+            <li>
               <h3>{year}</h3>
               <p>{text}</p>
             </li>
@@ -89,21 +83,5 @@ const YEAR_COLORS = [0, 1, 2, 4];
       </ol>
     </section>
   </main>
-
-  <footer id="contact" class="contact">
-    <h2>{contact.title}</h2>
-    <CopyEmail
-      email={person.email}
-      label={ui.copyEmail}
-      copiedLabel={ui.emailCopied}
-      class="btn-large"
-    />
-    <MessageForm ui={ui} />
-    <ClosingRibbon />
-    <nav class="contact-links" aria-label={nav.contact}>
-      <a href={person.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href={person.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href={person.cv} target="_blank" rel="noopener noreferrer">{ui.resume}</a>
-    </nav>
-  </footer>
+  <Contact lang={lang} />
 </Base>

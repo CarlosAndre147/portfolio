@@ -1,0 +1,87 @@
+---
+import { drawings, DRAWING_WIDTH, type Label } from "@/lib/drawings";
+import { holeOf, leafOf } from "@/lib/plan";
+import type { Lang, SystemId } from "@/lib/systems";
+
+interface Props {
+  system: SystemId;
+  lang: Lang;
+  /** What the drawing shows, for whoever cannot see it. */
+  description: string;
+}
+
+const { system, lang, description } = Astro.props;
+const { height, rooms, openings, checks = [], flows, people = [], texts } = drawings[system];
+const WALL = 7;
+const NAME = 17;
+const NOTE = 15;
+
+const lines = (label?: Label) => label?.[lang].split("|") ?? [];
+
+/** The arrow at the end of a line, pointing the way the last piece goes. */
+function arrow(points: [number, number][]): string {
+  const [[ax, ay], [bx, by]] = points.slice(-2);
+  const [dx, dy] = [Math.sign(bx - ax), Math.sign(by - ay)];
+  const back = [bx - dx * 11, by - dy * 11];
+  return `M${bx} ${by}L${back[0] - dy * 6.5} ${back[1] - dx * 6.5}L${back[0] + dy * 6.5} ${back[1] + dx * 6.5}Z`;
+}
+
+/** The line stops inside the arrow, so its square end does not show past the tip. */
+function track(points: [number, number][], open = false): string {
+  const last = points.length - 1;
+  const [[ax, ay], [bx, by]] = points.slice(-2);
+  const short: [number, number] = [bx - Math.sign(bx - ax) * 9, by - Math.sign(by - ay) * 9];
+  return points.map((point, i) => `${i ? "L" : "M"}${(i === last && !open ? short : point).join(" ")}`).join("");
+}
+---
+
+<svg
+  class="drawing"
+  viewBox={`0 0 ${DRAWING_WIDTH} ${height}`}
+  width={DRAWING_WIDTH}
+  height={height}
+  role="img"
+  aria-label={description}
+>
+  {rooms.map(({ x, y, w, h }) => <rect class="floor" x={x} y={y} width={w} height={h} />)}
+  <g class="walls" stroke-width={WALL}>
+    {rooms.map(({ x, y, w, h, kind = "stays" }) => <rect class={kind} x={x} y={y} width={w} height={h} />)}
+    {
+      rooms.map(
+        ({ x, y, w, h, kind }) =>
+          kind === "gone" && <rect class="gone-core" x={x} y={y} width={w} height={h} stroke-width={WALL - 2.5} />,
+      )
+    }
+  </g>
+  {[...openings, ...checks].map((opening) => <rect class="hole" {...holeOf(opening, WALL)} />)}
+  {checks.map((door) => <path class="leaf" d={leafOf(door)} />)}
+  {
+    flows.map(({ points, dashed, open }) => (
+      <>
+        <path class:list={["flow", { dashed }]} d={track(points, open)} />
+        {!open && <path class="arrow" d={arrow(points)} />}
+      </>
+    ))
+  }
+  {people.map(({ x, y, chosen }) => <circle class:list={["person", { chosen }]} cx={x} cy={y} r="10" />)}
+  {
+    texts.map(({ x, y, name, note, anchor }) => {
+      const names = lines(name);
+      const start = names.length ? y + (names.length - 1) * NAME * 1.15 + NOTE * 1.45 : y;
+      return (
+        <g text-anchor={anchor}>
+          {names.map((line, i) => (
+            <text class="name" font-size={NAME} x={x} y={y + i * NAME * 1.15}>
+              {line}
+            </text>
+          ))}
+          {lines(note).map((line, i) => (
+            <text class="note" font-size={NOTE} x={x} y={start + i * NOTE * 1.28}>
+              {line}
+            </text>
+          ))}
+        </g>
+      );
+    })
+  }
+</svg>

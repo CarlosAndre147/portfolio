@@ -1,33 +1,34 @@
 ---
-import type { Dictionary, Project } from "@/lib/dictionaries/types";
+import type { Case } from "@/lib/cases";
+import { dictionaries, person } from "@/lib/dictionaries";
 import { absoluteUrl, alternateLanguages, pagePath, shareImage } from "@/lib/seo";
 import { structuredData } from "@/lib/structured-data";
+import type { Lang } from "@/lib/systems";
 
 interface Props {
-  dict: Dictionary;
-  project?: Project;
+  lang: Lang;
+  item?: Case;
 }
 
-const { dict, project } = Astro.props;
-const { person, meta, lang, locale } = dict;
-const title = project ? `${project.title} | ${person.name}` : meta.title;
-const description = project ? project.summary : meta.description;
-const url = absoluteUrl(pagePath(lang, project));
-const image = shareImage(lang, project);
+const { lang, item } = Astro.props;
+const dict = dictionaries[lang];
+const title = item ? `${item.data.title} | ${person.name}` : dict.title;
+const description = item ? item.data.summary : dict.description;
+const url = absoluteUrl(pagePath(lang, item));
+const image = shareImage(lang, item);
 const { GOOGLE_SITE_VERIFICATION, BING_SITE_VERIFICATION } = import.meta.env;
 // Escaping "<" keeps the copy from closing the script tag.
-const json = JSON.stringify(structuredData(dict, project)).replaceAll("<", "\\u003c");
+const json = JSON.stringify(structuredData(lang, item)).replaceAll("<", "\\u003c");
 ---
 
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="author" href={absoluteUrl(pagePath(lang))} />
 <meta name="author" content={person.name} />
-<meta name="creator" content={person.name} />
 <meta name="robots" content="max-video-preview:-1, max-image-preview:large, max-snippet:-1" />
 <link rel="canonical" href={url} />
 {
-  Object.entries(alternateLanguages(project)).map(([hreflang, href]) => (
+  Object.entries(alternateLanguages(item)).map(([hreflang, href]) => (
     <link rel="alternate" hreflang={hreflang} href={href} />
   ))
 }
@@ -38,18 +39,16 @@ const json = JSON.stringify(structuredData(dict, project)).replaceAll("<", "\\u0
 <meta property="og:description" content={description} />
 <meta property="og:url" content={url} />
 <meta property="og:site_name" content={person.name} />
-<meta property="og:locale" content={locale} />
+<meta property="og:locale" content={dict.locale} />
+<meta property="og:locale:alternate" content={dictionaries[lang === "pt" ? "en" : "pt"].locale} />
+<meta property="og:type" content={item ? "article" : "website"} />
 <meta property="og:image" content={image} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content={title} />
-<meta property="og:locale:alternate" content={lang === "pt" ? "en_US" : "pt_BR"} />
-<meta property="og:type" content={project ? "article" : "website"} />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={image} />
 <meta name="twitter:image:alt" content={title} />
-<meta name="twitter:image:width" content="1200" />
-<meta name="twitter:image:height" content="630" />
 <script is:inline type="application/ld+json" set:html={json} />

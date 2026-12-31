@@ -1,17 +1,17 @@
-import { getDictionary } from "@/lib/dictionaries";
+import { dictionaries, person } from "@/lib/dictionaries";
 
 export function GET() {
-  const { person, meta, htmlLang } = getDictionary("pt");
+  const { description, htmlLang } = dictionaries.pt;
   const manifest = {
     id: "/",
     name: person.name,
-    short_name: person.nameLines[0],
-    description: meta.description,
+    short_name: person.shortName,
+    description,
     lang: htmlLang,
     start_url: "/",
     display: "standalone",
-    background_color: "#eef2ea",
-    theme_color: "#0c6b4a",
+    background_color: "#e6ebee",
+    theme_color: "#0c2a4d",
     icons: [
       { src: "/icon.svg", sizes: "any", type: "image/svg+xml" },
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },

@@ -1,17 +1,19 @@
 ---
 import "../styles/global.css";
-import font from "../fonts/google-sans-flex.woff2?url";
-import type { Dictionary } from "@/lib/dictionaries/types";
+import font from "../fonts/archivo.woff2?url";
+import { dictionaries } from "@/lib/dictionaries";
+import type { Lang } from "@/lib/systems";
 
 interface Props {
-  dict: Dictionary;
+  lang: Lang;
 }
 
-const { ui, htmlLang, lang } = Astro.props.dict;
+const { lang } = Astro.props;
+const { ui, htmlLang } = dictionaries[lang];
 
-// Hovering a link downloads the other page ahead of time.
+// Pointing at a link downloads the other page ahead of time.
 const speculation = JSON.stringify({
-  prefetch: [{ where: { selector_matches: "a[data-stripe]" }, eagerness: "moderate" }],
+  prefetch: [{ where: { href_matches: "/*", not: { href_matches: "/*.pdf" } }, eagerness: "moderate" }],
 });
 ---
 
@@ -20,119 +22,49 @@ const speculation = JSON.stringify({
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#e6ebee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c2a4d" media="(prefers-color-scheme: dark)" />
     <script is:inline>
-      // Runs before the first paint so the page does not flash in the wrong theme
-      // or show up uncovered when the previous one left behind the stripes.
+      // Runs before the first paint, so the page does not flash in the wrong theme.
       (function () {
         const root = document.documentElement;
+        root.classList.add("js");
         let theme;
         try {
           theme = localStorage.getItem("theme");
-          if (sessionStorage.getItem("covered")) root.dataset.covered = "";
-          sessionStorage.removeItem("covered");
         } catch {
           // Private browsing may block storage.
         }
-        if (theme !== "light" && theme !== "dark")
-          theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        root.dataset.theme = theme;
+        if (theme === "light" || theme === "dark") root.dataset.theme = theme;
       })();
     </script>
     <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
-    <meta name="theme-color" content="#eef2ea" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#081f1a" media="(prefers-color-scheme: dark)" />
-    <meta name="color-scheme" content="light dark" />
     <slot name="head" />
     <link rel="describedby" type="text/plain" href={`/${lang}/llms.txt`} />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" type="image/x-icon" />
     <link rel="icon" href="/icon.svg" sizes="any" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-icon.png" sizes="180x180" type="image/png" />
-    <noscript>
-      <style is:inline>
-        .art {
-          --off: 0;
-          --late: 1;
-        }
-      </style>
-    </noscript>
     <script is:inline type="speculationrules" set:html={speculation} />
   </head>
   <body>
     <a class="skip" href="#content">{ui.skip}</a>
     <slot />
-    <div class="curtain" aria-hidden="true">
-      {[0, 1, 2, 3, 4].map((i) => <i style={`background:var(--c${i})`} />)}
-    </div>
   </body>
 </html>
 
 <script>
-  import { EASE_IN_OUT, prefersReducedMotion } from "@/lib/motion";
   import { readPlace, restorePlace } from "@/lib/place";
 
-  /* Links with data-stripe change pages while the stripes cover the screen. The page
-     being left closes the stripes and leaves a note, and the next one opens them. */
-
-  const root = document.documentElement;
-  const bands = Array.from(document.querySelectorAll<HTMLElement>(".curtain i"));
-  let covered = "covered" in root.dataset;
-
-  function move(from: string, to: string, origin: string) {
-    return bands.map((band, i) => {
-      band.style.transformOrigin = origin;
-      return band.animate([{ transform: from }, { transform: to }], {
-        duration: 380,
-        delay: i * 40,
-        easing: EASE_IN_OUT,
-        fill: "both",
-      });
-    });
-  }
-
-  function uncover() {
-    if (!covered) return;
-    covered = false;
-    move("scaleX(1)", "scaleX(0)", "100% 50%");
-    delete root.dataset.covered;
-  }
-
-  function remember(key: string, value: string) {
+  /* The language link opens the other page at the section being read. */
+  document.querySelector("[data-keep-place]")?.addEventListener("click", () => {
+    const place = readPlace();
     try {
-      sessionStorage.setItem(key, value);
+      if (place) sessionStorage.setItem("place", JSON.stringify(place));
     } catch {
-      // Without storage the new page opens at the top and without the stripes.
+      // Without storage the other page opens at the top.
     }
-  }
-
-  document.addEventListener("click", (event) => {
-    const link = (event.target as Element).closest<HTMLAnchorElement>("a[data-stripe]");
-    const newTab = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
-    if (!link || event.defaultPrevented || event.button !== 0 || newTab) return;
-
-    const leave = () => {
-      const place = "keepPlace" in link.dataset && readPlace();
-      if (place) remember("place", JSON.stringify(place));
-    };
-    if (prefersReducedMotion()) return leave();
-
-    event.preventDefault();
-    if (covered) return;
-    covered = true;
-    const navigate = () => {
-      leave();
-      remember("covered", "1");
-      location.href = link.href;
-      // If the page never arrives, the screen must not stay stuck behind the stripes.
-      window.setTimeout(uncover, 5000);
-    };
-    const last = move("scaleX(0)", "scaleX(1)", "0% 50%")[bands.length - 1];
-    last.finished.then(navigate, navigate);
-  });
-
-  // The browser's Back button restores the page as it was left, still covered.
-  window.addEventListener("pageshow", (event) => {
-    if (event.persisted) uncover();
   });
 
   try {
@@ -142,5 +74,4 @@ const speculation = JSON.stringify({
   } catch {
     // Without storage there is no saved reading position.
   }
-  uncover();
 </script>
