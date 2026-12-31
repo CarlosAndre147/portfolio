@@ -53,8 +53,8 @@ While it loads, the text uses Arial adjusted to the same metrics, and nothing mo
 The two PDFs offered on the site come from the files in [`resume`](../resume), written in LaTeX. The site build does not generate them. After changing the text, build the PDFs with [Tectonic](https://tectonic-typesetting.github.io) and include both in the commit.
 
 ```bash
-tectonic -X compile resume/pt.tex -o public && mv public/pt.pdf public/carlos_andre_cv.pdf
-tectonic -X compile resume/en.tex -o public && mv public/en.pdf public/cv_carlos_andre.pdf
+tectonic -X compile resume/pt.tex -o public && mv public/pt.pdf public/Carlos-Andre-de-Almeida-Curriculo.pdf
+tectonic -X compile resume/en.tex -o public && mv public/en.pdf public/Carlos-Andre-de-Almeida-Resume.pdf
 ```
 
 ## Security

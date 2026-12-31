@@ -5,45 +5,50 @@
 \begin{document}
 
 \header{Carlos André de Almeida}{Desenvolvedor Full Stack}
-\field{Localização:}{São João del-Rei, MG (disponível para trabalho remoto e mudança)}\\
-\field{E-mail:}{\href{mailto:carlosandrealmeida139@gmail.com}{carlosandrealmeida139@gmail.com}}\quad
-\field{Site:}{\url{https://carlosandrealmeida.dev}}\\
-\field{LinkedIn:}{\url{https://linkedin.com/in/carlosandre147}}\quad
-\field{GitHub:}{\url{https://github.com/CarlosAndre147}}
+São João del-Rei, MG. Remoto, ou mudança para Belo Horizonte ou São Paulo.\\
+\href{mailto:carlosandrealmeida139@gmail.com}{carlosandrealmeida139@gmail.com}\quad
+\href{https://carlosandrealmeida.dev}{carlosandrealmeida.dev}\\
+\href{https://linkedin.com/in/carlosandre147}{linkedin.com/in/carlosandre147}\quad
+\href{https://github.com/CarlosAndre147}{github.com/CarlosAndre147}
 
 \section{Resumo}
-Desenvolvedor full stack com 3 anos de experiência construindo e mantendo produtos SaaS em produção com TypeScript, Node.js, NestJS, React e Next.js. Construí do zero a principal plataforma de vendas de uma empresa de tecnologia imobiliária, que sigo mantendo e evoluindo, atuando em banco de dados, infraestrutura AWS, backend, frontend e integrações. Aprendo rápido e tenho facilidade com novas tecnologias e regras de negócio complexas. Busco uma vaga full stack em que eu possa levar funcionalidades da ideia até a produção.
+Desenvolvedor full stack com 3 anos de experiência construindo e mantendo produtos SaaS em produção com TypeScript, Node.js, NestJS, React e Next.js. Comecei e escrevi a maior parte do backend de uma plataforma de CRM, vendas e financeiro usada por mais de 200 pessoas, e criei um jogo com mais de 300 jogadores por mês.
 
 \section{Experiência}
-\job{Desenvolvedor Full Stack}{Dez 2023 – Atual}{Dataclix}{São João del-Rei, MG}
+\job{Desenvolvedor Full Stack}{Dez 2023 – Atual}{DataClix}{São João del-Rei, MG}
+\about{Fábrica de software com três desenvolvedores, que faz sistemas de gestão para o mercado imobiliário e outros setores. Onde sou o desenvolvedor principal, decido a arquitetura e respondo direto ao dono.}
 \begin{points}
-  \item \textbf{Plataforma de vendas para incorporadoras:} projetei e desenvolvi do zero uma plataforma multitenant que reúne CRM (gestão de relacionamento com clientes), sistema de vendas de unidades e painel ERP (gestão empresarial). Incorporadoras e suas imobiliárias parceiras a utilizam para vender as unidades dos empreendimentos, com espelho de vendas, propostas, contratos com assinatura eletrônica, cobrança pós-venda, relatórios de vendas e aplicativo para os compradores acompanharem a obra e acessarem boletos. Sigo responsável pela manutenção e evolução da plataforma em produção.
-  \item \textbf{Integrações com WhatsApp e IA:} integrei a API do WhatsApp Business (Meta) para que os corretores conversem com os leads dentro do CRM, e desenvolvi um chatbot multimodal com IA usando AWS Bedrock em que o corretor atualiza os leads por texto, áudio ou imagem: o chatbot transcreve áudios, interpreta imagens, entende a solicitação e atualiza o lead no CRM automaticamente, reduzindo o trabalho manual.
-  \item \textbf{Migração de legado:} liderei a migração de um sistema de gestão imobiliária legado em PHP, sem padrões de manutenção, para NestJS e Next.js, conectado a um site público onde os clientes consultam imóveis e falam com a imobiliária, tornando o sistema escalável, testável e mais fácil de evoluir.
-  \item \textbf{Infraestrutura e segurança:} gerencio a infraestrutura na AWS (EC2, RDS, S3) com Docker, configurei pipelines de integração e entrega contínuas (CI/CD) com GitHub Actions e conduzi uma revisão de segurança do backend NestJS, cobrindo guards de autenticação, isolamento de dados entre clientes, segredos e CORS.
-  \item \textbf{Plataforma de psicologia online:} assumi um projeto inacabado de cliente e entreguei refatoração e novas funcionalidades de sessões online, agendamento e pagamentos, levando o sistema a um estado estável em produção (Java e Vue.js).
-  \item Participo de todo o ciclo de desenvolvimento, do levantamento de requisitos e arquitetura até deploy e manutenção, com code review e práticas ágeis (Scrum, Kanban).
+  \item Comecei em 2024 o backend de uma plataforma de vendas para incorporadoras (CRM, vendas e financeiro) e escrevi a maior parte da API REST em NestJS, Prisma e MySQL. Mais de 200 pessoas usam a plataforma.
+  \item Sou quem mais contribui nos três frontends Next.js e trabalho no app dos compradores (React Native).
+  \item Escrevi a maior parte do backend financeiro, multitenant com um banco por incorporadora, que emite boletos pelas APIs de cinco bancos com chave de idempotência e trava contra cobrança em dobro.
+  \item Em 2026 juntei as instalações de dois clientes numa só, com um script em TypeScript e Prisma que copiou 155 dos 161 modelos de dados entre dois bancos MySQL sem duplicar o que já existia.
+  \item Criei o servidor MCP (Model Context Protocol) da plataforma, por onde assistentes como Claude e ChatGPT consultam e alteram os dados, e um assistente de WhatsApp no Amazon Bedrock, em piloto, que registra no CRM o atendimento que o corretor conta num áudio.
+  \item Escrevi em Go a primeira versão do serviço que roteia as mensagens da API oficial do WhatsApp para vários sistemas, com outbox transacional e webhooks assinados. Está no ar desde agosto de 2026.
+  \item Em 2024 reescrevi em NestJS o backend em PHP de um sistema usado por dezenas de imobiliárias. Em 2026 fiz dele uma API multitenant em PostgreSQL e escrevi as cargas que trouxeram o banco de cada uma.
+  \item Montei os pipelines de deploy no GitHub Actions para a AWS (pm2 na Lightsail, Docker com ECR na EC2).
+  \item Por iniciativa própria, revisei o controle de acesso da API e corrigi IDOR (registros acessíveis pelo ID sem checar o dono), escalonamento de privilégio e rotas sem autenticação.
+  \item Assumi uma plataforma de terapia online em Java e Spring Boot, com frontend em Vue.js, refiz o pagamento e criei a conciliação dos pagamentos por Pix.
+  \item Desde meados de 2026 uso Claude Code e Cursor todos os dias, hoje a partir de especificação e plano escritos, com testes junto do código. Os dois anos e meio anteriores foram de código escrito à mão.
 \end{points}
 
 \section{Projetos}
-\job{Skulled – \url{https://skulled.fun}}{Em andamento}{Projeto independente}{Criador e desenvolvedor}
+\entry{Skulled (\href{https://skulled.fun}{skulled.fun})}{Dez 2025 – Atual}{projeto independente}
 \begin{points}
-  \item Projetei, desenvolvi e mantenho sozinho uma plataforma web gamificada de identificação de crânios de animais, com cartas colecionáveis e ranking global. Cuido do produto inteiro, do desenvolvimento e deploy até novas mecânicas de jogo e a comunicação com a comunidade de usuários.
+  \item Criei e mantenho um jogo de navegador de identificar animais pela foto do crânio, com mais de 300 jogadores por mês, mais de 600 espécies e 14 idiomas (Next.js, PostgreSQL).
+  \item Em dezembro de 2026 migrei o jogo da Vercel e do Supabase para uma VPS própria com Docker Compose, backup contínuo e restauração testada toda semana.
 \end{points}
-
-\section{Formação}
-\course{Tecnólogo em Análise e Desenvolvimento de Sistemas}{2022 – 2024}{Uniaméricas Descomplica}
-\course{Técnico em Informática}{2022 – 2023}{Senac}
-\course{The Complete Web Development Bootcamp}{}{Angela Yu (curso online)}
 
 \section{Competências}
 \begin{skills}
-  \item[Linguagens de programação:] TypeScript, JavaScript, SQL, Java, PHP
-  \item[Frameworks e bibliotecas:] Node.js, NestJS, React, Next.js, Prisma, Vue.js
-  \item[Bancos de dados:] PostgreSQL, MySQL, MongoDB
-  \item[Cloud e DevOps:] AWS (EC2, RDS, S3, Bedrock), Docker, GitHub Actions, Git, Linux
-  \item[Práticas:] design de APIs REST, CI/CD, arquitetura multitenant, segurança de aplicações, metodologias ágeis (Scrum, Kanban)
+  \item[Linguagens de programação:] TypeScript, JavaScript, Go, Java, SQL
+  \item[Frameworks e bibliotecas:] Node.js, NestJS, React, Next.js, React Native, Prisma, Spring Boot
+  \item[Dados e nuvem:] PostgreSQL, MySQL, AWS (EC2, Lightsail, RDS, S3, ECR), Docker, GitHub Actions, CI/CD
+  \item[IA:] Model Context Protocol (MCP), Amazon Bedrock, desenvolvimento assistido por IA (Claude Code, Cursor)
   \item[Idiomas:] Português (nativo), Inglês (intermediário avançado, CEFR B2)
 \end{skills}
+
+\section{Formação}
+\entry{Tecnólogo em Análise e Desenvolvimento de Sistemas}{2022 – 2024}{Uniaméricas Descomplica}\vspace{1pt}
+\entry{Técnico em Informática}{2022 – 2023}{Senac}
 
 \end{document}

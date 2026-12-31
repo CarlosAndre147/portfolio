@@ -20,7 +20,7 @@ export const pt: Dictionary = {
     country: "BR",
     github: "https://github.com/CarlosAndre147",
     linkedin: "https://linkedin.com/in/carlosandre147",
-    cv: "/carlos_andre_cv.pdf",
+    cv: "/Carlos-Andre-de-Almeida-Curriculo.pdf",
     avatar: "/avatar.webp",
   },
   nav: {
