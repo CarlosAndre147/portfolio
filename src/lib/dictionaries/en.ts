@@ -11,7 +11,7 @@ export const en: Dictionary = {
   city: "São João del-Rei",
   resume: { label: "Résumé in PDF", url: "/Carlos-Andre-de-Almeida-Resume.pdf" },
   intro:
-    "I am a full stack developer at DataClix, a software company in Brazil. I build the systems that property developers and real estate agencies use to sell and to charge their clients. I work mostly in TypeScript, and I take care of the database and the servers on AWS too.",
+    "I am a full stack developer in Brazil and I work at DataClix, a software company. I build the systems that property developers and real estate agencies use to sell and to charge their clients. I work mostly in TypeScript, and I take care of the database and the servers on AWS too.",
   nav: {
     label: "Main navigation",
     home: "Home page",

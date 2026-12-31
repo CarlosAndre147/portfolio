@@ -1,6 +1,7 @@
 ---
 system: skulled
 title: Skulled
+searchTitle: Skulled, a game about animal skulls
 summary: A browser game where you name the animal from a photo of its skull, with more than 300 players a month.
 role: This is my own project. I created it in December 2025 and still run it. You can play it at skulled.fun.
 room: Skulled

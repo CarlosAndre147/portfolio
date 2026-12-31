@@ -14,6 +14,8 @@ const cases = defineCollection({
   schema: z.strictObject({
     system: z.enum(systems),
     title: z.string(),
+    /** Title in search results, for a name that does not say what the project is. */
+    searchTitle: z.string().optional(),
     /** One sentence, also used in search results and in the project list. */
     summary: z.string().max(170),
     /** What was his part, since when, and how it stands today. */

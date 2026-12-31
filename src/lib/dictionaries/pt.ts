@@ -11,7 +11,7 @@ export const pt: Dictionary = {
   city: "São João del-Rei",
   resume: { label: "Currículo em PDF", url: "/Carlos-Andre-de-Almeida-Curriculo.pdf" },
   intro:
-    "Sou desenvolvedor full stack na DataClix. Trabalho quase sempre em TypeScript, do banco de dados até o servidor na AWS, em sistemas que incorporadoras e imobiliárias usam para vender e cobrar.",
+    "Sou desenvolvedor full stack na DataClix e moro em Minas Gerais. Trabalho quase sempre em TypeScript, do banco de dados até o servidor na AWS, em sistemas que incorporadoras e imobiliárias usam para vender e cobrar.",
   nav: {
     label: "Navegação principal",
     home: "Página inicial",

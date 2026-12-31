@@ -1,6 +1,7 @@
 ---
 system: mat
 title: Proxy Mat
+searchTitle: Proxy Mat, gerador de proxies de Magic
 summary: Transforma a lista de um deck de Magic num PDF de proxies em tamanho real e deixa testar o deck no navegador.
 role: Partiu do MtG Proxy Printer, de Bastien Pasdeloup. Trabalho nele desde novembro de 2026, e o código é público.
 room: Proxy Mat

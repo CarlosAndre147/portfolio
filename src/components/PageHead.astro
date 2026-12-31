@@ -12,7 +12,7 @@ interface Props {
 
 const { lang, item } = Astro.props;
 const dict = dictionaries[lang];
-const title = item ? `${item.data.title} | ${person.name}` : dict.title;
+const title = item ? `${item.data.searchTitle ?? item.data.title} | ${person.name}` : dict.title;
 const description = item ? item.data.summary : dict.description;
 const url = absoluteUrl(pagePath(lang, item));
 const image = shareImage(lang, item);

@@ -1,6 +1,7 @@
 ---
 system: skulled
 title: Skulled
+searchTitle: Skulled, jogo de identificar animais pelo crânio
 summary: Jogo de navegador de identificar animais pela foto do crânio, com mais de 300 jogadores por mês.
 role: É um projeto meu, que criei em dezembro de 2025 e mantenho desde então. Está no ar em skulled.fun.
 room: Skulled
