@@ -31,3 +31,31 @@ jobs:
       - run: npm run lint
       - run: npm run check
       - run: npm run build
+
+      # The addresses are decided by Caddy, so they are tried on the same version of the Dockerfile.
+      - name: Try the addresses
+        run: |
+          docker run --detach --name site --publish 127.0.0.1:3000:3000 \
+            --volume "$PWD/Caddyfile:/etc/caddy/Caddyfile:ro" --volume "$PWD/dist:/srv:ro" \
+            "$(sed -n 's/^FROM \(caddy:.*\)$/\1/p' Dockerfile)"
+          trap 'docker logs site' ERR
+          base=http://127.0.0.1:3000
+          curl --silent --fail --retry 20 --retry-delay 1 --retry-all-errors --output /dev/null $base/en
+          for path in /pt /pt/servidor-mcp /en/mcp-server /en/mcp-server.md /en.md /sitemap.xml /robots.txt /og/pt.png; do
+            curl --silent --show-error --fail --output /dev/null "$base$path"
+          done
+          expect() { # language, old address, new address
+            target=$(curl --silent --head --header "Accept-Language: $1" "$base$2" | tr -d '\r' | sed -n 's/^location: //Ip')
+            if [ "$target" != "$3" ]; then echo "::error::$2 redirected to '$target' instead of '$3'"; exit 1; fi
+          }
+          expect en /en/plataforma-vendas /en/sales-platform
+          expect en /en/whatsapp-ia /en/whatsapp-assistant
+          expect en /en/migracao-legado.md /en/property-management.md
+          expect en /en/psicologia-online /en/online-therapy
+          expect pt-BR /whatsapp-ia /pt/whatsapp-ia
+          expect en-US /whatsapp-ia /en/whatsapp-ia
+          expect en /en/sales-platform ""
+          for path in /en/nothing /pt/404; do
+            code=$(curl --silent --output /dev/null --write-out '%{http_code}' "$base$path")
+            if [ "$code" != 404 ]; then echo "::error::$path answered $code instead of 404"; exit 1; fi
+          done

@@ -21,6 +21,21 @@
 		default en
 	}
 
+	# The English projects used to have Portuguese addresses. This also finds the English page
+	# of any Portuguese address that arrives without a language.
+	map {path} {moved} {
+		"~^/en/plataforma-vendas(\.md)?$" "/en/sales-platform${1}"
+		"~^/en/financeiro-boletos(\.md)?$" "/en/finance-and-boletos${1}"
+		"~^/en/juncao-de-bancos(\.md)?$" "/en/merging-two-databases${1}"
+		"~^/en/servidor-mcp(\.md)?$" "/en/mcp-server${1}"
+		"~^/en/whatsapp-ia(\.md)?$" "/en/whatsapp-assistant${1}"
+		"~^/en/roteador-whatsapp(\.md)?$" "/en/whatsapp-router${1}"
+		"~^/en/migracao-legado(\.md)?$" "/en/property-management${1}"
+		"~^/en/revisao-de-acesso(\.md)?$" "/en/access-control-review${1}"
+		"~^/en/psicologia-online(\.md)?$" "/en/online-therapy${1}"
+		default ""
+	}
+
 	header {
 		X-Content-Type-Options nosniff
 		X-Frame-Options DENY
@@ -44,13 +59,16 @@
 		redir /carlos_andre_cv.pdf /Carlos-Andre-de-Almeida-Curriculo.pdf 308
 		redir /cv_carlos_andre.pdf /Carlos-Andre-de-Almeida-Resume.pdf 308
 
+		@moved not vars {moved} ""
+		redir @moved {moved}{?query} 308
+
 		# Whoever arrives at the root or a project without a language is sent to their own.
 		# The target depends on who is asking, so no cache may keep the response.
 		@root path /
 		@project {
 			path_regexp ^/[a-z0-9-]+$
 			not path /404
-			file /en{path}.html
+			file /pt{path}.html
 		}
 		header @root Cache-Control "private, no-cache"
 		header @root Vary Accept-Language

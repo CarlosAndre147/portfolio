@@ -5,7 +5,8 @@ name: Publish
 on:
   push:
     branches: [main]
-    paths-ignore: ["**.md", "docs/**", "infra/**"]
+    # Only the Markdown of the documentation, because the text of the projects is Markdown too.
+    paths-ignore: ["*.md", ".github/*.md", "docs/**", "infra/**"]
   workflow_dispatch:
 
 permissions:
