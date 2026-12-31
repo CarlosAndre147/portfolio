@@ -1,22 +1,23 @@
 ---
 import type { InferGetStaticPropsType } from "astro";
 import Contact from "@/components/Contact.astro";
-import CopyEmail from "@/components/CopyEmail.astro";
+import EmailLink from "@/components/EmailLink.astro";
 import Header from "@/components/Header.astro";
+import HeroRibbon from "@/components/HeroRibbon.astro";
 import PageHead from "@/components/PageHead.astro";
 import ProfileLinks from "@/components/ProfileLinks.astro";
-import ProjectPlan from "@/components/ProjectPlan.astro";
+import Ribbon from "@/components/Ribbon.astro";
 import Tools from "@/components/Tools.astro";
 import Base from "@/layouts/Base.astro";
 import { casesIn, langPaths } from "@/lib/cases";
 import { dictionaries, person } from "@/lib/dictionaries";
-import { ownSystems } from "@/lib/systems";
+import { mainSystems, ownSystems } from "@/lib/systems";
 
 export const getStaticPaths = langPaths;
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { lang } = Astro.props;
-const { intro, nav, projects, about } = dictionaries[lang];
+const { intro, projects, about } = dictionaries[lang];
 const cases = casesIn(lang);
 const groups = [
   { title: projects.atWork, items: cases.filter(({ system }) => !ownSystems.includes(system)) },
@@ -29,59 +30,61 @@ const groups = [
   <Header lang={lang} />
   <main id="content">
     <div class="hero">
-      <h1>{person.nameLines[0]} <br />{person.nameLines[1]}</h1>
-      <div>
+      <h1>{person.name}</h1>
+      <div class="hero-text">
         <p>{intro}</p>
-        <div class="hero-links">
-          <CopyEmail lang={lang} />
-          <ProfileLinks lang={lang} />
-        </div>
+        <p><EmailLink /></p>
+        <ProfileLinks lang={lang} />
       </div>
+      <HeroRibbon lang={lang} />
     </div>
 
-    <nav class="big-plan" aria-label={nav.projects}>
-      <ProjectPlan lang={lang} />
-    </nav>
-
-    <div id="projects" class="projects">
-      {
-        groups.map(({ title, items }) => (
-          <section>
-            <h2>{title}</h2>
-            <ul>
-              {items.map(({ data, path }) => (
-                <li>
-                  <h3>
-                    <a href={path}>{data.title}</a>
-                  </h3>
-                  <p>{data.summary}</p>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))
-      }
-    </div>
-
-    <Tools lang={lang} />
-
-    <section id="about" class="about">
-      <h2>{about.title}</h2>
-      <div class="about-text">
-        {about.paragraphs.map((text) => <p>{text}</p>)}
-      </div>
-      <img src={person.avatar} alt={person.name} width="400" height="400" loading="lazy" decoding="async" />
-      <ol class="years">
+    <div class="along">
+      <div id="projects">
         {
-          about.years.map(({ year, text }) => (
-            <li>
-              <h3>{year}</h3>
-              <p>{text}</p>
-            </li>
+          groups.map(({ title, items }) => (
+            <section class="block group">
+              <h2>{title}</h2>
+              <ul>
+                {items.map(({ data, path, system }) => (
+                  <li class:list={{ main: mainSystems.includes(system) }}>
+                    <h3 style={`view-transition-name:title-${system}`}>
+                      <a href={path}>{data.title}</a>
+                    </h3>
+                    <p>
+                      {data.summary} {data.status}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))
         }
-      </ol>
-    </section>
+      </div>
+
+      <section class="block">
+        <Tools lang={lang} />
+      </section>
+
+      <section id="about" class="block about">
+        <h2>{about.title}</h2>
+        <div class="about-text">
+          {about.paragraphs.map((text) => <p>{text}</p>)}
+        </div>
+        <img src={person.avatar} alt={person.name} width="400" height="400" loading="lazy" decoding="async" />
+        <ol class="years">
+          {
+            about.years.map(({ year, text }) => (
+              <li>
+                <h3>{year}</h3>
+                <p>{text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+      <Ribbon />
+    </div>
   </main>
-  <Contact lang={lang} />
+  <Contact lang={lang} availability />
 </Base>

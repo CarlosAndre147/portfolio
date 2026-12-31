@@ -4,8 +4,6 @@ title: Skulled
 searchTitle: Skulled, jogo de identificar animais pelo crânio
 summary: Jogo de navegador de identificar animais pela foto do crânio, com mais de 300 jogadores por mês.
 role: É um projeto meu, que criei em dezembro de 2025, fiz sozinho e mantenho desde então. Está no ar em skulled.fun.
-room: Skulled
-note: Mais de 300|jogadores por mês
 stack: [TypeScript, Next.js, React, PostgreSQL, Docker, Linux, GitHub Actions]
 drawing: O jogador chega por um túnel até o nginx, que manda para uma das duas instâncias do site. As duas usam o mesmo PostgreSQL. O pgBackRest arquiva o banco sem parar, e toda semana um banco de teste é restaurado a partir desse arquivo.
 links:

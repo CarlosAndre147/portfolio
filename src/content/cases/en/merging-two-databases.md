@@ -3,11 +3,9 @@ system: merge
 title: Merging two databases
 summary: A script that moved the data of one client into the installation of another, translating keys and reusing records that already existed.
 role: I wrote the script and merged the installations in February 2026. A colleague changed the login and the passwords, which used to work across two systems.
-room: Merging two|databases
-note: 155 of 161|models copied
 stack: [TypeScript, Prisma, MySQL]
 drawing: The source database is on the left and the target is on the right. Every record meets two questions on the way. The first is whether it already exists on the other side, and then the target record is reused. The second is whether its id is a number, and then it gets a new id and the pair goes into a map, which translates the foreign keys.
-doors:
+related:
   - to: sales
     text: Both clients already used this platform, each one in its own installation.
 ---
@@ -24,9 +22,9 @@ Some tables use text ids, which are unique in any database, so I kept them. The 
 
 ## When two records are the same
 
-Two users are the same if the e-mail is the same. Two companies are the same if the name matches after removing accents and capital letters, or if the pair is in a list that I made by hand.
+Two users are the same if the email is the same. Two companies are the same if the name matches after removing accents and capital letters, or if the pair is in a list that I made by hand.
 
-I was careful with leads. The script only joins two of them if the name, the phones and the e-mails are identical. I preferred to have one person in two records than two people mixed in one.
+I was careful with leads. The script only joins two of them if the name, the phones and the emails are identical. I preferred to have one person in two records than two people mixed in one.
 
 I did not merge the sales pipelines. The ones from the incoming client were added next to the existing ones.
 

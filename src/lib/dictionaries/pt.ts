@@ -11,29 +11,37 @@ export const pt: Dictionary = {
   city: "São João del-Rei",
   resume: { label: "Currículo em PDF", url: "/Carlos-Andre-de-Almeida-Curriculo.pdf" },
   intro:
-    "Sou desenvolvedor full stack na DataClix e moro em Minas Gerais. Trabalho quase sempre em TypeScript, do banco de dados até o servidor na AWS, em sistemas que incorporadoras e imobiliárias usam para vender e cobrar.",
+    "Sou desenvolvedor full stack em Minas Gerais. Desde dezembro de 2023 trabalho na DataClix, uma fábrica de software, em sistemas que incorporadoras e imobiliárias usam para vender e cobrar. Escrevo em TypeScript, com NestJS, React e Next.js, e cuido dos bancos MySQL e PostgreSQL e dos servidores na AWS.",
   nav: {
     label: "Navegação principal",
-    home: "Página inicial",
+    resume: "Currículo",
     projects: "Projetos",
     about: "Sobre",
     contact: "Contato",
   },
   projects: { atWork: "Na DataClix", own: "Por conta própria" },
+  layers: {
+    interface: "Interface",
+    api: "API",
+    database: "Banco de dados",
+    integrations: "Integrações",
+    server: "Servidor",
+  },
   tools: {
-    title: "O que usei em cada projeto",
+    title: "Em quantos projetos usei cada tecnologia",
     usedIn: (projects) => `Usei em ${projects}.`,
   },
   about: {
     title: "Sobre",
     paragraphs: [
-      "Moro em São João del-Rei, em Minas Gerais. A DataClix é uma fábrica de software que atende o mercado imobiliário e outros setores. Nos sistemas em que sou o desenvolvedor principal, decido a arquitetura e respondo direto ao dono.",
+      "Moro em São João del-Rei, em Minas Gerais. A DataClix atende o mercado imobiliário e outros setores. Nos sistemas em que sou o desenvolvedor principal, decido a arquitetura e respondo direto ao dono.",
       "Programo com agentes de IA todos os dias, principalmente Claude Code e Cursor. Começo pelo plano da mudança e testo antes de subir o código. Em 2026 também passei a revisar e integrar pull requests de colegas.",
+      "Meu inglês é intermediário avançado, no nível B2.",
     ],
     years: [
       {
         year: "2022",
-        text: "Entrei no técnico em informática do Senac e na faculdade de Análise e Desenvolvimento de Sistemas da Uniaméricas Descomplica.",
+        text: "Entrei no técnico em informática do Senac e no tecnólogo em Análise e Desenvolvimento de Sistemas da Uniaméricas Descomplica.",
       },
       { year: "2023", text: "Terminei o técnico e, em dezembro, comecei na DataClix." },
       {
@@ -55,7 +63,7 @@ export const pt: Dictionary = {
     availability:
       "Aceito conversar sobre vagas full stack, remotas ou com mudança dentro do Brasil, e também sobre trabalhos freelance.",
   },
-  page: { doors: "Com quais sistemas este conversa", others: "Outros projetos" },
+  page: { related: "Com quais sistemas este conversa", others: "Outros projetos" },
   ui: {
     skip: "Pular para o conteúdo",
     otherLang: "English",

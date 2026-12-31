@@ -21,8 +21,8 @@ export function pageHashes(): Record<string, string> {
         // Git may check the files out with either kind of line break.
         text: readFileSync(join(folder, name), "utf8").replaceAll("\r\n", "\n"),
       }));
-    // The home page shows the name and the summary of every project.
-    const shown = files.flatMap(({ text }) => text.match(/^(title|summary|room|note|stack): .*$/gm));
+    // The home page shows the name, the summary and the technologies of every project.
+    const shown = files.flatMap(({ text }) => text.match(/^(title|summary|status|stack): .*$/gm));
     hashes[`/${lang}`] = hash(JSON.stringify([dictionaries[lang], shown]));
     for (const { slug, text } of files) hashes[`/${lang}/${slug}`] = hash(text);
   }

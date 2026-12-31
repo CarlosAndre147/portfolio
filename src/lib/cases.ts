@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from "astro:content";
+import { technologyLayers } from "./layers";
 import { langs, systems, type Lang, type SystemId } from "./systems";
 
 export interface Case {
@@ -30,14 +31,17 @@ const shape = ({ data, entry }: Case) =>
   JSON.stringify([
     entry.body?.match(/^## /gm)?.length ?? 0,
     data.stack,
-    data.doors.map(({ to }) => to),
+    data.related.map(({ to }) => to),
     data.links.map(({ url }) => url),
   ]);
 for (const system of systems) {
   const [first, ...others] = langs.map((lang) => findCase(lang, system));
   for (const other of others)
     if (shape(first) !== shape(other))
-      throw new Error(`"${first.path}" and "${other.path}" do not have the same sections, stack, doors or links.`);
+      throw new Error(`"${first.path}" and "${other.path}" do not have the same sections, stack, related systems or links.`);
+
+  for (const name of first.data.stack)
+    if (!technologyLayers[name]) throw new Error(`"${name}" has no layer in layers.ts.`);
 }
 
 export const langPaths = () => langs.map((lang) => ({ params: { lang }, props: { lang } }));

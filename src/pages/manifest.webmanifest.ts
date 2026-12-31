@@ -10,8 +10,8 @@ export function GET() {
     lang: htmlLang,
     start_url: "/",
     display: "standalone",
-    background_color: "#e6ebee",
-    theme_color: "#0c2a4d",
+    background_color: "#eef2ea",
+    theme_color: "#0c6b4a",
     icons: [
       { src: "/icon.svg", sizes: "any", type: "image/svg+xml" },
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },

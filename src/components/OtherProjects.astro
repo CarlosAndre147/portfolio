@@ -1,0 +1,23 @@
+---
+import { casesIn } from "@/lib/cases";
+import type { Lang, SystemId } from "@/lib/systems";
+
+interface Props {
+  lang: Lang;
+  current?: SystemId;
+}
+
+const { lang, current } = Astro.props;
+---
+
+<ul class="others">
+  {
+    casesIn(lang)
+      .filter(({ system }) => system !== current)
+      .map(({ data, path }) => (
+        <li>
+          <a href={path}>{data.title}</a>
+        </li>
+      ))
+  }
+</ul>

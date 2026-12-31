@@ -3,11 +3,9 @@ system: router
 title: WhatsApp router in Go
 summary: A service that sends messages from several systems through the official WhatsApp API and returns each reply to the system that asked.
 role: I wrote the first version in July and August 2026. It has been in production since August, and other people have worked on it since then.
-room: WhatsApp|router
-note: Written in Go
 stack: [Go, SQLite, WhatsApp, React, Docker, AWS, GitHub Actions]
 drawing: A system asks to send a message with an idempotency key. The request is saved in an outbox table, and a worker sends it to Meta and retries when needed. On the way back, the signature of Meta's webhook is checked, the reply is linked to the original message and it goes, signed, to the system that sent it.
-doors:
+related:
   - to: sales
     text: CRM notifications have gone out through it since August 2026.
 ---

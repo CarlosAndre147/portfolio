@@ -3,13 +3,11 @@ system: estate
 title: Property management system
 summary: A back end for real estate agencies that went from PHP to NestJS in 2024 and became one API for all of them in 2026.
 role: I rewrote the back end in 2024 and was the only back-end developer of the 2026 version, from March to June. Then a colleague took over. Dozens of agencies already run on the new version.
-room: Property|management
-note: One API for all agencies
 stack: [TypeScript, NestJS, Prisma, PostgreSQL, MySQL, Redis, Next.js, Docker, AWS, GitHub Actions]
 drawing: Before, each agency had its own API and its own database. Now all of them use the same API. A middleware finds which agency the request belongs to, and the Prisma layer filters every query by it before it reaches PostgreSQL, which holds the data of all of them.
 ---
 
-Agencies use this system for their daily work with properties, rentals, instalments, contracts, receipts and payments to the owners. Each agency also has a public website with its listings, which reads the same data.
+Agencies use this system for their daily work with properties, rentals, installments, contracts, receipts and payments to the owners. Each agency also has a public website with its listings, which reads the same data.
 
 ## From PHP to NestJS
 
@@ -29,8 +27,8 @@ A mistake in this layer would show the data of one agency to another. That is wh
 
 I wrote the loaders that move each agency's database to the new one, together with the data that was still in the MySQL of the PHP system. Every new record keeps the id of the old one, so a loader can run again without creating duplicates. A rehearsal mode shows what would be saved.
 
-The old data was not clean. The loader looks for an existing client by tax ID, then by e-mail, and only then by name. Cities and districts written in different ways are compared with the shared table by similarity, and the ones without a match go to a report. The images moved from an FTP server to S3.
+The old data was not clean. The loader looks for an existing client by tax ID, then by email, and only then by name. Cities and districts written in different ways are compared with the shared table by similarity, and the ones without a match go to a report. The images moved from an FTP server to S3.
 
-## Server and deploy
+## A server that can be rebuilt from zero
 
 Everything runs in Docker Compose on one EC2 machine, with the API, PostgreSQL, Redis and Caddy, which takes care of HTTPS. GitHub Actions builds the image, stores it in ECR and replaces the container on the server. I also wrote a guide to build that machine from zero, because someone else was going to look after it.

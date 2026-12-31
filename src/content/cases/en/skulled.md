@@ -4,8 +4,6 @@ title: Skulled
 searchTitle: Skulled, a game about animal skulls
 summary: A browser game where you name the animal from a photo of its skull, with more than 300 players a month.
 role: This is my own project. I created it in December 2025, built it alone and still run it. You can play it at skulled.fun.
-room: Skulled
-note: More than 300|players a month
 stack: [TypeScript, Next.js, React, PostgreSQL, Docker, Linux, GitHub Actions]
 drawing: Players come through a tunnel to nginx, which sends them to one of two instances of the site. Both use the same PostgreSQL. pgBackRest archives the database all the time, and every week a test database is restored from that archive.
 links:

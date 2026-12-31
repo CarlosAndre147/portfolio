@@ -59,7 +59,10 @@ export function homeMarkdown(lang: Lang): string {
   const list = (own: boolean) =>
     cases
       .filter(({ system }) => ownSystems.includes(system) === own)
-      .flatMap(({ data, path }) => [`### [${data.title}](${markdownUrl(path)})`, data.summary]);
+      .flatMap(({ data, path }) => [
+        `### [${data.title}](${markdownUrl(path)})`,
+        [data.summary, data.status].filter(Boolean).join(" "),
+      ]);
   return document(
     `# ${person.name}`,
     `${jobTitle}, ${city}.`,
@@ -92,8 +95,8 @@ export function caseMarkdown({ data, entry, lang }: Case): string {
     entry.body?.replaceAll("\r\n", "\n").trim(),
     `## ${COPY[lang].drawing}`,
     data.drawing,
-    data.doors.length > 0 && `## ${page.doors}`,
-    data.doors
+    data.related.length > 0 && `## ${page.related}`,
+    data.related
       .map(({ to, text }) => {
         const other = findCase(lang, to);
         return link(other.data.title, markdownUrl(other.path), text);

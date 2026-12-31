@@ -1,64 +1,76 @@
 ---
 import type { InferGetStaticPropsType } from "astro";
-import { render } from "astro:content";
 import Contact from "@/components/Contact.astro";
 import Drawing from "@/components/Drawing.astro";
 import Header from "@/components/Header.astro";
+import OtherProjects from "@/components/OtherProjects.astro";
 import PageHead from "@/components/PageHead.astro";
-import ProjectPlan from "@/components/ProjectPlan.astro";
+import Ribbon from "@/components/Ribbon.astro";
 import Base from "@/layouts/Base.astro";
 import { casePaths, findCase } from "@/lib/cases";
 import { dictionaries } from "@/lib/dictionaries";
+import { projectLayers } from "@/lib/layers";
+import { sentenceList } from "@/lib/markdown";
 
 export const getStaticPaths = casePaths;
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { item } = Astro.props;
 const { data, lang, system, entry } = item;
-const { page } = dictionaries[lang];
-const { Content } = await render(entry);
+const { page, layers } = dictionaries[lang];
+const stripes = projectLayers[system];
+
+// The drawing goes between the opening of the text and its first section.
+const { html } = entry.rendered!;
+const sections = html.indexOf("<h2");
 ---
 
 <Base lang={lang}>
   <PageHead slot="head" lang={lang} item={item} />
   <Header lang={lang} item={item} />
-  <main id="content">
-    <article class="case">
-      <div class="case-head">
-        <h1>{data.title}</h1>
-        <p class="summary">{data.summary}</p>
-        <p>{data.role}</p>
+  <main id="content" class="along case">
+    <article class="block">
+      <h1 style={`view-transition-name:title-${system}`}>{data.title}</h1>
+      <p class="summary">{data.summary}</p>
+      <p class="role">{data.role}</p>
+      {/* The stripes beside the text have these names. */}
+      <p class="sr-only">
         {
-          data.links.length > 0 && (
-            <ul class="links">
-              {data.links.map(({ label, url }) => (
-                <li>
-                  <a class="button" href={url}>
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+          sentenceList(
+            lang,
+            stripes.map((layer) => layers[layer]),
           )
         }
-      </div>
-      <div class="case-drawing">
+      </p>
+      {
+        data.links.length > 0 && (
+          <ul class="links">
+            {data.links.map(({ label, url }) => (
+              <li>
+                <a class="button" href={url}>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <div class="prose" set:html={html.slice(0, sections)} />
+      <div class="figure">
         <Drawing system={system} lang={lang} description={data.drawing} />
         <ul class="stack">
           {data.stack.map((name) => <li>{name}</li>)}
         </ul>
       </div>
-      <div class="prose">
-        <Content />
-      </div>
+      <div class="prose" set:html={html.slice(sections)} />
     </article>
 
     {
-      data.doors.length > 0 && (
-        <section class="doors">
-          <h2>{page.doors}</h2>
+      data.related.length > 0 && (
+        <section class="block related">
+          <h2>{page.related}</h2>
           <ul>
-            {data.doors.map(({ to, text }) => {
+            {data.related.map(({ to, text }) => {
               const other = findCase(lang, to);
               return (
                 <li>
@@ -74,9 +86,11 @@ const { Content } = await render(entry);
       )
     }
 
-    <nav class="big-plan" aria-label={page.others}>
-      <ProjectPlan lang={lang} current={system} />
-    </nav>
+    <section class="block">
+      <h2>{page.others}</h2>
+      <OtherProjects lang={lang} current={system} />
+    </section>
+    <Ribbon stripes={stripes} names={lang} />
   </main>
-  <Contact lang={lang} />
+  <Contact lang={lang} stripes={stripes} />
 </Base>

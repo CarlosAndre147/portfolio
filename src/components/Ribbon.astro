@@ -1,0 +1,41 @@
+---
+import { dictionaries } from "@/lib/dictionaries";
+import { layers, type Layer } from "@/lib/layers";
+import { LANE, UNDER } from "@/lib/ribbon";
+import type { Lang } from "@/lib/systems";
+
+interface Props {
+  stripes?: readonly Layer[];
+  /** With the language, the stripes have their names written on them. */
+  names?: Lang;
+}
+
+/** The stripes that go straight down the right side, for as long as the block they are in. */
+const { stripes = layers, names } = Astro.props;
+const width = stripes.length * LANE;
+const share = (n: number) => `${(n / width) * 100}%`;
+const lanes = stripes.map((layer, i) => ({
+  layer,
+  x: width - (i + 1) * LANE,
+  under: i < stripes.length - 1 ? UNDER : 0,
+}));
+---
+
+<svg class="ribbon" style={`--stripes:${stripes.length}`} aria-hidden="true">
+  {
+    lanes.map(({ layer, x, under }) => (
+      <rect class={`fill-${layer}`} x={share(x - under)} width={share(LANE + under)} height="100%" />
+    ))
+  }
+  {
+    names && (
+      <svg class="names" viewBox={`0 0 ${width} 160`} width="100%" height="160" preserveAspectRatio="xMidYMin">
+        {lanes.map(({ layer, x }) => (
+          <text class={`on-${layer}`} transform={`translate(${x + 9.5} 14) rotate(90)`}>
+            {dictionaries[names].layers[layer]}
+          </text>
+        ))}
+      </svg>
+    )
+  }
+</svg>

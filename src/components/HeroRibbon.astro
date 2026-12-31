@@ -1,0 +1,65 @@
+---
+import Ribbon from "./Ribbon.astro";
+import { dictionaries } from "@/lib/dictionaries";
+import { layers } from "@/lib/layers";
+import { bundle, LANE, type Point } from "@/lib/ribbon";
+import type { Lang } from "@/lib/systems";
+
+interface Props {
+  lang: Lang;
+}
+
+const names = dictionaries[Astro.props.lang].layers;
+
+/* On a wide screen the stripes draw the initials, C and A, and the last leg of the A goes on
+   down the page. On a phone they only leave their names and turn the corner. */
+const TOP = 96;
+const initials: Point[] = [
+  [664, TOP],
+  [500, TOP],
+  [500, 390],
+  [886, 390],
+  [886, TOP],
+  [1090, TOP],
+  [1090, 641],
+];
+const SMALL = { width: 2000, lane: 12, gap: 25, first: 18, height: 178 };
+---
+
+<svg class="initials" viewBox="0 0 1160 640" aria-hidden="true">
+  {
+    bundle(initials, 100).map(({ layer, ...line }) => (
+      <path class={`line-${layer}`} pathLength="1" {...line} />
+    ))
+  }
+  {
+    layers.map((layer, i) => (
+      <text x="674" y={TOP + (2 - i) * LANE + 5.5}>
+        {names[layer]}
+      </text>
+    ))
+  }
+</svg>
+<Ribbon />
+
+<div class="corner" aria-hidden="true">
+  <ul>
+    {layers.map((layer) => <li>{names[layer]}</li>)}
+  </ul>
+  <svg viewBox={`0 0 ${SMALL.width} ${SMALL.height}`} preserveAspectRatio="xMaxYMin slice">
+    {
+      layers.map((layer, i) => {
+        const y = SMALL.first + i * SMALL.gap;
+        const x = SMALL.width - (i + 0.5) * SMALL.lane;
+        const r = 18 + (layers.length - 1 - i) * 6;
+        return (
+          <path
+            class={`line-${layer}`}
+            stroke-width={SMALL.lane}
+            d={`M0 ${y}H${x - r}A${r} ${r} 0 0 1 ${x} ${y + r}V${SMALL.height + 1}`}
+          />
+        );
+      })
+    }
+  </svg>
+</div>

@@ -20,14 +20,13 @@ const cases = defineCollection({
     summary: z.string().max(170),
     /** What was his part, since when, and how it stands today. */
     role: z.string(),
-    /** Name and note written inside the room of the floor plan. A bar breaks the line. */
-    room: z.string(),
-    note: z.string(),
+    /** How it stands today, for the project list, when the summary does not say it. */
+    status: z.string().optional(),
     stack: z.array(z.string()),
     /** What the drawing shows, for whoever cannot see it. */
     drawing: z.string(),
-    /** Systems this one talks to, and what goes through the door between them. */
-    doors: z.array(z.strictObject({ to: z.enum(systems), text: z.string() })).default([]),
+    /** Systems this one talks to, and what goes from one to the other. */
+    related: z.array(z.strictObject({ to: z.enum(systems), text: z.string() })).default([]),
     links: z.array(z.strictObject({ label: z.string(), url: z.url() })).default([]),
   }),
 });

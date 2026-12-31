@@ -3,11 +3,10 @@ system: sales
 title: Plataforma de CRM e vendas
 summary: Back-end que incorporadoras e imobiliárias usam desde o primeiro contato do cliente até o contrato assinado.
 role: Comecei o projeto em abril de 2024 e escrevi a maior parte do back-end. Está em produção, e mais de 200 pessoas usam no trabalho.
-room: CRM|e vendas
-note: Mais de 200 pessoas|usam no trabalho
+status: Mais de 200 pessoas usam no trabalho.
 stack: [TypeScript, NestJS, Prisma, MySQL, Next.js, React, React Native, AWS, Linux, GitHub Actions]
 drawing: O lead chega por um formulário de anúncio ou pelo site e entra no CRM. A roleta escolhe o corretor da vez, que aceita ou deixa passar para o próximo. Depois vêm a reserva da unidade, a proposta e o contrato com assinatura eletrônica, que segue para o financeiro.
-doors:
+related:
   - to: finance
     text: O contrato assinado passa para lá e vira parcela e boleto.
   - to: merge
@@ -50,6 +49,6 @@ Não há Redis nem serviço de fila. As filas são tabelas do próprio MySQL, co
 
 A fila de reenvio do WhatsApp funciona assim desde dezembro de 2026. Se o provedor cai, a mensagem automática espera e tenta de novo com intervalo cada vez maior. Cada tipo de mensagem tem um prazo, porque alguns avisos perdem o sentido depois de um tempo.
 
-## Onde roda
+## O mesmo código em várias instalações
 
 O mesmo código roda em instalações separadas, cada uma com o seu banco, em servidores Linux na AWS Lightsail com pm2. Os arquivos ficam no S3, com endereço assinado que expira, e os front-ends na Vercel. O deploy sai pelo GitHub Actions. Escolhi serviços que consigo operar sem depender de outra equipe.

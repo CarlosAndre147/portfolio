@@ -3,11 +3,9 @@ system: router
 title: Roteador de WhatsApp em Go
 summary: Serviço que envia mensagens de vários sistemas pela API oficial do WhatsApp e devolve cada resposta a quem perguntou.
 role: Escrevi a primeira versão entre julho e agosto de 2026. Está em produção desde agosto, e outras pessoas também trabalharam nele depois.
-room: Roteador|de WhatsApp
-note: Em Go
 stack: [Go, SQLite, WhatsApp, React, Docker, AWS, GitHub Actions]
 drawing: Um sistema pede o envio com uma chave de idempotência. O pedido é gravado numa tabela de saída, e um worker envia para a Meta, com novas tentativas. Na volta, o webhook da Meta tem a assinatura conferida, a resposta é ligada à mensagem original e segue assinada para o sistema que a enviou.
-doors:
+related:
   - to: sales
     text: Os avisos do CRM saem por aqui desde agosto de 2026.
 ---

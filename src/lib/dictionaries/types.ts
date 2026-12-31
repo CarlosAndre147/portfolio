@@ -1,3 +1,4 @@
+import type { Layer } from "../layers.ts";
 import type { Lang } from "../systems.ts";
 
 export interface Dictionary {
@@ -11,13 +12,22 @@ export interface Dictionary {
   city: string;
   resume: { label: string; url: string };
   intro: string;
-  nav: { label: string; home: string; projects: string; about: string; contact: string };
+  nav: {
+    /** Shorter than the label of the link beside the profiles. */
+    resume: string;
+    label: string;
+    projects: string;
+    about: string;
+    contact: string;
+  };
   projects: { atWork: string; own: string };
+  /** The five stripes. */
+  layers: Record<Layer, string>;
   tools: { title: string; usedIn: (projects: string) => string };
   about: { title: string; paragraphs: string[]; years: { year: string; text: string }[] };
   contact: { title: string; availability: string };
   /** Pages of the projects. */
-  page: { doors: string; others: string };
+  page: { related: string; others: string };
   ui: {
     skip: string;
     otherLang: string;

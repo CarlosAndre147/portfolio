@@ -4,8 +4,6 @@ title: Proxy Mat
 searchTitle: Proxy Mat, a Magic proxy generator
 summary: It turns a Magic deck list into a PDF of proxies in real size and lets you test the deck in the browser.
 role: It started from MtG Proxy Printer, by Bastien Pasdeloup. I have worked on it since November 2026, and the code is open.
-room: Proxy Mat
-note: Open code
 stack: [JavaScript, Node.js, SQLite, Docker, GitHub Actions]
 drawing: In the browser, the deck list becomes cards, and the cards become the PDF or a test game. Decks are saved right there and work offline. The server keeps a daily copy of the card data in SQLite and syncs the decks of people who sign in.
 links:
@@ -29,6 +27,6 @@ The server keeps a daily copy of the data from Scryfall, the card database that 
 
 Everything is saved in the browser first. A service worker keeps the site, the decks and the PDF working without a connection. If you sign in, you see the same decks on another device. When a deck changed in both places, the two versions are merged card by card, and neither one deletes the other.
 
-## Tests and releases
+## 107 test files before every push
 
-The 107 test files run before every push and on every pull request. GitHub Actions builds the image and stores it in GHCR. The server looks for a new image, replaces the container and goes back to the previous one if it does not start.
+The same tests run again on every pull request. GitHub Actions builds the image and stores it in GHCR. The server looks for a new image, replaces the container and goes back to the previous one if it does not start.

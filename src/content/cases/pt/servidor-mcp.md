@@ -2,12 +2,10 @@
 system: mcp
 title: Servidor MCP da plataforma de vendas
 summary: Por ele, assistentes como Claude e ChatGPT consultam e alteram dados de CRM, vendas e financeiro com o acesso de cada pessoa.
-role: Criei em setembro de 2026 e escrevi a primeira versão, as ferramentas de leitura, o primeiro fluxo de escrita e a camada de segurança. Hoje são 65 ferramentas, parte delas escrita por um colega.
-room: Servidor|MCP
-note: 65 ferramentas para|assistentes de IA
+role: Criei em setembro de 2026 e escrevi a primeira versão, as ferramentas de leitura, o primeiro fluxo de escrita e a camada de segurança. Em dezembro de 2026 eram 65 ferramentas, parte delas escrita por um colega.
 stack: [TypeScript, MCP, MySQL, AWS, GitHub Actions]
 drawing: O assistente entra com o token da pessoa, que define escopos, empreendimentos e validade. Dali saem dois caminhos. A leitura usa um usuário do banco que só faz SELECT, e CPF e CNPJ voltam mascarados. A escrita primeiro mostra uma prévia com o que vai mudar e só grava depois que a pessoa confirma no chat.
-doors:
+related:
   - to: sales
     text: Leads, funil, unidades e propostas vêm do banco desta plataforma.
   - to: finance
@@ -38,6 +36,6 @@ O modelo pode entender errado o que foi pedido. Com a prévia, quem percebe é a
 
 Observação de lead é texto livre, e qualquer um pode escrever ali uma ordem para o modelo. Os textos que vêm do banco chegam marcados como dado, para o assistente não obedecer ao que estiver escrito neles. A marcação reduz o risco e não o elimina. Por isso o usuário só de leitura e a confirmação não dependem dela.
 
-## Conferência e deploy
+## Um teste chama todas as ferramentas
 
 Um teste de fumaça chama todas as ferramentas, e um roteiro percorre o fluxo inteiro por HTTP. O deploy sai pelo GitHub Actions para um servidor Linux com pm2. O servidor também lê anexos em PDF, imagem, Word e planilha, para a pessoa perguntar sobre um documento sem abrir o arquivo.

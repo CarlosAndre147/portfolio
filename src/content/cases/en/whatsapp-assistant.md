@@ -1,13 +1,11 @@
 ---
 system: assistant
 title: WhatsApp assistant for real estate agents
-summary: Agents describe a client meeting in a voice or text message, and the assistant adds it to the CRM after they confirm.
-role: I built it in October 2026 with models from Amazon Bedrock. It is a pilot, open to a closed list of users.
-room: WhatsApp|assistant
-note: Pilot
+summary: In this pilot, agents describe a client meeting in a voice or text message, and the assistant adds it to the CRM after they confirm.
+role: I built it in October 2026 with models from Amazon Bedrock. Only a short list of users takes part in the pilot.
 stack: [TypeScript, NestJS, Amazon Bedrock, WhatsApp, MySQL, AWS]
 drawing: The voice message is transcribed. A first call to the model extracts what the agent said. A second call picks tags only from a list of candidates. The result becomes a summary card that goes back to the agent, who corrects it with another message or confirms it with a button. Only then does it enter the CRM.
-doors:
+related:
   - to: sales
     text: Once confirmed, the meeting is added to the history of the lead.
 ---
@@ -16,7 +14,7 @@ Real estate agents spend the day out of the office, and updating the CRM is the 
 
 ## What happens to a message
 
-The back end recognises the agent by the phone number. Bedrock Data Automation transcribes the audio, and Amazon Nova Lite extracts the details through the Converse API. The assistant looks for the lead only among the ones that this agent can already see in the CRM. Then it sends back a card with what it understood.
+The back end recognizes the agent by the phone number. Bedrock Data Automation transcribes the audio, and Amazon Nova Lite extracts the details through the Converse API. The assistant looks for the lead only among the ones that this agent can already see in the CRM. Then it sends back a card with what it understood.
 
 If something is wrong, the agent sends another message to correct it. Nothing is saved before they press the confirm button. Messages in one conversation are handled in order, so a correction never gets ahead of the audio it corrects.
 

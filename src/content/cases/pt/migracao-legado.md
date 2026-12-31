@@ -3,8 +3,6 @@ system: estate
 title: Sistema de gestão para imobiliárias
 summary: Back-end que saiu do PHP para o NestJS em 2024 e, em 2026, virou uma API só para todas as imobiliárias.
 role: Reescrevi o back-end em 2024 e fui o único desenvolvedor de back-end da versão de 2026, de março a junho. Depois o projeto passou para um colega. Dezenas de imobiliárias já usam a versão nova.
-room: Gestão de|imobiliárias
-note: Uma API para todas
 stack: [TypeScript, NestJS, Prisma, PostgreSQL, MySQL, Redis, Next.js, Docker, AWS, GitHub Actions]
 drawing: Antes, cada imobiliária tinha a sua API e o seu banco, separados. Agora todas entram pela mesma API. Um middleware descobre de qual imobiliária é a requisição, e a camada do Prisma filtra toda consulta por ela antes de chegar ao PostgreSQL, que guarda os dados de todas.
 ---
@@ -31,6 +29,6 @@ Escrevi as cargas que levam o banco de cada imobiliária para o novo, junto com 
 
 Os dados antigos não vinham limpos. O cliente que já existe é reconhecido pelo CPF ou CNPJ, depois pelo e-mail e só então pelo nome. Cidade e bairro escritos de jeitos diferentes são comparados por semelhança com a tabela comum, e o que não encontra par aparece no relatório. As imagens saíram de um FTP para o S3.
 
-## Servidor e deploy
+## Um servidor que dá para montar do zero
 
 O sistema roda em Docker Compose numa EC2, com a API, o PostgreSQL, o Redis e o Caddy, que cuida do HTTPS. O GitHub Actions monta a imagem, guarda no ECR e troca o contêiner no servidor. Deixei escrito o passo a passo para montar essa máquina do zero, porque o projeto ia ficar com outra pessoa.

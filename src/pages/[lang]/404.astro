@@ -1,6 +1,8 @@
 ---
 import type { InferGetStaticPropsType } from "astro";
-import ProjectPlan from "@/components/ProjectPlan.astro";
+import ClosingRibbon from "@/components/ClosingRibbon.astro";
+import OtherProjects from "@/components/OtherProjects.astro";
+import Ribbon from "@/components/Ribbon.astro";
 import Base from "@/layouts/Base.astro";
 import { langPaths } from "@/lib/cases";
 import { dictionaries } from "@/lib/dictionaries";
@@ -17,11 +19,16 @@ const { ui, nav } = dictionaries[lang];
     <title>{ui.notFound}</title>
     <meta name="robots" content="noindex" />
   </Fragment>
-  <main id="content" class="lost">
-    <h1>{ui.notFound}</h1>
-    <p><a class="button" href={`/${lang}`}>{ui.goHome}</a></p>
-    <nav class="big-plan" aria-label={nav.projects}>
-      <ProjectPlan lang={lang} />
-    </nav>
+  <main id="content">
+    <div class="along">
+      <div class="block lost">
+        <h1>{ui.notFound}</h1>
+        <p><a class="button" href={`/${lang}`}>{ui.goHome}</a></p>
+        <h2>{nav.projects}</h2>
+        <OtherProjects lang={lang} />
+      </div>
+      <Ribbon />
+    </div>
+    <ClosingRibbon />
   </main>
 </Base>

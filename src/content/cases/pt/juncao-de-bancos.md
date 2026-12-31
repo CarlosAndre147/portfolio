@@ -3,11 +3,9 @@ system: merge
 title: Junção de dois bancos de dados
 summary: Script que levou os dados de um cliente para a instalação de outro, traduzindo as chaves e reaproveitando o que já existia.
 role: Escrevi o script e juntei as instalações em fevereiro de 2026. A mudança na tela de login e nas senhas, que antes valiam para dois sistemas, foi de um colega.
-room: Junção de|dois bancos
-note: 155 de 161|modelos copiados
 stack: [TypeScript, Prisma, MySQL]
 drawing: À esquerda, o banco de origem. À direita, o de destino. Cada registro passa por duas perguntas no caminho. A primeira é se ele já existe do outro lado, e nesse caso o registro do destino é reaproveitado. A segunda é se o id é numérico, e nesse caso ele recebe um id novo e o par vai para um mapa, que traduz as chaves estrangeiras.
-doors:
+related:
   - to: sales
     text: Os dois clientes já usavam esta plataforma, cada um na sua instalação.
 ---

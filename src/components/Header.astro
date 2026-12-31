@@ -1,9 +1,7 @@
 ---
-import Plan from "./Plan.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 import type { Case } from "@/lib/cases";
-import { dictionaries } from "@/lib/dictionaries";
-import { widePlan } from "@/lib/plan";
+import { dictionaries, person } from "@/lib/dictionaries";
 import { pagePath } from "@/lib/seo";
 import type { Lang } from "@/lib/systems";
 
@@ -13,24 +11,19 @@ interface Props {
 }
 
 const { lang, item } = Astro.props;
-const { nav, ui } = dictionaries[lang];
+const { nav, resume, ui } = dictionaries[lang];
 const otherLang = lang === "pt" ? "en" : "pt";
 const home = item ? `/${lang}` : "";
 ---
 
 <header class="header">
-  {
-    item && (
-      <a class="key-plan" href={`/${lang}`} aria-label={nav.home}>
-        <Plan plan={widePlan} current={item.system} />
-      </a>
-    )
-  }
+  {item && <a class="home-link" href={`/${lang}`}>{person.shortName}</a>}
   <nav aria-label={nav.label}>
     <a href={`${home}#projects`}>{nav.projects}</a>
     <a href={`${home}#about`}>{nav.about}</a>
     <a href="#contact">{nav.contact}</a>
   </nav>
+  <a class="resume" href={resume.url}>{nav.resume}</a>
   <a
     class="other-lang"
     data-keep-place

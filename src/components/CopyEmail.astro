@@ -1,5 +1,5 @@
 ---
-import { dictionaries, person } from "@/lib/dictionaries";
+import { dictionaries } from "@/lib/dictionaries";
 import type { Lang } from "@/lib/systems";
 
 interface Props {
@@ -9,7 +9,7 @@ interface Props {
 const { ui } = dictionaries[Astro.props.lang];
 ---
 
-<button type="button" class="button copy" data-email={person.email} data-copied={ui.emailCopied}>
+<button type="button" class="button copy" data-copied={ui.emailCopied}>
   {/* Both texts take the same place, so the button does not change size. */}
   <span class="copy-label">{ui.copyEmail}</span>
   <span class="copy-done" aria-hidden="true">{ui.emailCopied}</span>
@@ -18,7 +18,8 @@ const { ui } = dictionaries[Astro.props.lang];
 
 <script>
   for (const button of document.querySelectorAll<HTMLButtonElement>(".copy")) {
-    const { email = "", copied = "" } = button.dataset;
+    const { copied = "" } = button.dataset;
+    const email = document.querySelector<HTMLAnchorElement>("a.email")!.pathname;
     const label = button.querySelector(".copy-label")!;
     const status = button.nextElementSibling!;
     let timer = 0;

@@ -1,0 +1,34 @@
+---
+import { layers, type Layer } from "@/lib/layers";
+import { bundle, LANE, type Point } from "@/lib/ribbon";
+
+interface Props {
+  stripes?: readonly Layer[];
+}
+
+/** The end of the ribbon, which turns the corner and leaves through the left side of the window. */
+const { stripes = layers } = Astro.props;
+const WIDTH = 10000;
+const INNER_RADIUS = 30;
+const half = (stripes.length * LANE) / 2;
+const height = 2 * half + 41;
+const points: Point[] = [
+  [WIDTH - half, -1],
+  [WIDTH - half, height - half - 1],
+  [-10, height - half - 1],
+];
+---
+
+<svg
+  class="closing"
+  style={`--stripes:${stripes.length}`}
+  viewBox={`0 0 ${WIDTH} ${height}`}
+  preserveAspectRatio="xMaxYMid slice"
+  aria-hidden="true"
+>
+  {
+    bundle(points, half + INNER_RADIUS, stripes).map(({ layer, ...line }) => (
+      <path class={`line-${layer}`} {...line} />
+    ))
+  }
+</svg>

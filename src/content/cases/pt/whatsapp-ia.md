@@ -1,13 +1,11 @@
 ---
 system: assistant
 title: Assistente de WhatsApp para corretores
-summary: O corretor conta o atendimento num áudio ou num texto, e o assistente registra no CRM depois que ele confirma.
-role: Fiz em outubro de 2026, com modelos do Amazon Bedrock. Está em piloto, com uma lista fechada de usuários.
-room: Assistente|de WhatsApp
-note: Em piloto
+summary: Assistente em piloto que registra no CRM o atendimento contado pelo corretor num áudio ou num texto, depois que ele confirma.
+role: Fiz em outubro de 2026, com modelos do Amazon Bedrock. Uma lista fechada de usuários participa do piloto.
 stack: [TypeScript, NestJS, Amazon Bedrock, WhatsApp, MySQL, AWS]
 drawing: O áudio do corretor é transcrito. Uma primeira chamada ao modelo extrai o que ele contou. Uma segunda escolhe as tags só entre as candidatas. O resultado vira uma ficha, que volta para o corretor. Ele corrige por mensagem ou confirma num botão, e só então o atendimento entra no CRM.
-doors:
+related:
   - to: sales
     text: O atendimento confirmado entra no histórico do lead.
 ---

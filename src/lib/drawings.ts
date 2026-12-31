@@ -1,24 +1,26 @@
-import type { Opening, WallKind } from "./plan";
+import type { Layer } from "./layers";
 import type { Lang, SystemId } from "./systems";
 
-/* The drawing of each page, in the language of the floor plan. Rooms are the steps, openings
-   are where the data passes, a door with its leaf is a check, and the blue line is the path.
-   Every drawing is 360 units wide, which is close to its real size on a phone. */
+/* The drawing of each project. The panels are the steps, and the stripes are what goes through
+   them, in the colour of the layer that does that part. A collar around a stripe is a check that
+   only lets some through. Every drawing is 360 units wide, close to its real size on a phone. */
 
 export const DRAWING_WIDTH = 360;
 
 /** Text in both languages. A bar breaks the line. */
 export type Label = Record<Lang, string>;
 
-interface Room {
+interface Panel {
   x: number;
   y: number;
   w: number;
   h: number;
-  kind?: WallKind;
+  /** What was there before, drawn only as an outline. */
+  old?: boolean;
 }
 
 interface Flow {
+  layer: Layer;
   points: [number, number][];
   /** A path that may not happen, or that comes later. */
   dashed?: boolean;
@@ -43,39 +45,31 @@ interface Person {
 
 export interface Drawing {
   height: number;
-  rooms: Room[];
-  openings: Opening[];
-  /** Doors with a leaf, for the steps that only let some through. */
-  checks?: (Opening & { hinge: "start" | "end"; opens: 1 | -1 })[];
+  panels: Panel[];
+  /** Where each collar goes, on top of a stripe that runs down or up. */
+  checks?: [number, number][];
   flows: Flow[];
   people?: Person[];
   texts: Text[];
 }
 
 const same = (text: string): Label => ({ pt: text, en: text });
-const down = (x: number, y: number, length = 34): Opening => ({
-  x: x - length / 2,
-  y,
-  axis: "h",
-  length,
-});
 
 export const drawings: Record<SystemId, Drawing> = {
   sales: {
     height: 566,
-    rooms: [
+    panels: [
       { x: 4, y: 4, w: 352, h: 82 },
       { x: 4, y: 86, w: 352, h: 176 },
       { x: 4, y: 262, w: 352, h: 70 },
       { x: 4, y: 332, w: 352, h: 70 },
       { x: 4, y: 402, w: 352, h: 92 },
     ],
-    openings: [down(40, 4), down(40, 86), down(180, 262), down(180, 332), down(180, 402), down(180, 494)],
     flows: [
-      { points: [[40, 0], [40, 218], [86, 218]] },
-      { points: [[114, 218], [166, 218]] },
-      { points: [[194, 218], [246, 218]], dashed: true },
-      { points: [[180, 232], [180, 540]] },
+      { layer: "integrations", points: [[40, 0], [40, 218], [86, 218]] },
+      { layer: "api", points: [[114, 218], [166, 218]] },
+      { layer: "api", points: [[194, 218], [246, 218]], dashed: true },
+      { layer: "api", points: [[180, 232], [180, 540]] },
     ],
     people: [{ x: 100, y: 218 }, { x: 180, y: 218, chosen: true }, { x: 260, y: 218 }],
     texts: [
@@ -103,19 +97,18 @@ export const drawings: Record<SystemId, Drawing> = {
 
   finance: {
     height: 540,
-    rooms: [
+    panels: [
       { x: 4, y: 52, w: 352, h: 84 },
       { x: 4, y: 136, w: 176, h: 128 },
       { x: 180, y: 136, w: 176, h: 128 },
       { x: 4, y: 264, w: 352, h: 86 },
       { x: 4, y: 350, w: 352, h: 110 },
     ],
-    openings: [down(40, 52), down(40, 136), down(320, 136), down(40, 264), down(320, 264), down(40, 460)],
-    checks: [{ x: 22, y: 350, axis: "h", length: 36, hinge: "end", opens: 1 }],
+    checks: [[40, 350]],
     flows: [
-      { points: [[40, 8], [40, 306]] },
-      { points: [[40, 112], [320, 112], [320, 306]] },
-      { points: [[40, 520], [40, 330]] },
+      { layer: "api", points: [[40, 8], [40, 296]] },
+      { layer: "database", points: [[40, 112], [320, 112], [320, 296]] },
+      { layer: "integrations", points: [[40, 520], [40, 318]] },
     ],
     texts: [
       { x: 68, y: 26, name: { pt: "Pedido de boleto com chave", en: "Request with a key" } },
@@ -146,25 +139,15 @@ export const drawings: Record<SystemId, Drawing> = {
 
   merge: {
     height: 536,
-    rooms: [
+    panels: [
       { x: 4, y: 4, w: 100, h: 528 },
       { x: 256, y: 4, w: 100, h: 528 },
       { x: 121, y: 372, w: 118, h: 122 },
     ],
-    openings: [
-      { x: 104, y: 123, axis: "v", length: 34 },
-      { x: 256, y: 123, axis: "v", length: 34 },
-      { x: 104, y: 263, axis: "v", length: 34 },
-      { x: 256, y: 263, axis: "v", length: 34 },
-      { x: 104, y: 437, axis: "v", length: 34 },
-      { x: 121, y: 437, axis: "v", length: 34 },
-      { x: 239, y: 437, axis: "v", length: 34 },
-      { x: 256, y: 437, axis: "v", length: 34 },
-    ],
     flows: [
-      { points: [[30, 140], [292, 140]] },
-      { points: [[30, 280], [292, 280]] },
-      { points: [[30, 454], [292, 454]] },
+      { layer: "database", points: [[30, 140], [292, 140]] },
+      { layer: "database", points: [[30, 280], [292, 280]] },
+      { layer: "database", points: [[30, 454], [292, 454]] },
     ],
     texts: [
       { x: 22, y: 38, name: { pt: "Origem", en: "Source" } },
@@ -181,21 +164,17 @@ export const drawings: Record<SystemId, Drawing> = {
 
   mcp: {
     height: 560,
-    rooms: [
+    panels: [
       { x: 4, y: 56, w: 352, h: 112 },
       { x: 4, y: 168, w: 176, h: 262 },
       { x: 180, y: 168, w: 176, h: 142 },
       { x: 180, y: 310, w: 176, h: 120 },
       { x: 4, y: 430, w: 352, h: 126 },
     ],
-    openings: [down(40, 168), down(216, 168), down(40, 430), down(216, 430)],
-    checks: [
-      { x: 22, y: 56, axis: "h", length: 36, hinge: "end", opens: 1 },
-      { x: 198, y: 310, axis: "h", length: 36, hinge: "end", opens: 1 },
-    ],
+    checks: [[40, 56], [216, 310]],
     flows: [
-      { points: [[40, 6], [40, 484]] },
-      { points: [[40, 146], [216, 146], [216, 484]] },
+      { layer: "database", points: [[40, 6], [40, 484]] },
+      { layer: "api", points: [[40, 146], [216, 146], [216, 484]] },
     ],
     texts: [
       { x: 68, y: 28, name: { pt: "Claude, ChatGPT ou Cursor", en: "Claude, ChatGPT or Cursor" } },
@@ -227,24 +206,16 @@ export const drawings: Record<SystemId, Drawing> = {
 
   assistant: {
     height: 572,
-    rooms: [
-      { x: 4, y: 52, w: 352, h: 84, kind: "new" },
-      { x: 4, y: 136, w: 352, h: 84, kind: "new" },
-      { x: 4, y: 220, w: 352, h: 104, kind: "new" },
-      { x: 4, y: 324, w: 352, h: 128, kind: "new" },
+    panels: [
+      { x: 4, y: 52, w: 352, h: 84 },
+      { x: 4, y: 136, w: 352, h: 84 },
+      { x: 4, y: 220, w: 352, h: 104 },
+      { x: 4, y: 324, w: 352, h: 128 },
     ],
-    openings: [
-      down(40, 52),
-      down(40, 136),
-      down(40, 220),
-      down(40, 324),
-      { x: 303, y: 324, axis: "h", length: 34 },
-      { x: 303, y: 220, axis: "h", length: 34 },
-    ],
-    checks: [{ x: 22, y: 452, axis: "h", length: 36, hinge: "end", opens: -1 }],
+    checks: [[40, 452]],
     flows: [
-      { points: [[40, 8], [40, 540]] },
-      { points: [[248, 424], [320, 424], [320, 176]], dashed: true },
+      { layer: "integrations", points: [[40, 8], [40, 540]] },
+      { layer: "api", points: [[248, 424], [320, 424], [320, 176]], dashed: true },
     ],
     texts: [
       { x: 68, y: 27, name: { pt: "Áudio do corretor", en: "Agent's voice message" } },
@@ -274,7 +245,7 @@ export const drawings: Record<SystemId, Drawing> = {
 
   router: {
     height: 520,
-    rooms: [
+    panels: [
       { x: 4, y: 4, w: 352, h: 82 },
       { x: 4, y: 120, w: 176, h: 142 },
       { x: 4, y: 262, w: 176, h: 118 },
@@ -282,21 +253,10 @@ export const drawings: Record<SystemId, Drawing> = {
       { x: 180, y: 238, w: 176, h: 142 },
       { x: 4, y: 434, w: 352, h: 82 },
     ],
-    openings: [
-      down(34, 86),
-      down(34, 120),
-      down(34, 262),
-      down(34, 380),
-      down(34, 434),
-      down(326, 86),
-      down(326, 120),
-      down(326, 238),
-      down(326, 434),
-    ],
-    checks: [{ x: 308, y: 380, axis: "h", length: 36, hinge: "start", opens: -1 }],
+    checks: [[326, 380]],
     flows: [
-      { points: [[34, 52], [34, 470]] },
-      { points: [[326, 486], [326, 48]] },
+      { layer: "api", points: [[34, 52], [34, 470]] },
+      { layer: "integrations", points: [[326, 486], [326, 48]] },
     ],
     texts: [
       { x: 180, y: 50, anchor: "middle", name: { pt: "Sistemas da empresa", en: "Company systems" } },
@@ -332,32 +292,20 @@ export const drawings: Record<SystemId, Drawing> = {
 
   estate: {
     height: 532,
-    rooms: [
-      { x: 4, y: 44, w: 78, h: 78, kind: "gone" },
-      { x: 95, y: 44, w: 78, h: 78, kind: "gone" },
-      { x: 186, y: 44, w: 78, h: 78, kind: "gone" },
-      { x: 278, y: 44, w: 78, h: 78, kind: "gone" },
+    panels: [
+      { x: 4, y: 44, w: 78, h: 78, old: true },
+      { x: 95, y: 44, w: 78, h: 78, old: true },
+      { x: 186, y: 44, w: 78, h: 78, old: true },
+      { x: 278, y: 44, w: 78, h: 78, old: true },
       { x: 4, y: 204, w: 352, h: 108 },
       { x: 4, y: 312, w: 352, h: 108 },
       { x: 4, y: 420, w: 352, h: 108 },
     ],
-    openings: [
-      down(43, 122),
-      down(134, 122),
-      down(225, 122),
-      down(317, 122),
-      down(43, 204),
-      down(134, 204),
-      down(225, 204),
-      down(317, 204),
-      down(43, 312),
-      down(43, 420),
-    ],
     flows: [
-      { points: [[317, 90], [317, 236], [43, 236]], open: true },
-      { points: [[225, 90], [225, 236]], open: true },
-      { points: [[134, 90], [134, 236]], open: true },
-      { points: [[43, 90], [43, 474]] },
+      { layer: "api", points: [[317, 90], [317, 236], [43, 236]], open: true },
+      { layer: "api", points: [[225, 90], [225, 236]], open: true },
+      { layer: "api", points: [[134, 90], [134, 236]], open: true },
+      { layer: "api", points: [[43, 90], [43, 474]] },
     ],
     texts: [
       { x: 4, y: 22, note: { pt: "Antes, uma API e um banco para cada uma", en: "Before, an API and a database for each" } },
@@ -374,21 +322,16 @@ export const drawings: Record<SystemId, Drawing> = {
 
   access: {
     height: 488,
-    rooms: [
+    panels: [
       { x: 4, y: 52, w: 352, h: 100 },
       { x: 4, y: 152, w: 352, h: 100 },
       { x: 4, y: 252, w: 352, h: 132 },
       { x: 4, y: 384, w: 352, h: 100 },
     ],
-    openings: [{ x: 356, y: 325, axis: "v", length: 34 }, down(40, 52)],
-    checks: [
-      { x: 22, y: 152, axis: "h", length: 36, hinge: "end", opens: 1 },
-      { x: 22, y: 252, axis: "h", length: 36, hinge: "end", opens: 1 },
-      { x: 22, y: 384, axis: "h", length: 36, hinge: "end", opens: 1 },
-    ],
+    checks: [[40, 152], [40, 252], [40, 384]],
     flows: [
-      { points: [[40, 8], [40, 446]] },
-      { points: [[40, 342], [359, 342]], dashed: true },
+      { layer: "api", points: [[40, 8], [40, 446]] },
+      { layer: "api", points: [[40, 342], [359, 342]], dashed: true },
     ],
     texts: [
       { x: 68, y: 27, name: { pt: "Requisição", en: "Request" } },
@@ -402,19 +345,17 @@ export const drawings: Record<SystemId, Drawing> = {
 
   therapy: {
     height: 520,
-    rooms: [
-      { x: 4, y: 4, w: 352, h: 92, kind: "gone" },
-      { x: 4, y: 96, w: 176, h: 186, kind: "gone" },
-      { x: 180, y: 96, w: 176, h: 186, kind: "gone" },
-      { x: 4, y: 282, w: 352, h: 92, kind: "gone" },
-      { x: 4, y: 424, w: 352, h: 92, kind: "gone" },
+    panels: [
+      { x: 4, y: 4, w: 352, h: 92 },
+      { x: 4, y: 96, w: 176, h: 186 },
+      { x: 180, y: 96, w: 176, h: 186 },
+      { x: 4, y: 282, w: 352, h: 92 },
+      { x: 4, y: 424, w: 352, h: 92 },
     ],
-    openings: [down(40, 96), down(40, 282), down(210, 96), down(210, 282), down(326, 96), down(326, 374), down(326, 282), down(326, 424)],
     flows: [
-      { points: [[40, 64], [40, 170]], dashed: true, open: true },
-      { points: [[40, 170], [40, 326]], dashed: true },
-      { points: [[210, 64], [210, 326]] },
-      { points: [[326, 464], [326, 62]] },
+      { layer: "integrations", points: [[40, 64], [40, 326]], dashed: true },
+      { layer: "api", points: [[210, 64], [210, 326]] },
+      { layer: "database", points: [[326, 464], [326, 62]] },
     ],
     texts: [
       { x: 180, y: 52, anchor: "middle", name: { pt: "Provedor de pagamento", en: "Payment provider" } },
@@ -442,7 +383,7 @@ export const drawings: Record<SystemId, Drawing> = {
 
   skulled: {
     height: 574,
-    rooms: [
+    panels: [
       { x: 4, y: 48, w: 352, h: 70 },
       { x: 4, y: 118, w: 176, h: 88 },
       { x: 180, y: 118, w: 176, h: 88 },
@@ -450,12 +391,11 @@ export const drawings: Record<SystemId, Drawing> = {
       { x: 4, y: 338, w: 352, h: 92 },
       { x: 4, y: 470, w: 352, h: 100 },
     ],
-    openings: [down(40, 48), down(40, 118), down(216, 118), down(40, 206), down(216, 206), down(40, 298), down(40, 338), down(40, 430), down(40, 470)],
     flows: [
-      { points: [[40, 8], [40, 250]] },
-      { points: [[40, 96], [216, 96], [216, 250]] },
-      { points: [[40, 268], [40, 384]] },
-      { points: [[40, 402], [40, 516]], dashed: true },
+      { layer: "api", points: [[40, 8], [40, 250]] },
+      { layer: "api", points: [[40, 96], [216, 96], [216, 250]] },
+      { layer: "database", points: [[40, 268], [40, 384]] },
+      { layer: "server", points: [[40, 402], [40, 516]], dashed: true },
     ],
     texts: [
       { x: 68, y: 26, name: { pt: "Jogadores", en: "Players" } },
@@ -480,7 +420,7 @@ export const drawings: Record<SystemId, Drawing> = {
 
   mat: {
     height: 540,
-    rooms: [
+    panels: [
       { x: 4, y: 4, w: 352, h: 78 },
       { x: 4, y: 82, w: 352, h: 78 },
       { x: 4, y: 160, w: 176, h: 104 },
@@ -488,14 +428,13 @@ export const drawings: Record<SystemId, Drawing> = {
       { x: 4, y: 340, w: 176, h: 130 },
       { x: 180, y: 340, w: 176, h: 130 },
     ],
-    openings: [down(40, 82), down(40, 160), down(216, 160), down(296, 340), down(120, 340), down(120, 264), down(296, 264), down(40, 470)],
     flows: [
-      { points: [[40, 46], [40, 238]] },
-      { points: [[40, 142], [216, 142], [216, 238]] },
-      { points: [[40, 530], [40, 440]] },
-      { points: [[120, 366], [120, 292]] },
-      { points: [[296, 366], [296, 292]] },
-      { points: [[296, 292], [296, 368]] },
+      { layer: "interface", points: [[40, 46], [40, 238]] },
+      { layer: "interface", points: [[40, 142], [216, 142], [216, 238]] },
+      { layer: "integrations", points: [[40, 530], [40, 440]] },
+      { layer: "database", points: [[120, 366], [120, 244]] },
+      { layer: "api", points: [[296, 304], [296, 244]] },
+      { layer: "api", points: [[296, 300], [296, 374]] },
     ],
     texts: [
       { x: 68, y: 38, name: { pt: "Lista do deck", en: "Deck list" }, note: { pt: "no navegador", en: "in the browser" } },

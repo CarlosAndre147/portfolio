@@ -3,11 +3,9 @@ system: finance
 title: Financeiro e boletos
 summary: Back-end que acompanha o contrato depois da venda e emite boletos pelas APIs de cinco bancos.
 role: Comecei em fevereiro de 2025 e escrevi quase todo o back-end. Continuo cuidando dele, e clientes já usam os cinco bancos.
-room: Financeiro|e boletos
-note: APIs de|cinco bancos
 stack: [TypeScript, NestJS, Prisma, MySQL, Next.js, React, AWS, GitHub Actions]
-drawing: Um pedido de boleto chega com uma chave de idempotência. O sistema confere se essa chave já foi usada. Se foi, devolve o boleto que existe. Se não foi, pede a emissão ao banco e grava o resultado. O pagamento entra por outra porta, que trava a cobrança antes de dar baixa.
-doors:
+drawing: Um pedido de boleto chega com uma chave de idempotência. O sistema confere se essa chave já foi usada. Se foi, devolve o boleto que existe. Se não foi, pede a emissão ao banco e grava o resultado. O pagamento entra por outro caminho, que trava a cobrança antes de dar baixa.
+related:
   - to: sales
     text: Cada incorporadora tem o seu banco de dados de vendas, e o financeiro abre o banco certo a cada requisição.
   - to: mcp

@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-import font from "../fonts/archivo.woff2?url";
+import font from "../fonts/google-sans-flex.woff2?url";
 import { dictionaries } from "@/lib/dictionaries";
 import type { Lang } from "@/lib/systems";
 
@@ -13,7 +13,12 @@ const { ui, htmlLang } = dictionaries[lang];
 
 // Pointing at a link downloads the other page ahead of time.
 const speculation = JSON.stringify({
-  prefetch: [{ where: { href_matches: "/*", not: { href_matches: "/*.pdf" } }, eagerness: "moderate" }],
+  prefetch: [
+    {
+      where: { and: [{ href_matches: "/*" }, { not: { href_matches: "/*.pdf" } }] },
+      eagerness: "moderate",
+    },
+  ],
 });
 ---
 
@@ -23,8 +28,8 @@ const speculation = JSON.stringify({
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#e6ebee" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0c2a4d" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#eef2ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#081f1a" media="(prefers-color-scheme: dark)" />
     <script is:inline>
       // Runs before the first paint, so the page does not flash in the wrong theme.
       (function () {
