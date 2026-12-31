@@ -51,7 +51,7 @@ jobs:
           docker run --detach --name smoke --publish 127.0.0.1:3000:3000 --cap-drop ALL site
           trap 'docker logs smoke' ERR
           curl --silent --fail --retry 20 --retry-delay 1 --retry-all-errors --output /dev/null http://127.0.0.1:3000/en
-          for path in /pt /en.md /sitemap.xml /robots.txt /carlos_andre_cv.pdf; do
+          for path in /pt /en.md /sitemap.xml /robots.txt /Carlos-Andre-de-Almeida-Curriculo.pdf /Carlos-Andre-de-Almeida-Resume.pdf; do
             curl --silent --show-error --fail --output /dev/null "http://127.0.0.1:3000$path"
           done
           # the root sends visitors to their own language without changing the domain

@@ -53,8 +53,8 @@ Enquanto ela carrega, o texto usa a Arial ajustada para as mesmas medidas, e nad
 Os dois PDFs que o site oferece saem dos arquivos em [`resume`](../resume), feitos em LaTeX. O build do site não os gera. Depois de mudar o texto, é preciso montar os PDFs com o [Tectonic](https://tectonic-typesetting.github.io) e incluir os dois no commit.
 
 ```bash
-tectonic -X compile resume/pt.tex -o public && mv public/pt.pdf public/carlos_andre_cv.pdf
-tectonic -X compile resume/en.tex -o public && mv public/en.pdf public/cv_carlos_andre.pdf
+tectonic -X compile resume/pt.tex -o public && mv public/pt.pdf public/Carlos-Andre-de-Almeida-Curriculo.pdf
+tectonic -X compile resume/en.tex -o public && mv public/en.pdf public/Carlos-Andre-de-Almeida-Resume.pdf
 ```
 
 ## Segurança

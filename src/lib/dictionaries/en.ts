@@ -20,7 +20,7 @@ export const en: Dictionary = {
     country: "BR",
     github: "https://github.com/CarlosAndre147",
     linkedin: "https://linkedin.com/in/carlosandre147",
-    cv: "/cv_carlos_andre.pdf",
+    cv: "/Carlos-Andre-de-Almeida-Resume.pdf",
     avatar: "/avatar.webp",
   },
   nav: {
@@ -37,11 +37,11 @@ export const en: Dictionary = {
     },
     {
       title: "Integrations and AI",
-      text: "WhatsApp, e-signatures, payment slips and assistants on AWS Bedrock.",
+      text: "WhatsApp, e-signatures, payment slips, an MCP server and an assistant on Amazon Bedrock.",
     },
     {
       title: "Databases",
-      text: "Modeling, queries and migrations in MySQL, PostgreSQL and MongoDB.",
+      text: "Modeling, queries and migrations in MySQL and PostgreSQL, including merging two clients' databases.",
     },
     {
       title: "Cloud",
@@ -64,37 +64,37 @@ export const en: Dictionary = {
         {
           index: 0,
           tech: "Next.js",
-          text: "Developers, agencies and brokers work in the same panel. Buyers follow everything in an app I also built.",
+          text: "Developers, agencies and brokers work in the same panel. Buyers follow everything in an app I also work on.",
         },
         {
           index: 1,
           tech: "NestJS",
-          text: "A single API serves every property developer, with each one's data isolated.",
+          text: "The CRM and sales API runs as separate installations of the same code. The finance API is a single one and opens each developer's database.",
         },
         {
           index: 2,
           tech: "WhatsApp, e-signature, billing",
-          text: "The API talks to the e-signature service and issues the payment slips.",
+          text: "The APIs talk to the e-signature service and issue payment slips through five banks, with an idempotency key so nobody is billed twice.",
         },
         {
           index: 3,
-          tech: "MySQL on RDS",
-          text: "I separated each company's data in the database from the first version.",
+          tech: "MySQL",
+          text: "In 2026 I merged two clients' installations into one, with a script that copied 155 of the 161 data models from one database to the other.",
         },
         {
           index: 4,
-          tech: "EC2, S3 and Docker",
-          text: "The services run in containers, deployed through GitHub Actions. I look after this part too.",
+          tech: "Lightsail and S3",
+          text: "The services run with pm2 on Linux servers, deployed through GitHub Actions. On the finance side, a deploy rolls back by itself if the new version doesn't respond.",
         },
       ],
       decisions: [
         {
-          title: "Isolating the data from day one",
-          text: "Several companies share the same database. I split their data in the database and in the API in the first version, instead of leaving it to the interface.",
+          title: "One database per developer in finance",
+          text: "The finance API is a single one. A middleware reads which property developer the request belongs to and opens the connection to its database, which stays cached.",
         },
         {
-          title: "Reviewing the API's security",
-          text: "I went through authentication, isolation between clients, secrets and CORS, and fixed what I found.",
+          title: "Reviewing access control",
+          text: "In 2026 I reviewed the API on my own initiative. I closed access to another company's proposal through the URL, a privilege escalation and routes with no authentication.",
         },
         {
           title: "Infrastructure I can run myself",
@@ -102,7 +102,7 @@ export const en: Dictionary = {
         },
       ],
       today:
-        "It has been in production since the first version. I'm still responsible for maintenance and new features.",
+        "It has been in production since the first version, with more than 200 users. I'm still responsible for maintenance and new features.",
     },
     {
       id: "whats",
@@ -110,38 +110,42 @@ export const en: Dictionary = {
       title: "WhatsApp with AI",
       titleLines: ["WhatsApp", "with AI"],
       summary:
-        "A broker sends a voice note or a photo and the assistant updates the customer's record in the CRM.",
-      stack: "WhatsApp Business API, AWS Bedrock, NestJS",
+        "A broker sends a voice note or a text about a meeting, and the assistant logs it in the CRM once the broker confirms.",
+      stack: "WhatsApp, Amazon Bedrock, NestJS",
       context:
         "Brokers spend the day out and keep putting off updating records. The idea was to let them do it over WhatsApp, which they already use all day.",
       layers: [
         {
           index: 0,
           tech: "Next.js",
-          text: "Conversations show up in the CRM next to the customer's record.",
+          text: "What the broker confirms shows up as an activity in the lead's history.",
         },
         {
           index: 1,
           tech: "NestJS",
-          text: "Receives the WhatsApp events, applies the change and logs it in the history.",
+          text: "Identifies the broker by phone number, builds a summary of what it understood and only saves after the confirmation.",
         },
         {
           index: 2,
-          tech: "Meta's API and AWS Bedrock",
-          text: "The model transcribes the audio, reads the image and turns the request into a change to the record.",
+          tech: "Amazon Bedrock",
+          text: "Bedrock transcribes the audio and a model extracts the meeting to log on the lead.",
         },
       ],
       decisions: [
         {
-          title: "Using the official API",
-          text: "It takes more work at the start than automating the app, but it's the route Meta allows and it doesn't break when the app changes.",
+          title: "Nothing is saved without confirmation",
+          text: "The broker sees the summary the assistant built, corrects it by message if needed and confirms with a button. The model gets things wrong sometimes, and a record can't change by mistake.",
         },
         {
-          title: "Taking voice notes and photos",
+          title: "Taking voice notes",
           text: "When you're out, recording a voice note is quicker than typing. If it only took text, brokers would keep putting it off.",
         },
+        {
+          title: "Measuring before changing models",
+          text: "In the first check the model got 7 of 20 real messages right, because it was choosing among hundreds of tags in a single prompt. I split the interpretation into two calls and kept the cheaper model.",
+        },
       ],
-      today: "It's in use, and brokers update records by sending a message.",
+      today: "It's in pilot, with a closed list of users.",
     },
     {
       id: "legado",
@@ -149,20 +153,30 @@ export const en: Dictionary = {
       title: "Legacy migration",
       titleLines: ["Legacy", "migration"],
       summary:
-        "I rewrote an old PHP real estate system in NestJS and Next.js and built a public website on the same API.",
-      stack: "PHP, NestJS, Next.js",
+        "I rewrote the back end of an old PHP real estate system in NestJS and built the API that the agencies' public websites use.",
+      stack: "PHP, NestJS, PostgreSQL",
       context:
         "The system was written in PHP with no code standards, and every change was slow and could break something else. The agency also wanted a website where customers could see the listings.",
       layers: [
         {
           index: 0,
           tech: "Next.js",
-          text: "I rewrote the internal panel and built the public website for browsing listings.",
+          text: "In the panel I built screens for receipts, contracts and rentals. Each agency's public website reads the same API.",
         },
         {
           index: 1,
           tech: "NestJS",
-          text: "The rules moved out of PHP into an API split into modules and covered by tests.",
+          text: "The rules moved out of PHP into an API split into modules. In 2026 I turned it into a single API for every agency.",
+        },
+        {
+          index: 3,
+          tech: "MySQL and PostgreSQL",
+          text: "Each agency had its own database. I wrote the loaders that moved all of them into a single PostgreSQL, with a dry-run mode before writing.",
+        },
+        {
+          index: 4,
+          tech: "Docker, EC2 and S3",
+          text: "I set up the deployment on Docker Compose on EC2, with images built by GitHub Actions.",
         },
       ],
       decisions: [
@@ -175,7 +189,8 @@ export const en: Dictionary = {
           text: "Whatever goes into the panel shows up on the website with no syncing at all.",
         },
       ],
-      today: "The old system has been switched off and the agency works in the new one.",
+      today:
+        "Agencies already run on the new version, and the remaining ones are being moved over.",
     },
     {
       id: "psico",
@@ -183,16 +198,16 @@ export const en: Dictionary = {
       title: "Online therapy",
       titleLines: ["Online", "therapy"],
       summary:
-        "I took over a half-built project, refactored what was there and delivered scheduling, sessions and payments.",
+        "I took over a platform another team had started, rebuilt the payments and delivered session packages, refunds and payouts.",
       stack: "Java, Vue.js, PostgreSQL",
       context:
-        "The client came with a project another team had started. Core parts like scheduling and payments were missing, and what existed needed reorganising before it could go to production.",
+        "The client came with a project another team had started. Payments by PIX, Brazil's instant transfer, left paid sessions unconfirmed, and business rules such as refunds and session packages were missing.",
       layers: [
         { index: 0, tech: "Vue.js", text: "The scheduling, session and payment screens." },
         {
           index: 1,
-          tech: "Java",
-          text: "I refactored the API and added scheduling, payments and reports.",
+          tech: "Java and Spring Boot",
+          text: "I rebuilt the payments, wrote the PIX reconciliation and added the tests the codebase didn't have.",
         },
         { index: 3, tech: "PostgreSQL", text: "Patients, sessions and payments." },
       ],
@@ -206,7 +221,7 @@ export const en: Dictionary = {
           text: "I learned the codebase and delivered in it, because a rewrite would have delayed the launch.",
         },
       ],
-      today: "The platform went into production and has been stable since.",
+      today: "It ran in production until the client ended the contract with the company.",
     },
     {
       id: "skulled",
@@ -215,7 +230,7 @@ export const en: Dictionary = {
       titleLines: ["Skulled"],
       summary:
         "A game about guessing the animal from its skull, which I created, shipped and maintain on my own.",
-      stack: "Next.js, TypeScript, Supabase",
+      stack: "Next.js, TypeScript, PostgreSQL",
       context:
         "I wanted a project where I made every call, from what to build to when to ship it. I picked a short game about identifying animal skulls.",
       layers: [
@@ -231,10 +246,14 @@ export const en: Dictionary = {
         },
         {
           index: 3,
-          tech: "PostgreSQL on Supabase",
+          tech: "PostgreSQL",
           text: "Species, games and players.",
         },
-        { index: 4, tech: "skulled.fun", text: "I ship and maintain it on my own." },
+        {
+          index: 4,
+          tech: "skulled.fun",
+          text: "It runs on a VPS I manage, with Docker Compose, continuous backups and a restore tested every week.",
+        },
       ],
       decisions: [
         {
@@ -246,13 +265,13 @@ export const en: Dictionary = {
           text: "Every mode reads the same species database, so trying a new mechanic doesn't need new data.",
         },
       ],
-      today: "It's live and has a community on Discord.",
+      today: "It's live, with more than 300 players a month and a community on Discord.",
       liveUrl: "https://www.skulled.fun",
     },
   ],
   about: {
     title: "From 2022 to now",
-    text: "Most of what I know I learned by maintaining systems that were already in use and going back to the code when something went wrong. I like leaving code easy to follow for whoever comes after me.",
+    text: "Most of what I know I learned by maintaining systems that were already in use and going back to the code when something went wrong. I like leaving code easy to follow for whoever comes after me. Since mid-2026 I've worked with coding agents every day, now from a written spec and plan, with tests next to the code.",
     years: [
       {
         year: "2022",
@@ -283,7 +302,7 @@ export const en: Dictionary = {
     openCase: "See how I built it",
     play: "Play",
     systemsTitle: "What each system runs on",
-    systemsAlso: "I also work with React, Node.js, Prisma, MongoDB and Linux.",
+    systemsAlso: "I also work with React, Node.js, Prisma, Go and Linux.",
     today: "Now",
     nextProject: "Next project",
     resume: "Résumé",
