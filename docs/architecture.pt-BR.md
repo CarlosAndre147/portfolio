@@ -26,7 +26,7 @@ Em telas largas o [`HeroRibbon.astro`](../src/components/HeroRibbon.astro) desen
 
 Como são elementos separados, todos são medidos a partir do lado direito da página, em pixels inteiros, e cada um entra 2 pixels embaixo do seguinte. Sem isso, algumas telas mostram um degrau pequeno ou uma linha fina onde dois deles se encontram.
 
-O [`art.ts`](../src/lib/art.ts) tem a figura de cada projeto, feita com as faixas que o projeto tem. O [`Picture.astro`](../src/components/Picture.astro) põe a figura nas páginas, e as imagens de compartilhamento usam as mesmas formas.
+O [`art.ts`](../src/lib/art.ts) tem a figura de cada projeto, feita com as faixas que o projeto tem. O [`Picture.astro`](../src/components/Picture.astro) põe a figura nas páginas, e as imagens de compartilhamento usam as mesmas formas. O [`motion.ts`](../src/lib/motion.ts) desenha as faixas quando a figura aparece e move as formas marcadas com `part`. Sem JavaScript, ou para quem pede menos movimento, a figura fica parada.
 
 O [`drawings.ts`](../src/lib/drawings.ts) tem o desenho que mostra como cada sistema funciona, com os textos nos dois idiomas. Uma faixa é o que passa pelas etapas, na cor da parte que faz o trabalho, e um anel branco em volta dela é uma conferência que só deixa passar alguns. A descrição para leitores de tela fica no campo `drawing` do arquivo Markdown.
 

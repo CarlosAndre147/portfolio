@@ -13,6 +13,8 @@ export interface Shape {
   width?: number;
   /** With a border in the colour of the page, to stand out from the shape under it. */
   edge?: boolean;
+  /** A piece that moves by itself. */
+  part?: boolean;
   /** The eyes of the skull, which follow the mouse. */
   eye?: boolean;
 }
@@ -62,7 +64,7 @@ const frame = (stripes: readonly Layer[], [x, y, w, h]: number[], r: number, lan
 /** A building with three windows. */
 function sales(): Shape[] {
   const windows = (["api", "database", "integrations"] as const).map(
-    (layer, i): Shape => ({ layer, d: box(160, 133 + i * 80, 80, 34) }),
+    (layer, i): Shape => ({ layer, d: box(160, 133 + i * 80, 80, 34), part: true }),
   );
   return [
     ...ribbon(inwards("sales"), [[60, 410], [60, 60], [340, 60], [340, 410]], 56, 18),
@@ -77,7 +79,7 @@ function finance(): Shape[] {
   return [
     ...frame(inwards("finance"), [10, 95, 390, 240], 40, 11),
     ...bars.map((width): Shape => {
-      const bar = { layer: "interface", d: box(x, 176, width, 78) } as const;
+      const bar = { layer: "interface", d: box(x, 176, width, 78), part: true } as const;
       x += width + 11.6;
       return bar;
     }),
@@ -93,7 +95,7 @@ function merge(): Shape[] {
     { layer: "database", d: ribbonPath([[329, 130], [329, 200], [218, 200], [218, 270]], 40), width: 26 },
     ...stack(16, 14, 130, 34),
     ...stack(264, 14, 130, 34, "database"),
-    ...stack(75, 264, 260, 46, "database"),
+    ...stack(75, 264, 260, 46, "database").map((disk) => ({ ...disk, part: true })),
   ];
 }
 
@@ -119,11 +121,11 @@ function assistant(): Shape[] {
       [0, 38, 38, 74, 74, 74, 0],
       23,
     ),
-    ...stripes.map((layer, i): Shape => ({ layer, d: disc(130 + i * 76, 186, 20) })),
+    ...stripes.map((layer, i): Shape => ({ layer, d: disc(130 + i * 76, 186, 20), part: true })),
   ];
 }
 
-/** One way in and five ways out. */
+/** One way in and five ways out. Each head covers the end of its stripe, so it can move away a little. */
 function router(): Shape[] {
   const [first, second, middle, fourth, last] = projectLayers.router;
   const lane = 22;
@@ -131,7 +133,11 @@ function router(): Shape[] {
     const end = 205 + to * 150;
     return [
       { layer, d: ribbonPath([[x, 425], [x, y], [end, y]], 34), width: lane + 0.4 },
-      { layer, d: `M${end} ${y - 32}L${end + to * 46} ${y}L${end} ${y + 32}Z` },
+      {
+        layer,
+        d: `M${end} ${y - 32}L${end + to * 46} ${y}L${end} ${y + 32}V${y + 11}H${end - to * 24}V${y - 11}H${end}Z`,
+        part: true,
+      },
     ];
   };
   return [
@@ -140,7 +146,7 @@ function router(): Shape[] {
     ...side(second, 205 - lane, 186, -1),
     ...side(fourth, 205 + lane, 186, 1),
     { layer: middle, d: "M205 425V56", width: lane + 0.4 },
-    { layer: middle, d: "M173 58L205 12L237 58Z" },
+    { layer: middle, d: "M173 58L205 12L237 58H216V82H194V58Z", part: true },
   ];
 }
 
@@ -158,15 +164,18 @@ function estate(): Shape[] {
     ...ribbon(stripes, [[226, 95], [318, 95], [318, 180]], 50, 14),
     { layer: first, d: "M264 178H372L318 226Z" },
     ...frame(stripes, [132, 236, 262, 180], 42, 11),
-    ...places.map(([x, y, w], i): Shape => ({ layer: blocks[i], d: box(x, y, w, 24, 3) })),
+    ...places.map(([x, y, w], i): Shape => ({ layer: blocks[i], d: box(x, y, w, 24, 3), part: true })),
   ];
 }
 
-/** A padlock. */
+/** A padlock. The shackle goes a little way into the body, so it can open. */
 function access(): Shape[] {
   const stripes = inwards("access");
   return [
-    ...ribbon(stripes, [[110, 215], [110, 62], [300, 62], [300, 215]], 95, 26),
+    ...ribbon(stripes, [[110, 240], [110, 62], [300, 62], [300, 240]], 95, 26).map((stripe) => ({
+      ...stripe,
+      part: true,
+    })),
     ...frame(stripes, [40, 194, 330, 220], 46, 26),
     { layer: "api", d: disc(205, 288, 21) },
     { layer: "api", d: box(195, 294, 20, 48) },
@@ -191,7 +200,7 @@ function therapy(): Art {
       ...stripes.toReversed().map(
         (layer, i): Shape => ({ layer, d: HEAD, width: lane * 2 * (stripes.length - i) }),
       ),
-      { layer: "database", d: `M${spiral.join("L")}C272 284 193 262 193 432`, width: 14 },
+      { layer: "database", d: `M${spiral.join("L")}C272 284 193 262 193 432`, width: 14, part: true },
     ],
     clip: `${HEAD}Z`,
   };
@@ -205,7 +214,7 @@ const skulled = (): Shape[] => [
     [0, 38, 44, 106, 106, 44, 38, 0],
     18,
   ),
-  ...[160, 250].map((x): Shape => ({ layer: "interface", d: disc(x, 190, 30), eye: true })),
+  ...[160, 250].map((x): Shape => ({ layer: "interface", d: disc(x, 190, 30), eye: true, part: true })),
 ];
 
 /** A hand of cards. */
@@ -224,7 +233,7 @@ function mat(): Shape[] {
     const d =
       `M${at(r - s, 0)}L${at(s - r, 0)}${corner(s, r)}L${at(s, h - r)}${corner(s - r, h)}` +
       `L${at(r - s, h)}${corner(-s, h - r)}L${at(-s, r)}${corner(r - s, 0)}Z`;
-    return { layer, d, edge: true };
+    return { layer, d, edge: true, part: true };
   });
 }
 
@@ -251,6 +260,6 @@ export const question: Art = {
       [0, 80, 80, 55, 55, 0],
       18,
     ),
-    { layer: "server", d: disc(205, 385, 34) },
+    { layer: "server", d: disc(205, 385, 34), part: true },
   ],
 };

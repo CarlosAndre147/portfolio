@@ -322,6 +322,16 @@ svg {
   fill: none;
 }
 
+/* The pieces go a little past the edge when they move. */
+.art {
+  overflow: visible;
+}
+
+[data-part] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
 /* A line around the shape, so that it stands out from the one under it. */
 .edge {
   stroke: var(--ground);

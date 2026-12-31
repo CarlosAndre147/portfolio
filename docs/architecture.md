@@ -26,7 +26,7 @@ On wide screens [`HeroRibbon.astro`](../src/components/HeroRibbon.astro) draws t
 
 They are separate elements, so all of them are measured from the right side of the page, in whole pixels, and each one goes 2 pixels under the next. Without this, some screens show a small step or a thin line where two of them meet.
 
-[`art.ts`](../src/lib/art.ts) has the picture of each project, made with the stripes that the project has. [`Picture.astro`](../src/components/Picture.astro) puts it on the pages, and the sharing images use the same shapes.
+[`art.ts`](../src/lib/art.ts) has the picture of each project, made with the stripes that the project has. [`Picture.astro`](../src/components/Picture.astro) puts it on the pages, and the sharing images use the same shapes. [`motion.ts`](../src/lib/motion.ts) draws the stripes when the picture comes into view and moves the shapes marked with `part`. Without JavaScript, or for people who ask for less motion, the picture is still.
 
 [`drawings.ts`](../src/lib/drawings.ts) has the drawing that shows how each system works, with the labels in both languages. A stripe is what goes through the steps, in the colour of the layer that does the work, and a white collar around it is a check that only lets some through. The description for screen readers is in the `drawing` field of the Markdown file.
 

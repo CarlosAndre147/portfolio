@@ -27,7 +27,7 @@ O conteúdo só muda quando eu publico, então o Astro escreve todas as páginas
 
 ### Desenhos escritos como dados
 
-As faixas saem de uma lista de pontos no [`ribbon.ts`](src/lib/ribbon.ts), que calcula as cinco linhas paralelas e as curvas. A figura de cada projeto é feita com elas no [`art.ts`](src/lib/art.ts). Os desenhos que mostram como os sistemas funcionam são listas de etapas e caminhos no [`drawings.ts`](src/lib/drawings.ts). O Astro transforma tudo em SVG durante o build. O único script que sobra faz os olhos do crânio seguirem o mouse.
+As faixas saem de uma lista de pontos no [`ribbon.ts`](src/lib/ribbon.ts), que calcula as cinco linhas paralelas e as curvas. A figura de cada projeto é feita com elas no [`art.ts`](src/lib/art.ts). Os desenhos que mostram como os sistemas funcionam são listas de etapas e caminhos no [`drawings.ts`](src/lib/drawings.ts). O Astro transforma tudo em SVG durante o build. Um script pequeno, no [`motion.ts`](src/lib/motion.ts), desenha cada figura quando ela aparece e dá um movimento a ela.
 
 As palavras dentro dos desenhos são texto de verdade, por isso acompanham o idioma e podem ser selecionadas. Em troca, posiciono à mão cada etapa de um desenho novo.
 

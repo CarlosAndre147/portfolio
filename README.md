@@ -27,7 +27,7 @@ The content only changes when I publish, so Astro writes every page ahead of tim
 
 ### Drawings written as data
 
-The stripes come from a list of points in [`ribbon.ts`](src/lib/ribbon.ts), which works out the five parallel lines and their corners. The picture of each project is made with them in [`art.ts`](src/lib/art.ts). The drawings that show how the systems work are lists of steps and paths in [`drawings.ts`](src/lib/drawings.ts). Astro turns all of it into SVG during the build. The only script left makes the eyes of the skull follow the mouse.
+The stripes come from a list of points in [`ribbon.ts`](src/lib/ribbon.ts), which works out the five parallel lines and their corners. The picture of each project is made with them in [`art.ts`](src/lib/art.ts). The drawings that show how the systems work are lists of steps and paths in [`drawings.ts`](src/lib/drawings.ts). Astro turns all of it into SVG during the build. A small script in [`motion.ts`](src/lib/motion.ts) draws each picture when it comes into view and gives it a gesture.
 
 The words inside the drawings are real text, so they change with the language and can be selected. The cost is that I place every step of a new drawing by hand.
 
