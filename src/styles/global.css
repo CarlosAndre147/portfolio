@@ -327,6 +327,19 @@ svg {
   overflow: visible;
 }
 
+/* The picture waits for the script that draws it. If the script is late, it appears by itself. */
+@media (prefers-reduced-motion: no-preference) {
+  .arriving .art:not([data-ready]) {
+    animation: wait 0s 1.5s backwards;
+  }
+}
+
+@keyframes wait {
+  from {
+    visibility: hidden;
+  }
+}
+
 [data-part] {
   transform-box: fill-box;
   transform-origin: center;

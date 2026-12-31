@@ -42,6 +42,12 @@ const speculation = JSON.stringify({
           // Private browsing may block storage.
         }
         if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+
+        // The pictures are drawn for whoever arrives from outside. Between two pages of the site
+        // they never leave the screen.
+        const [visit] = performance.getEntriesByType("navigation");
+        const from = window.navigation?.activation?.from?.url || document.referrer;
+        if (visit?.type === "reload" || !from.startsWith(`${location.origin}/`)) root.classList.add("arriving");
       })();
     </script>
     <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
