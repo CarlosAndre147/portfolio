@@ -52,7 +52,7 @@ const groups = [
                   <li class:list={{ main: mainSystems.includes(system) }}>
                     {/* The title has the same link, so the picture is only for the mouse. */}
                     <a class="picture" href={path} tabindex="-1" aria-hidden="true">
-                      <Picture art={arts[system]} id={system} transition={`art-${system}`} />
+                      <Picture art={arts[system]} name={system} transition={`art-${system}`} />
                     </a>
                     <div>
                       <h3 style={`view-transition-name:title-${system}`}>

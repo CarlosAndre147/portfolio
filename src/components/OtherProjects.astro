@@ -21,7 +21,7 @@ const next = [1, 2, 3].map((step) => cases[(here + step) % cases.length]);
     next.map(({ data, path, system }) => (
       <li>
         <a href={path}>
-          <Picture art={arts[system]} id={`others-${system}`} />
+          <Picture art={arts[system]} name={system} id={`others-${system}`} />
           <span>{data.title}</span>
         </a>
       </li>

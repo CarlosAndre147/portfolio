@@ -1,26 +1,31 @@
 ---
 import { viewBox, type Art, type Shape } from "@/lib/art";
+import type { SystemId } from "@/lib/systems";
 
 interface Props {
   art: Art;
+  /** Also says how it moves. */
+  name: SystemId | "question";
   /** The same picture can be on the page more than once, each time with its own id. */
-  id: string;
+  id?: string;
   /** Moves the picture from the list to the page of the project. */
   transition?: string;
-  class?: string;
 }
 
-const { art, id, transition, class: name } = Astro.props;
+const { art, name, id = name, transition } = Astro.props;
 const { shapes, clip } = art;
-const look = ({ d, layer, width, edge }: Shape) => ({
+const look = ({ d, layer, width, edge, part }: Shape) => ({
   d,
   class: `${width ? "line" : "fill"}-${layer ?? "faded"}${edge ? " edge" : ""}`,
   "stroke-width": width,
+  pathLength: width && 1,
+  "data-part": part && "",
 });
 ---
 
 <svg
-  class:list={["art", name]}
+  class="art"
+  data-art={name}
   viewBox={viewBox(art)}
   style={transition && `view-transition-name:${transition}`}
   aria-hidden="true"
@@ -45,9 +50,24 @@ const look = ({ d, layer, width, edge }: Shape) => ({
 </svg>
 
 <script>
+  import { bringToLife } from "@/lib/motion";
+
+  const moving = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (moving) {
+    // A picture that is already on the screen is not drawn again. Between two pages of the site it
+    // never leaves the screen, and on a slow connection it appears before this code runs.
+    const painted = performance.getEntriesByName("first-contentful-paint").length > 0;
+    const [visit] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+    const from = ("navigation" in window && navigation.activation?.from?.url) || document.referrer;
+    const inside = visit?.type !== "reload" && from.startsWith(`${location.origin}/`);
+    for (const svg of document.querySelectorAll<SVGSVGElement>("[data-art]"))
+      bringToLife(svg, inside || (painted && svg.getBoundingClientRect().top < innerHeight));
+  }
+
   /* The skull looks at the mouse. */
   const eyes = document.querySelectorAll<SVGGElement>(".eyes");
-  if (eyes.length && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (moving && eyes.length) {
     window.addEventListener(
       "pointermove",
       ({ clientX, clientY }) => {
