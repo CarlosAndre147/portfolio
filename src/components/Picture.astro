@@ -54,16 +54,12 @@ const look = ({ d, layer, width, edge, part }: Shape) => ({
 
   const moving = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (moving) {
-    // A picture that is already on the screen is not drawn again. Between two pages of the site it
-    // never leaves the screen, and on a slow connection it appears before this code runs.
-    const painted = performance.getEntriesByName("first-contentful-paint").length > 0;
-    const [visit] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
-    const from = ("navigation" in window && navigation.activation?.from?.url) || document.referrer;
-    const inside = visit?.type !== "reload" && from.startsWith(`${location.origin}/`);
-    for (const svg of document.querySelectorAll<SVGSVGElement>("[data-art]"))
-      bringToLife(svg, inside || (painted && svg.getBoundingClientRect().top < innerHeight));
-  }
+  if (moving)
+    for (const svg of document.querySelectorAll<SVGSVGElement>("[data-art]")) {
+      // A picture that already appeared is not drawn again.
+      bringToLife(svg, getComputedStyle(svg).visibility === "visible");
+      svg.dataset.ready = "";
+    }
 
   /* The skull looks at the mouse. */
   const eyes = document.querySelectorAll<SVGGElement>(".eyes");

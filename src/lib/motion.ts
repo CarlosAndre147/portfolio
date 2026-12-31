@@ -188,7 +188,7 @@ function unwind(thread: Element, rest: string, clock: Animation) {
   if (progress != null) requestAnimationFrame(() => unwind(thread, rest, clock));
 }
 
-/** `drawn` is for a picture that was already on the screen, on the page before this one. */
+/** `drawn` is for a picture that already appeared, here or on the page before this one. */
 export function bringToLife(svg: SVGSVGElement, drawn: boolean) {
   const name = svg.dataset.art!;
   const pieces = [...svg.querySelectorAll<Piece>("[data-part]")];
