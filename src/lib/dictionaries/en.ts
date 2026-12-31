@@ -271,7 +271,7 @@ export const en: Dictionary = {
   ],
   about: {
     title: "From 2022 to now",
-    text: "Most of what I know I learned by maintaining systems that were already in use and going back to the code when something went wrong. I like leaving code easy to follow for whoever comes after me. Since mid-2026 I've worked with coding agents every day, now from a written spec and plan, with tests next to the code.",
+    text: "Most of what I know I learned by maintaining systems that were already in use and going back to the code when something went wrong. I like leaving code easy to follow for whoever comes after me. I work with coding agents every day. I start from a plan for the change and test before the code ships.",
     years: [
       {
         year: "2022",

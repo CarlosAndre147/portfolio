@@ -270,7 +270,7 @@ export const pt: Dictionary = {
   ],
   about: {
     title: "De 2022 até aqui",
-    text: "Aprendi a maior parte do que sei mantendo sistemas que já estavam em uso e voltando ao código quando alguma coisa dava errado. Gosto de deixar o código fácil de entender para quem vier depois de mim. Desde meados de 2026 trabalho todos os dias com agentes de código, hoje a partir de especificação e plano escritos, com testes junto do código.",
+    text: "Aprendi a maior parte do que sei mantendo sistemas que já estavam em uso e voltando ao código quando alguma coisa dava errado. Gosto de deixar o código fácil de entender para quem vier depois de mim. Trabalho todos os dias com agentes de código. Começo pelo plano da mudança e testo antes de subir.",
     years: [
       {
         year: "2022",
