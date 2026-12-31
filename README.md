@@ -9,15 +9,15 @@ This is the code behind [www.carlosandrealmeida.dev](https://www.carlosandrealme
 <a href="https://www.carlosandrealmeida.dev/en">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-en-dark.png">
-    <img src="docs/images/home-en-light.png" alt="Home page of the site, with a floor plan in which each room is one of my projects">
+    <img src="docs/images/home-en-light.png" alt="Home page of the site, with five coloured stripes that draw the letters C and A and go down beside the list of projects">
   </picture>
 </a>
 
 ## The idea
 
-Most of my work is software for companies that sell and manage buildings, so the site is a floor plan. Each project is a room, and two rooms share a door only when the two systems really talk to each other. The wall colours come from Brazilian renovation drawings, where black stays, red is being built and yellow is coming down. The WhatsApp assistant is red because it is a pilot, and the therapy platform is yellow because the contract has ended.
+I work on a system from the screen to the server, so the site has a stripe for each of those parts. There is one for the interface, the API, the database, the integrations and the server. On the home page the five of them draw my initials and go down beside the text.
 
-Every project page has its own drawing in the same language, with the data as a blue line that goes through the rooms.
+The page of a project only has the stripes of the parts I worked on. Merging two databases has a single yellow one, and the sales platform has all five. The same colours are in the drawing that shows how each system works and in the list of technologies.
 
 ## Decisions
 
@@ -27,9 +27,9 @@ The content only changes when I publish, so Astro writes every page ahead of tim
 
 ### Drawings written as data
 
-The plan is a list of rooms, walls and openings in [`plan.ts`](src/lib/plan.ts), and the drawings of the project pages are in [`drawings.ts`](src/lib/drawings.ts). Astro turns both into SVG during the build. The text inside is real text, so it changes with the language and the theme, and the rooms are links.
+The stripes come from a list of points in [`ribbon.ts`](src/lib/ribbon.ts), which works out the five parallel lines and their corners. The drawings of the project pages are lists of steps and paths in [`drawings.ts`](src/lib/drawings.ts). Astro turns all of it into SVG during the build, and the browser receives no script for it.
 
-A phone gets a second arrangement of the same rooms and doors, because shrinking the wide plan would make the names unreadable. The cost is that a new project has to be placed in both by hand.
+The words inside the drawings are real text, so they change with the language and can be selected. The cost is that I place every step of a new drawing by hand.
 
 ### One Markdown file per project and language
 
@@ -75,4 +75,4 @@ The site opens at `http://localhost:3000`. Sending messages through the form als
 
 ## License
 
-The code is here to be read. All rights are reserved under the terms of the [LICENSE](LICENSE). The Archivo font has [its own license](src/fonts/OFL.txt).
+The code is here to be read. All rights are reserved under the terms of the [LICENSE](LICENSE). The Google Sans Flex font has [its own license](src/fonts/OFL.txt).

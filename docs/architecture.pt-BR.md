@@ -18,17 +18,19 @@ O sitemap informa quando cada página mudou. Antes do build, o [`content-dates.t
 
 Na publicação o arquivo não é alterado, porque a mudança não voltaria para o repositório. Por isso, quem mexe nos textos roda o build na própria máquina e inclui esse arquivo no commit. Se alguém esquecer, a página sai sem data, em vez de sair com uma data errada.
 
-## Planta e desenhos
+## Faixas e desenhos
 
-O [`plan.ts`](../src/lib/plan.ts) tem os cômodos, as paredes e os vãos da planta, uma vez para telas largas e outra para o celular. O [`Plan.astro`](../src/components/Plan.astro) desenha a planta grande, com os links, e a pequena, no alto de cada página de projeto. A seção de tecnologias usa os mesmos cômodos e pinta os que usam cada uma.
+O [`layers.ts`](../src/lib/layers.ts) diz quais das cinco faixas cada projeto tem e a qual faixa pertence cada tecnologia. Uma tecnologia sem faixa para o build. O [`ribbon.ts`](../src/lib/ribbon.ts) transforma uma linha de cantos retos em faixas paralelas de cantos redondos.
 
-O [`drawings.ts`](../src/lib/drawings.ts) tem o desenho de cada projeto, com os textos nos dois idiomas. Um vão é por onde o dado passa, e uma porta com folha é uma conferência que só deixa passar alguns. A descrição para leitores de tela fica no campo `drawing` do arquivo Markdown.
+Em telas largas o [`HeroRibbon.astro`](../src/components/HeroRibbon.astro) desenha as iniciais, e no celular ele só vira a esquina. O [`Ribbon.astro`](../src/components/Ribbon.astro) é a parte reta ao lado do texto, e o [`ClosingRibbon.astro`](../src/components/ClosingRibbon.astro) é a curva do fim. Como são elementos separados, as medidas são em pixels inteiros. Qualquer fração deixaria um degrau pequeno onde dois deles se encontram.
 
-O [`og/[name].png.ts`](../src/pages/og/%5Bname%5D.png.ts) faz as imagens de compartilhamento durante o build, com a mesma planta. Ele usa o resvg em WebAssembly e os dois arquivos TrueType de `src/fonts`, porque a imagem do build não tem nenhuma fonte instalada.
+O [`drawings.ts`](../src/lib/drawings.ts) tem o desenho de cada projeto, com os textos nos dois idiomas. Uma faixa é o que passa pelas etapas, na cor da parte que faz o trabalho, e um anel branco em volta dela é uma conferência que só deixa passar alguns. A descrição para leitores de tela fica no campo `drawing` do arquivo Markdown.
+
+O [`og/[name].png.ts`](../src/pages/og/%5Bname%5D.png.ts) faz as imagens de compartilhamento durante o build, com as mesmas faixas. Ele usa o resvg em WebAssembly e os dois arquivos TrueType de `src/fonts`, porque a imagem do build não tem nenhuma fonte instalada.
 
 ## Troca de página
 
-Cada endereço é uma página de verdade, com carregamento normal do navegador. Uma transição em CSS liga uma página à seguinte, e a planta da página inicial encolhe até o canto da página do projeto. Navegadores que não conhecem o recurso, e quem pede menos movimento, veem uma troca comum.
+Cada endereço é uma página de verdade, com carregamento normal do navegador. Uma transição em CSS liga uma página à seguinte, e o título do projeto sai da lista e vai até o alto da página dele. Navegadores que não conhecem o recurso, e quem pede menos movimento, veem uma troca comum.
 
 Na troca de idioma, o [`place.ts`](../src/lib/place.ts) guarda qual seção está sendo lida e quanto dela já passou. Os textos têm tamanhos diferentes em cada idioma, e guardar a posição em pixels levaria ao lugar errado.
 
@@ -46,7 +48,7 @@ Cada página existe também em Markdown, no mesmo endereço com `.md` no fim. Um
 
 ## Fonte
 
-O arquivo em `src/fonts` é um recorte da Archivo com os caracteres latinos, pesos de 400 a 700 e larguras de 100 a 112. Um valor fora disso no CSS precisa de um recorte novo.
+O arquivo em `src/fonts` é um recorte da Google Sans Flex com os caracteres latinos, cantos arredondados, pesos de 400 a 740 e larguras de 100 a 108. Um valor fora disso no CSS precisa de um recorte novo.
 
 Enquanto ela carrega, o texto usa a Arial ajustada para as mesmas medidas, e nada sai do lugar na troca.
 

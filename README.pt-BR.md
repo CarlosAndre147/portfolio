@@ -9,15 +9,15 @@ Este é o código do [www.carlosandrealmeida.dev](https://www.carlosandrealmeida
 <a href="https://www.carlosandrealmeida.dev/pt">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-pt-dark.png">
-    <img src="docs/images/home-pt-light.png" alt="Página inicial do site, com uma planta baixa em que cada cômodo é um projeto meu">
+    <img src="docs/images/home-pt-light.png" alt="Página inicial do site, com cinco faixas coloridas que desenham as letras C e A e descem ao lado da lista de projetos">
   </picture>
 </a>
 
 ## A ideia
 
-Quase tudo o que faço no trabalho é para empresas que vendem e administram imóveis, então o site é uma planta baixa. Cada projeto é um cômodo, e só existe porta entre dois cômodos quando os dois sistemas conversam de verdade. As cores das paredes vêm das plantas de reforma, em que o preto fica, o vermelho está sendo construído e o amarelo vai ser demolido. O assistente de WhatsApp está em vermelho porque é um piloto, e a plataforma de terapia está em amarelo porque o contrato acabou.
+Eu trabalho num sistema desde a tela até o servidor, então o site tem uma faixa para cada uma dessas partes. São a interface, a API, o banco de dados, as integrações e o servidor. Na página inicial as cinco desenham as minhas iniciais e descem ao lado do texto.
 
-Cada página de projeto tem o seu próprio desenho na mesma linguagem, com os dados numa linha azul que atravessa os cômodos.
+A página de um projeto só tem as faixas das partes em que eu trabalhei. A junção de dois bancos tem uma amarela sozinha, e a plataforma de vendas tem as cinco. As mesmas cores aparecem no desenho que mostra como cada sistema funciona e na lista de tecnologias.
 
 ## Decisões
 
@@ -27,9 +27,9 @@ O conteúdo só muda quando eu publico, então o Astro escreve todas as páginas
 
 ### Desenhos escritos como dados
 
-A planta é uma lista de cômodos, paredes e vãos no [`plan.ts`](src/lib/plan.ts), e os desenhos das páginas de projeto ficam no [`drawings.ts`](src/lib/drawings.ts). O Astro transforma os dois em SVG durante o build. O texto de dentro é texto de verdade, por isso acompanha o idioma e o tema, e os cômodos são links.
+As faixas saem de uma lista de pontos no [`ribbon.ts`](src/lib/ribbon.ts), que calcula as cinco linhas paralelas e as curvas. Os desenhos das páginas de projeto são listas de etapas e caminhos no [`drawings.ts`](src/lib/drawings.ts). O Astro transforma tudo em SVG durante o build, e o navegador não recebe nenhum script para isso.
 
-No celular aparece uma segunda arrumação dos mesmos cômodos e portas, porque a planta larga encolhida ficaria com os nomes ilegíveis. Em troca, um projeto novo precisa ser posicionado à mão nas duas.
+As palavras dentro dos desenhos são texto de verdade, por isso acompanham o idioma e podem ser selecionadas. Em troca, posiciono à mão cada etapa de um desenho novo.
 
 ### Um arquivo Markdown por projeto e idioma
 
@@ -75,4 +75,4 @@ O site abre em `http://localhost:3000`. Para enviar mensagens pelo formulário, 
 
 ## Licença
 
-O código está aqui para ser lido. Os direitos são reservados, nos termos do [LICENSE](LICENSE). A fonte Archivo tem [licença própria](src/fonts/OFL.txt).
+O código está aqui para ser lido. Os direitos são reservados, nos termos do [LICENSE](LICENSE). A fonte Google Sans Flex tem [licença própria](src/fonts/OFL.txt).

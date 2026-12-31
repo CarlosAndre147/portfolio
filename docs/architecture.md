@@ -18,17 +18,19 @@ The sitemap says when each page last changed. Before the build, [`content-dates.
 
 The file is left alone during publishing, because the change would never make it back to the repository. Whoever edits the copy runs the build locally and includes that file in the commit. If someone forgets, the page goes out with no date, which is better than a wrong one.
 
-## Plan and drawings
+## Stripes and drawings
 
-[`plan.ts`](../src/lib/plan.ts) has the rooms, the walls and the openings of the floor plan, once for wide screens and once for phones. [`Plan.astro`](../src/components/Plan.astro) draws the large one, with the links, and the small one at the top of each project page. The technology section uses the same rooms and fills in the ones that use each technology.
+[`layers.ts`](../src/lib/layers.ts) says which of the five stripes each project has, and which stripe each technology belongs to. A technology with no stripe stops the build. [`ribbon.ts`](../src/lib/ribbon.ts) turns a line with square corners into parallel stripes with round ones.
 
-[`drawings.ts`](../src/lib/drawings.ts) has the drawing of each project, with the labels in both languages. An opening is where the data passes, and a door with its leaf is a check that only lets some through. The description for screen readers is in the `drawing` field of the Markdown file.
+On wide screens [`HeroRibbon.astro`](../src/components/HeroRibbon.astro) draws the initials, and on phones it only turns the corner. [`Ribbon.astro`](../src/components/Ribbon.astro) is the straight part beside the text, and [`ClosingRibbon.astro`](../src/components/ClosingRibbon.astro) is the curve at the end. They are separate elements, so their sizes are whole pixels. Any fraction would leave a small step where two of them meet.
 
-[`og/[name].png.ts`](../src/pages/og/%5Bname%5D.png.ts) makes the sharing images during the build, from the same plan. It uses resvg in WebAssembly and the two TrueType files in `src/fonts`, because the build image has no fonts installed.
+[`drawings.ts`](../src/lib/drawings.ts) has the drawing of each project, with the labels in both languages. A stripe is what goes through the steps, in the colour of the layer that does the work, and a white collar around it is a check that only lets some through. The description for screen readers is in the `drawing` field of the Markdown file.
+
+[`og/[name].png.ts`](../src/pages/og/%5Bname%5D.png.ts) makes the sharing images during the build, from the same stripes. It uses resvg in WebAssembly and the two TrueType files in `src/fonts`, because the build image has no fonts installed.
 
 ## Moving between pages
 
-Every address is a real page, loaded by the browser in the usual way. A CSS view transition joins one page to the next, and the plan of the home page shrinks to the corner of the project page. Browsers without it, and people who ask for less motion, get an ordinary page change.
+Every address is a real page, loaded by the browser in the usual way. A CSS view transition joins one page to the next, and the title of the project moves from the list to the top of its page. Browsers without it, and people who ask for less motion, get an ordinary page change.
 
 When the language changes, [`place.ts`](../src/lib/place.ts) remembers which section was being read and how much of it had gone by. The copy has a different length in each language, so a position in pixels would land in the wrong place.
 
@@ -46,7 +48,7 @@ Every page also exists in Markdown, at the same address ending in `.md`. An agen
 
 ## Font
 
-The file in `src/fonts` is a subset of Archivo with the Latin characters, weights from 400 to 700 and widths from 100 to 112. A CSS value outside those ranges needs a new subset.
+The file in `src/fonts` is a subset of Google Sans Flex with the Latin characters, rounded corners, weights from 400 to 740 and widths from 100 to 108. A CSS value outside those ranges needs a new subset.
 
 While it loads, the text uses Arial adjusted to the same metrics, and nothing moves when the fonts swap.
 
